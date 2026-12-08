@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.11.0 · 2026-12-08
+- One app for everyone: the "Connect your own AI" card in Me → Settings now shows inside Claude too, with "Claude (built-in)" as the connected provider and the same provider list the web version has. Other providers explain that they work in the web version, because pages inside Claude can't reach outside AI services.
+- In the web version the card says "Not connected" until you add a key, and tells you to unlock when a locked copy is saved. Key handling is unchanged: memory only by default, passphrase-locked when remembered.
+
 ## 3.10.1 · 2026-12-08
 - Today reminds you to refresh your public journey page once you have proof (or after 4 weeks of logging), and again 30 days after each export. Career shows when you last exported.
 - A tap outside the log sheet, or Esc, no longer throws away what you typed: the first one warns, the second discards. The × button still closes right away.
