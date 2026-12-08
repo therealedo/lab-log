@@ -147,9 +147,44 @@ details.more .two{margin-top:10px}
 .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:8px 0 0;cursor:pointer;line-height:1.4}
 .ck input{width:18px;height:18px;min-height:18px;margin:1px 0 0;flex:none;accent-color:var(--co)}
 .ck small{display:block;margin:2px 0 0;color:var(--mute);font-size:12px;white-space:normal}
-.lstep{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--zone)}
-.lstep b{display:block;margin:2px 0;font-size:16px;line-height:1.3}.lstep .k{font-size:12px}
-.chip.dchip{white-space:normal;line-height:1.3;padding:8px 12px;height:auto;text-align:left}.chip.dchip.seen{opacity:.8}
+/* log sheet: step card, milestone picker, practice list */
+.lstep{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--co) 22%,var(--line));background:var(--zone);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.lstep:hover{border-color:var(--co)}.lstep:active{transform:scale(.99)}
+.lstep b{display:block;margin:3px 0;font-size:16px;line-height:1.3}.lstep .k{font-size:12px}
+.lstep-c{flex:none;display:flex;align-items:center;gap:8px;color:var(--co);font-weight:600;font-size:14px}
+.lstep-c i{width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--e-out)}
+.lstep[aria-expanded=true] .lstep-c i{transform:translateY(2px) rotate(-135deg)}
+.lstep.swap #lStep{animation:rise .45s var(--e-out)}
+.lpick{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-14px;transition:grid-template-rows .4s var(--e-out),opacity .25s,margin-top .4s var(--e-out)}
+.lpick.open{grid-template-rows:1fr;opacity:1;margin-top:0}.lpick-in{overflow:hidden;min-height:0;padding:0 2px;transition:padding .4s var(--e-out)}.lpick.open .lpick-in{padding:2px}
+.lpick input[type=search]{margin-bottom:10px}
+.lpick-list{position:relative;max-height:min(340px,46vh);overflow-y:auto;border:1px solid var(--line);border-radius:16px;overscroll-behavior:contain;background:var(--card)}
+.lgrp{position:sticky;top:0;z-index:1;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);background:var(--card);border-bottom:1px solid var(--line)}
+.lopt{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.lopt:last-child{border-bottom:0}.lopt:hover,.lopt:focus-visible{background:var(--zone)}
+.lopt[aria-pressed=true]{background:color-mix(in srgb,var(--co) 12%,transparent)}
+.lopt b{display:block;font-size:15px;font-weight:600;line-height:1.35}.lopt small{display:block;margin-top:3px;font-size:12px;color:var(--mute)}
+.lopt.done b{color:var(--mute);font-weight:500}
+.lopt .rd{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:2px solid var(--line);transition:background-color .2s,border-color .2s,box-shadow .2s}
+.lopt[aria-pressed=true] .rd{border-color:var(--co);background:var(--co);box-shadow:inset 0 0 0 3px var(--card)}
+.lnone{padding:18px 14px;color:var(--mute);font-size:14px}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.lhead label{margin:0}.lhead .msg{font-size:13px}
+.dlist{display:grid;gap:8px}
+.drow{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}
+.drow:hover{border-color:color-mix(in srgb,var(--co) 50%,var(--line))}.drow:active{transform:scale(.99)}
+.drow .dck{flex:none;width:22px;height:22px;margin-top:0;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:background-color .2s,border-color .2s,transform .35s var(--e-spring)}
+.drow .dck::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .3s var(--e-spring)}
+.drow[aria-pressed=true]{border-color:var(--co);background:color-mix(in srgb,var(--co) 9%,var(--card))}
+.drow[aria-pressed=true] .dck{background:var(--co);border-color:var(--co);transform:scale(1.08)}
+.drow[aria-pressed=true] .dck::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+.drow small{display:block;margin-top:2px;font-size:12px;color:var(--mute)}
+.drow.oth{border-style:dashed}.drow.oth[aria-pressed=true]{border-style:solid}
+.dother{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s var(--e-out),opacity .25s}
+.dother.open{grid-template-rows:1fr;opacity:1}.dother>div{overflow:hidden;min-height:0;padding:2px}
+.ov.on #f>*{animation:rise .5s var(--e-out) backwards}
+.ov.on #f>:nth-child(2){animation-delay:.03s}.ov.on #f>:nth-child(3){animation-delay:.06s}.ov.on #f>:nth-child(4){animation-delay:.09s}.ov.on #f>:nth-child(5){animation-delay:.12s}
+.ov.on #f>:nth-child(6){animation-delay:.15s}.ov.on #f>:nth-child(7){animation-delay:.18s}.ov.on #f>:nth-child(8){animation-delay:.21s}.ov.on #f>:nth-child(n+9){animation-delay:.24s}
+details.more[open] .two{animation:rise .35s var(--e-out)}
 .ms small{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
 .phase .body{margin-top:12px}
 .pf{display:inline-block;width:100%;margin-top:4px;font-size:13px;color:var(--mute)}
@@ -564,10 +599,12 @@ details.more summary,.link{border-radius:6px}
 <div class="ov" id="logOv" role="dialog" aria-modal="true" aria-labelledby="logH"><div class="sheet">
  <div id="logBody"><header><h2 id="logH">Log a session</h2><button class="x" type="button" data-close aria-label="Close">×</button></header>
  <form class="qf" id="f" autocomplete="off">
-  <div class="lstep"><div id="lStep" style="min-width:0"></div><button class="link" type="button" id="lChange" aria-expanded="false" aria-controls="lPick" style="flex:none">Change</button></div>
-  <div id="lPick" class="hide"><label for="fMs">Working on</label><select id="fMs"></select></div>
+  <button type="button" class="lstep" id="lChange" aria-expanded="false" aria-controls="lPick"><span id="lStep" style="min-width:0;flex:1"></span><span class="lstep-c">Change<i aria-hidden="true"></i></span></button>
+  <input type="hidden" id="fMs">
+  <div class="lpick" id="lPick" inert><div class="lpick-in"><input id="lFind" type="search" placeholder="Search milestones" aria-label="Search milestones" autocomplete="off" spellcheck="false"><div class="lpick-list" id="lPickList"></div></div></div>
   <div id="lTitleMain"></div>
-  <div id="lDidRow"><label id="didLbl">What did you practice? <span class="msg">(tap any that apply)</span></label><div class="chips" id="didChips" role="group" aria-labelledby="didLbl"></div></div>
+  <div id="lDidRow"><div class="lhead"><label id="didLbl">What did you practice?</label><span class="msg" id="didN" aria-live="polite"></span></div><div class="dlist" id="didChips" role="group" aria-labelledby="didLbl"></div>
+   <div class="dother" id="dOther" inert><div><input id="fOther" maxlength="140" placeholder="What else did you practice?" aria-label="What else did you practice?" style="margin-top:8px"></div></div></div>
   <p class="msg hide" id="lBox" style="margin:0">Boxes count toward this milestone by themselves. Set the difficulty and the help you used under More.</p>
   <div><label id="minLbl">How long?</label><div class="chips" id="chips" role="group" aria-labelledby="minLbl"></div></div>
   <div><label for="fLearn">One thing you learned <span class="msg">(+15 XP, becomes a quiz card)</span></label><input id="fLearn" placeholder="Something you could explain tomorrow"></div>
@@ -626,7 +663,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.12.0';
+const APP_VERSION='3.13.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -1062,23 +1099,37 @@ function renderList(){
  const rows=entries.filter(e=>!q||[e.title,e.learned,e.stuck,e.tags].join(' ').toLowerCase().includes(q));
  $('list').innerHTML=!entries.length?'<div class="empty">No sessions yet.</div>':!rows.length?'<div class="empty">Nothing matches.</div>':rows.map(e=>`<article class="e"><h3>${esc(e.title)}</h3>
   <div class="meta"><span class="num">${esc(e.date)}</span><span class="num">${esc(e.minutes)} min</span><span>${esc(typeOf(e))}</span>${e.platform?`<span>${esc(e.platform)}</span>`:''}${msOf(e)?`<span title="${esc(msById(msOf(e)).label)}">${esc(msShort(msById(msOf(e))))}</span>`:''}<span class="num">+${xpOf(e)} XP</span></div>
-  ${e.learned?`<p><b>Learned:</b> ${esc(e.learned)}</p>`:''}${e.stuck?`<p><b>Next:</b> ${esc(e.stuck)}</p>`:''}
+  ${(e.did?.length||e.other)?`<p><b>Practiced:</b> ${esc([...(Array.isArray(e.did)?e.did:[]).map(ckText),e.other||''].filter(Boolean).join(' · '))}</p>`:''}${e.learned?`<p><b>Learned:</b> ${esc(e.learned)}</p>`:''}${e.stuck?`<p><b>Next:</b> ${esc(e.stuck)}</p>`:''}
   ${canWrite?`<div class="row" style="gap:14px"><button class="link" data-ed="${esc(e.id)}" type="button">Edit</button><button class="link" data-wu-e="${esc(e.id)}" type="button">Write it up</button><button class="link del" data-del="${esc(e.id)}" type="button">Delete</button></div>`:''}</article>`).join('');
 }
 
 /* ---------- log sheet ---------- */
 $('fType').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
-const msOpts=()=>{$('fMs').innerHTML='<option value="">Something else (not on the Path)</option>'+PHASES.map((p,i)=>`<optgroup label="Phase ${i+1}: ${esc(p.t)}">${p.m.map(m=>`<option value="${m.id}">${msDone(m)?'✓ ':''}${esc(m.label)}</option>`).join('')}</optgroup>`).join('')};
+/* milestone picker: a searchable list grouped by phase that slides open under the step card */
+function pickList(){const q=$('lFind').value.trim().toLowerCase(),cur=$('fMs').value,now=nowMs(),hit=t=>!q||q.split(/\s+/).every(w=>t.toLowerCase().includes(w));
+ const row=(id,b,sm,dn)=>`<button type="button" class="lopt${dn?' done':''}" data-pick="${id}" aria-pressed="${cur===id}"><span class="rd" aria-hidden="true"></span><span><b>${esc(b)}</b><small>${esc(sm)}</small></span></button>`;
+ let h=hit('something else other not on the path')?'<div class="lgrp">Not on the Path</div>'+row('','Something else','Any study counts toward your streak and XP',0):'';
+ PHASES.forEach((p,i)=>{const ms=p.m.filter(m=>hit(m.label+' '+p.t+' phase '+(i+1)));if(ms.length)h+=`<div class="lgrp">Phase ${i+1} · ${esc(p.t)}</div>`+ms.map(m=>row(m.id,m.label,msDone(m)?'✓ Done':(m===now?'Today\'s step · ':'')+needLine(m),msDone(m))).join('')});
+ $('lPickList').innerHTML=h||'<div class="lnone">No milestone matches that. Try another word.</div>'}
+function setPick(on,focus){const P=$('lPick');P.classList.toggle('open',on);P.inert=!on;$('lChange').setAttribute('aria-expanded',String(on));
+ if(!on)return;$('lFind').value='';pickList();const L=$('lPickList'),c=L.querySelector('[aria-pressed=true]');L.scrollTop=c?c.offsetTop-L.clientHeight/2+c.offsetHeight/2:0;
+ if(focus&&matchMedia('(hover:hover)').matches)setTimeout(()=>$('lFind').focus({preventScroll:true}),80)}
+function pickMs(v){if(v!==$('fMs').value){$('fMs').value=v;logDid=new Set();logOther=false;$('fOther').value='';logDirty=true;logBoxDefaults();logStep();
+  const c=$('lChange');c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap')}setPick(false);$('lChange').focus({preventScroll:true})}
+const ckText=id=>{const i=id.indexOf(':'),c=(msById(id.slice(0,i))?.can||[]).find(x=>x[0]===id.slice(i+1));return c?c[1]:''};
 const defMs=()=>{const e=entries[0];if(e){const l=msById(msOf(e));if(l&&!msDone(l))return l.id;if(e.ms==='')return ''}return nowMs()?.id||''};
 /* The log sheet starts from today's Path step: tap what you practiced, pick a length, done. Everything else is optional. */
-let logDid=new Set();
+let logDid=new Set(),logOther=false;
 function logStep(){const m=msById($('fMs').value)||null,p=m&&phaseOf(m.id);
  $('lStep').innerHTML=m?`<div class="k">${m===nowMs()&&!editId?'Today\'s step':'Working on'} · Phase ${PHASES.indexOf(p)+1}</div><b>${esc(m.label)}</b><div class="msg">${esc(needLine(m))}</div>`
   :'<div class="k">Not on the Path</div><b>Something else</b><div class="msg">Any study counts toward your streak and XP.</div>';
  const tm=m?$('lTitleMore'):$('lTitleMain');if($('fTitleW').parentNode!==tm)tm.appendChild($('fTitleW'));$('lTitleMore').classList.toggle('hide',!m);$('lTitleMain').classList.toggle('hide',!!m);
  $('fTitleLbl').innerHTML=m?'Title <span class="msg">(optional)</span>':'What did you work on?';$('fTitle').placeholder=m?msShort(m):'e.g. a TryHackMe room, a book chapter';
  const cs=m&&!m.target?m.can||[]:[];$('lDidRow').classList.toggle('hide',!cs.length);$('lBox').classList.toggle('hide',m?.source!=='log');
- $('didChips').innerHTML=cs.map(([k,t])=>{const id=ckId(m,k),on=logDid.has(id),seen=!on&&ckOk(id);return `<button type="button" class="chip mchip dchip${seen?' seen':''}" data-did="${id}" aria-pressed="${on}"${seen?' title="Practiced before. Tap if you practiced it again."':''}>${seen?'✓ ':''}${esc(t)}</button>`}).join('')}
+ $('didChips').innerHTML=cs.map(([k,t])=>{const id=ckId(m,k),seen=ckOk(id)&&!logDid.has(id);return `<button type="button" class="drow" data-did="${id}" aria-pressed="${logDid.has(id)}"><span class="dck" aria-hidden="true"></span><span>${esc(t)}${seen?'<small>✓ Practiced before. Tap if you practiced it again.</small>':''}</span></button>`}).join('')
+  +`<button type="button" class="drow oth" data-did="other" aria-pressed="${logOther}"><span class="dck" aria-hidden="true"></span><span>Something else<small>Write your own</small></span></button>`;
+ didMeta()}
+function didMeta(){const n=logDid.size+(logOther?1:0);$('didN').textContent=n?n+' selected':'Tap all that apply';$('dOther').classList.toggle('open',logOther);$('dOther').inert=!logOther}
 function logBoxDefaults(){const m=msById($('fMs').value);if(m?.source!=='log')return;$('fType').value=LAB;$('fDiff').value=m.id==='a_med'?'Medium':'Easy';$('fHelp').value='none';boxToggle();$('more').open=true}
 const chips=()=>{$('chips').innerHTML=MINS.map(m=>`<button type="button" class="chip" data-min="${m}" aria-pressed="${+$('fMin').value===m}">${m} min</button>`).join('')};
 const boxToggle=()=>$$('.boxonly').forEach(b=>b.classList.toggle('hide',$('fType').value!==LAB));
@@ -1087,7 +1138,7 @@ function openLog(e){timerLog=false;logDirty=false;$('fMsg').dataset.arm='';lastF
  $('fDate').value=e?e.date:ymd(new Date());$('fMin').value=e?e.minutes:selMin;$('fType').value=e?typeOf(e):(TYPES.includes(mem.type)?mem.type:TYPES[0]);$('fPlat').value=e?(e.platform||''):(mem.plat||'');
  $('plats').innerHTML=[...new Set([...entries.map(x=>x.platform),...PLATS].filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('');
  $('fTitle').value=e?e.title:'';$('fLearn').value=e?.learned||'';$('fDiff').value=e?.difficulty||'Easy';$('fHelp').value=e?.help||'none';
- msOpts();$('fMs').value=e?msOf(e):defMs();logDid=new Set(e&&Array.isArray(e.did)?e.did:[]);$('lPick').classList.toggle('hide',!e);$('lChange').setAttribute('aria-expanded',String(!!e));$('fStat').value=e?.status||'done';$('fTags').value=e?.tags||'';$('fStuck').value=e?.stuck||'';$('more').open=!!e;
+ $('fMs').value=e?msOf(e):defMs();logDid=new Set(e&&Array.isArray(e.did)?e.did:[]);logOther=!!e?.other;$('fOther').value=e?.other||'';setPick(false);$('lChange').classList.remove('swap');$('fStat').value=e?.status||'done';$('fTags').value=e?.tags||'';$('fStuck').value=e?.stuck||'';$('more').open=!!e;
  $('logH').textContent=e?'Edit session':'Log a session';$('fSave').textContent=e?'Save changes':'Log it';
  $('recent').innerHTML=[...new Set([settings.focus,...entries.map(x=>x.title)].filter(Boolean))].slice(0,12).map(t=>`<option value="${esc(t)}">`).join('');
  boxToggle();if(!e)logBoxDefaults();chips();logStep();$('logBody').classList.remove('hide');$('winBody').classList.add('hide');ovShow($('logOv'));setTimeout(()=>$('fLearn').focus({preventScroll:true}),60)}
@@ -1109,14 +1160,23 @@ document.addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const ov=[...$
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ovOn($('wuOv'))){closeWu();return}if(ev.key==='Escape'&&ovOn($('logOv')))softCloseLog();
  if((ev.key==='n'||ev.key==='N')&&!ev.metaKey&&!ev.ctrlKey&&!ev.target.closest('input,textarea,select')&&!$$('.ov.on:not(.out)').length){ev.preventDefault();openLog()}});
 $('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-min]');if(!b)return;selMin=+b.dataset.min;$('fMin').value=selMin;chips()});
-$('fMin').addEventListener('input',chips);$('fMs').addEventListener('change',()=>{logDid=new Set();logBoxDefaults();logStep()});
-$('lChange').addEventListener('click',()=>{const h=$('lPick').classList.toggle('hide');$('lChange').setAttribute('aria-expanded',String(!h));if(!h)$('fMs').focus()});
-$('didChips').addEventListener('click',ev=>{const b=ev.target.closest('[data-did]');if(!b)return;const id=b.dataset.did;logDid.has(id)?logDid.delete(id):logDid.add(id);logDirty=true;logStep()});$('fType').addEventListener('change',boxToggle);
+$('fMin').addEventListener('input',chips);
+$('lChange').addEventListener('click',()=>setPick(!$('lPick').classList.contains('open'),true));
+$('lFind').addEventListener('input',pickList);
+$('lFind').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();const b=$('lPickList').querySelector('[data-pick]');if(b)pickMs(b.dataset.pick)}
+ else if(ev.key==='ArrowDown'){ev.preventDefault();$('lPickList').querySelector('[data-pick]')?.focus()}});
+$('lPickList').addEventListener('click',ev=>{const b=ev.target.closest('[data-pick]');if(b)pickMs(b.dataset.pick)});
+$('lPickList').addEventListener('keydown',ev=>{if(ev.key!=='ArrowDown'&&ev.key!=='ArrowUp')return;ev.preventDefault();const bs=[...$('lPickList').querySelectorAll('[data-pick]')],i=bs.indexOf(document.activeElement);
+ if(ev.key==='ArrowUp'&&i<=0){$('lFind').focus();return}bs[Math.min(bs.length-1,i+(ev.key==='ArrowDown'?1:-1))]?.focus()});
+$('lPick').addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();setPick(false);$('lChange').focus({preventScroll:true})}});
+$('didChips').addEventListener('click',ev=>{const b=ev.target.closest('[data-did]');if(!b)return;const id=b.dataset.did;logDirty=true;
+ if(id==='other'){logOther=!logOther;b.setAttribute('aria-pressed',String(logOther));didMeta();if(logOther)setTimeout(()=>$('fOther').focus({preventScroll:true}),60);return}
+ logDid.has(id)?logDid.delete(id):logDid.add(id);b.setAttribute('aria-pressed',String(logDid.has(id)));didMeta()});$('fType').addEventListener('change',boxToggle);
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();if(!db){$('fMsg').textContent='Not connected yet.';return}
  const isBox=$('fType').value===LAB,old=editId?entries.find(x=>x.id===editId):null;
  const body={date:$('fDate').value||ymd(new Date()),minutes:Math.max(0,Math.round(+$('fMin').value||0)),type:$('fType').value,platform:$('fPlat').value.trim(),title:$('fTitle').value.trim(),
-  difficulty:isBox?$('fDiff').value:'',help:isBox?$('fHelp').value:'',status:$('fStat').value,ms:$('fMs').value,did:$('fMs').value?[...logDid].filter(id=>id.startsWith($('fMs').value+':')):[],tags:$('fTags').value.trim(),learned:$('fLearn').value.trim(),stuck:$('fStuck').value.trim(),
+  difficulty:isBox?$('fDiff').value:'',help:isBox?$('fHelp').value:'',status:$('fStat').value,ms:$('fMs').value,did:$('fMs').value?[...logDid].filter(id=>id.startsWith($('fMs').value+':')):[],other:logOther&&$('fMs').value?$('fOther').value.trim():'',tags:$('fTags').value.trim(),learned:$('fLearn').value.trim(),stuck:$('fStuck').value.trim(),
   createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
  if(!body.title){const m=msById(body.ms);body.title=m?msShort(m):settings.focus||'Study session'}const before=stats();
  $('fSave').disabled=true;$('fMsg').textContent='Saving…';

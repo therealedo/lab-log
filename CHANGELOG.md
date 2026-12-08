@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.13.0 · 2026-12-08
+- The log sheet feels like the rest of the app. Its sections settle in one after another when it opens.
+- "What did you practice?" is now an easy-to-scan checklist with large rows, animated checkmarks and a count of what you picked. A new "Something else" row lets you write your own, and it is saved with the session. Your session list shows what you practiced.
+- Tap the step card to change the milestone. A searchable list grouped by phase slides open, with the current step highlighted and each milestone's progress. The phone's plain dropdown is gone. Arrow keys, Enter and Esc work in the list.
+- Reduced-motion settings turn the animations off, as everywhere else.
+
 ## 3.12.0 · 2026-12-08
 - Simpler logging: the log sheet opens on today's Path step. Tap what you practiced, pick a length, and log it. The title fills itself from the milestone, and "Change" picks another milestone or "Something else". The duplicate milestone chips and dropdown are gone.
 - Clear "done" rules: every milestone lists what you must be able to do without notes, and the minimum practice (hours over study days). The tick unlocks once both are met, then asks for proof. The Path explains this under "When can I mark a milestone done?". Milestones ticked before this version stay done.
