@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.1.0 · 2026-12-08
+- Public journey page: the GitHub Pages address now shows a read-only Journey for recruiters instead of an empty tracker. It is built only from `data/journey.json`, which you export from the Journey view in the Claude version and upload to the repo. Notes, next steps, quiz cards and job applications are never exported. The browser-only tracker moved to `?app`.
+
 ## 3.0.0 · 2026-12-08
 - Platform-agnostic logging: any platform as free text with suggestions, neutral session types, old types mapped automatically.
 - New 5-phase roadmap (38 milestones) from research on entry-level hiring: foundations, defend and assess, get hired, offensive core, pentester transition. Exit criteria, suggested resources and CV-proof milestones.
