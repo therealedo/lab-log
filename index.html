@@ -294,7 +294,7 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
    <div class="card" data-pane="skills"><p class="msg" style="margin:0 0 6px">Check a skill only when you can show proof: a log entry, writeup or project. +30 XP each.</p><div id="skills"></div></div>
    <div class="card hide" data-pane="folio"><form class="mini" id="pf"><input id="pTitle" placeholder="Project or writeup title" aria-label="Project title" required><input id="pLink" placeholder="https://github.com/… (optional)" aria-label="Project link"><button class="btn ghost" type="submit">Add project</button></form><div class="ideas" id="ideas"></div><div id="projects"></div></div>
    <div class="card hide" data-pane="apps"><div class="pipe" id="pipe"></div><form class="mini" id="af"><input id="aCo" placeholder="Company" aria-label="Company" required><input id="aRole" placeholder="Role, e.g. SOC Analyst I" aria-label="Role" required><input id="aLink" placeholder="Job link (optional)" aria-label="Job link"><button class="btn ghost" type="submit">Add application</button></form><div id="apps"></div></div>
-   <div class="card hide" data-pane="writeups"><p class="msg" style="margin:0 0 12px">Turn a session or milestone into a short writeup: what you did, what you found, what you learned, what you'd improve. Claude drafts it from your notes, you edit every line, then publish it on GitHub and paste the link here.</p>
+   <div class="card hide" data-pane="writeups"><p class="msg" style="margin:0 0 12px">Turn a session or milestone into a short writeup: what you did, what you found, what you learned, what you'd improve. It starts filled from your notes (inside Claude, Claude can also draft it). Edit every line, publish it on GitHub, then paste the link here.</p>
     <form class="row" id="wuNew"><select id="wuSrc" aria-label="Write up from" style="flex:1 1 16em"></select><button class="btn" type="submit">Start a writeup</button></form><div id="wuList" style="margin-top:12px"></div></div>
    <div class="stack hide" data-pane="career">
     <div class="card jhero" id="jHero"></div>
@@ -354,12 +354,12 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
  <header><h2 id="wuH">Writeup</h2><button class="x" type="button" data-wu-close aria-label="Close">×</button></header>
  <form class="qf" id="wf" autocomplete="off">
   <p class="msg" id="wuFrom" style="margin:-6px 0 0"></p>
-  <div class="row"><button class="btn ghost" type="button" id="wuDraft">Draft with Claude</button><span class="msg" id="wuAi"></span></div>
+  <div class="row hide" id="wuAiRow"><button class="btn ghost" type="button" id="wuDraft">Draft with Claude</button><span class="msg" id="wuAi"></span></div>
   <div><label for="wTitle">Title</label><input id="wTitle" required></div>
-  <div class="wsec"><label for="wDid">What I did</label><textarea id="wDid"></textarea></div>
-  <div class="wsec"><label for="wFound">What I found</label><textarea id="wFound"></textarea></div>
-  <div class="wsec"><label for="wLearned">What I learned</label><textarea id="wLearned"></textarea></div>
-  <div class="wsec"><label for="wImprove">What I'd improve</label><textarea id="wImprove"></textarea></div>
+  <div class="wsec"><label for="wDid">What I did</label><textarea id="wDid" placeholder="The lab, course or project, what you set out to do, and the steps you took."></textarea></div>
+  <div class="wsec"><label for="wFound">What I found</label><textarea id="wFound" placeholder="What you discovered: open services, a weakness, a log entry that gave it away, the answer."></textarea></div>
+  <div class="wsec"><label for="wLearned">What I learned</label><textarea id="wLearned" placeholder="The idea you could now explain to someone else, in your own words."></textarea></div>
+  <div class="wsec"><label for="wImprove">What I'd improve</label><textarea id="wImprove" placeholder="What you would do differently, automate, or study next."></textarea></div>
   <div class="two"><div><label for="wMs">Counts toward</label><select id="wMs"></select></div><div><label for="wLink">Published at</label><input id="wLink" type="url" placeholder="https://github.com/…"></div></div>
   <p class="msg" style="margin:0">Read every line before you publish. If you can't explain a sentence in an interview, rewrite it.</p>
   <div class="row"><button class="btn" type="submit" id="wSave">Save draft</button><button class="btn ghost" type="button" id="wPub">Mark published</button></div>
@@ -751,7 +751,7 @@ function openWu(w,src){wuLast=document.activeElement;wuId=w?w.id:null;wuSrc=w?(w
  $('wMs').innerHTML='<option value="">Nothing, just a proof piece</option>'+WU_MS.map(id=>`<option value="${id}">${esc(msById(id).label)}</option>`).join('');
  const v=w||{title:S?(S.m?S.m.label:S.list[0]?.title||''):'',ms:wuDefMs(S),link:'',...wuLocal(S)};
  $('wTitle').value=v.title||'';$('wMs').value=v.ms||'';$('wLink').value=v.link||'';for(const [k,id] of WU_F)$(id).value=v[k]||'';
- wuSync();wuDirty=false;$('wuOv').classList.add('on');setTimeout(()=>$('wTitle').focus(),60)}
+ $('wuAiRow').classList.toggle('hide',!sample);wuSync();wuDirty=false;$('wuOv').classList.add('on');setTimeout(()=>$('wTitle').focus(),60)}
 const wuSync=()=>{const pub=wuSt==='Published';$('wPub').textContent=pub?'Move back to draft':'Mark published';$('wSave').textContent=pub?'Save changes':'Save draft'};
 async function saveWu(status,quiet){if(!db||!canWrite)return false;const b=wuRead();if(!b.title){$('wMsg').textContent='Give it a title first.';$('wTitle').focus();return false}
  if(b.link&&!okUrl(b.link)){$('wMsg').textContent='The link must start with https://';$('wLink').focus();return false}
