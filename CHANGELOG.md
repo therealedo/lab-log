@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.9.2 · 2026-12-08
+- Web version: two open tabs no longer overwrite each other's sessions, and a full browser storage now says so instead of showing the reward screen for a session it never saved.
+- Restoring a backup can't write outside its own collections, and numbers read from a backup can't inject markup.
+- A published writeup that already counts toward "Publish 2 writeups" (or the box writeups milestone) can't be added again as proof to count twice, and the same proof can't be attached twice.
+- Reset everything also stops a running study timer.
+
 ## 3.9.1 · 2026-12-08
 - Security fix for "Connect your own AI": the key is no longer stored readable in the browser. By default it is held in the tab's memory only. "Remember on this device" now saves it encrypted with a passphrase (AES-256-GCM, PBKDF2 with 600,000 iterations), and you unlock it each visit. The plain-text copy saved by 3.9.0 is deleted on load.
 - The GitHub Pages copy now ships a strict Content Security Policy: only the app's own script can run.
