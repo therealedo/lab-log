@@ -596,23 +596,15 @@
     "5 box or lab writeups",
     "Full practice pentest report"
   ],
-  "ranks_suggestion": [
+  "ranks": [
     "Newbie",
-    "Terminal Tourist",
-    "Packet Sniffer",
     "Script Smith",
-    "Log Reader",
-    "Risk Spotter",
     "Alert Triager",
-    "Lab Builder",
-    "Bug Spotter",
     "Junior Analyst",
-    "Analyst",
-    "Enum Grinder",
     "Privesc Hopper",
-    "AD Wanderer",
     "Junior Pentester"
   ],
+  "ranks_note": "Ranks follow phases, not XP. ranks[0] is the starting rank and ranks[i] unlocks when phases 1 to i are all finished. The XP level stays a plain number.",
   "sources": [
     "https://www.isc2.org/Insights/2025/06/cybersecurity-hiring-trends-study",
     "https://www.commandzero.ai/blog/soc-analyst-career-path-tier-1-automation",

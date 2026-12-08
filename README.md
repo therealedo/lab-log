@@ -19,10 +19,10 @@ I work full time and I have started learning security several times, then droppe
 | Area | What it does |
 |---|---|
 | **Quick log** | Minute presets, a pre-filled current focus, one "what I learned" line. Details such as platform, lab difficulty, hints used and next step are optional. Press `N` anywhere to log. |
-| **Habit loop** | A streak on your chosen study days, streak freezes, 3 daily quests (log, note, recall) with a bonus for clearing all 3, XP, 15 ranks and 22 badges. A reward screen after every log. |
+| **Habit loop** | A streak on your chosen study days, streak freezes, 3 daily quests (log, note, recall) with a bonus for clearing all 3, XP levels and 22 badges. Six ranks that unlock only when you finish a roadmap phase. A reward screen after every log. |
 | **Recall drill** | Claude turns each note into a specific question. Cards come back after 1, 3, 7, 16 and 35 days, a miss starts a card over, and the drill ends at "Done for today". An optional "harder question" mode asks Claude for a scenario question from one of your notes, set in your first target role, with a hint before the answer. |
 | **Roadmap** | 5 phases from foundations to a first job and on to pentesting. 39 milestones, auto-counters fed by the log, "done when" exit criteria, and CV-proof milestones. Certifications are optional goals, never gates. |
-| **Job readiness** | 3 realistic entry roles, each scored from the skills you can prove. A portfolio list and an application pipeline from Saved to Offer. |
+| **Job readiness** | 3 realistic entry roles, each scored only from skills with proof attached (a logged session, a writeup, a project or a link). Finishing a milestone suggests the skills it covers. A portfolio list and an application pipeline from Saved to Offer. |
 | **Writeups** | Turn a session or milestone into a short writeup. Claude drafts it from your notes, you edit it and publish it on GitHub. |
 | **Career** | Proof first: published writeups, shipped projects and proof milestones with links, then hours, time per skill and a dated timeline. Copy resume bullets, or export `journey.md`. |
 | **Public page** | The web address shows a read-only copy of my Career page. It is built only from `data/journey.json`, a file I export from the Career page and upload to this repo. Notes, next steps, quiz cards and applications are never in it. Delete the file to take the page down. |

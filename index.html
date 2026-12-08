@@ -139,6 +139,9 @@ details.more .two{margin-top:10px}
 .ms.done>span:first-of-type{color:var(--mute);text-decoration:line-through}
 .ms small{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
 .phase .body{margin-top:12px}
+.pf{display:inline-block;width:100%;margin-top:4px;font-size:13px;color:var(--mute)}
+.pf a,.pf .link{font-size:13px;padding:0}.pf .link{margin-left:6px}
+.pf .need{color:var(--heat);font-weight:600}
 .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.5;vertical-align:1px;white-space:nowrap;background:color-mix(in srgb,var(--heat) 22%,transparent);color:light-dark(#8a4b00,#ffcf8a)}
 
 /* jobs */
@@ -146,6 +149,10 @@ details.more .two{margin-top:10px}
 .role p{font-size:14px;color:var(--mute);margin:6px 0 12px}
 .role .big{font-family:"JetBrains Mono",monospace;font-size:28px}
 .role.ready{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co)}
+.bar i.claim{opacity:.3}
+.pfk{display:flex;gap:6px;flex-wrap:wrap}
+.pfk button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:40px;font-weight:600;cursor:pointer;color:var(--mute)}
+.pfk button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .item{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 .item small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .item select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
@@ -287,15 +294,15 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
    <div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h2>Goals</h2><span class="msg">Optional. Certs, a job, a skill. +200 XP when done.</span></div>
     <div id="goals"></div><div class="ideas" id="gSugg"></div>
     <form class="gform" id="gf"><input id="gTitle" placeholder="e.g. Pass Security+, land a SOC role" aria-label="Goal" required><select id="gKind" aria-label="Kind"><option>Certification</option><option>Job</option><option>Skill</option><option>Project</option><option>Other</option></select><input id="gDue" type="date" aria-label="Target date"><button class="btn ghost" type="submit">Add goal</button></form></div>
-   <p class="msg" style="margin:0 0 14px">Five phases: foundations, the first job, then on to pentesting. Any platform counts, and the "Try" lists are only suggestions. +100 XP per milestone. CV proof milestones feed your Career page in Jobs.</p>
+   <p class="msg" style="margin:0 0 14px">Five phases: foundations, the first job, then on to pentesting. Any platform counts, and the "Try" lists are only suggestions. +100 XP per milestone. CV proof milestones ask for proof (a link, a session, a writeup or a project) and feed your Career page in Jobs. Your rank goes up each time you finish a phase.</p>
    <div id="phases"></div>
   </section>
 
   <section class="view" data-view="jobs">
-   <p class="msg" style="margin:-8px 0 14px">Pentest roles come later. These three are the realistic first doors, ordered by how fast you can get in. Your Medicare and HIPAA background is a real edge. A role says "apply now" at 70%.</p>
+   <p class="msg" style="margin:-8px 0 14px">Pentest roles come later. These three are the realistic first doors, ordered by how fast you can get in. Your Medicare and HIPAA background is a real edge. A role says "apply now" when 70% of its skills have proof.</p>
    <div class="roles" id="roles"></div>
    <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Skills</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="writeups" aria-pressed="false">Writeups</button><button type="button" data-seg="apps" aria-pressed="false">Applications</button><button type="button" data-seg="career" aria-pressed="false">Career</button></div>
-   <div class="card" data-pane="skills"><p class="msg" style="margin:0 0 6px">Check a skill only when you can show proof: a log entry, writeup or project. +30 XP each.</p><div id="skills"></div></div>
+   <div class="card" data-pane="skills"><p class="msg" style="margin:0 0 6px">Tick a skill and attach proof: a logged session, a writeup, a project or a link. Only skills with proof count toward readiness. +30 XP each.</p><div id="skills"></div></div>
    <div class="card hide" data-pane="folio"><form class="mini" id="pf"><input id="pTitle" placeholder="Project or writeup title" aria-label="Project title" required><input id="pLink" placeholder="https://github.com/… (optional)" aria-label="Project link"><button class="btn ghost" type="submit">Add project</button></form><div class="ideas" id="ideas"></div><div id="projects"></div></div>
    <div class="card hide" data-pane="apps"><div class="pipe" id="pipe"></div><form class="mini" id="af"><input id="aCo" placeholder="Company" aria-label="Company" required><input id="aRole" placeholder="Role, e.g. SOC Analyst I" aria-label="Role" required><input id="aLink" placeholder="Job link (optional)" aria-label="Job link"><button class="btn ghost" type="submit">Add application</button></form><div id="apps"></div></div>
    <div class="card hide" data-pane="writeups"><p class="msg" style="margin:0 0 12px">Turn a session or milestone into a short writeup: what you did, what you found, what you learned, what you'd improve. It starts filled from your notes (inside Claude, Claude can also draft it). Edit every line, publish it on GitHub, then paste the link here.</p>
@@ -357,6 +364,18 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
  <div id="winBody" class="win hide"></div>
 </div></div>
 
+<div class="ov" id="pfOv" role="dialog" aria-modal="true" aria-labelledby="pfH"><div class="sheet">
+ <header><h2 id="pfH">Add proof</h2><button class="x" type="button" data-pfclose aria-label="Close">×</button></header>
+ <p class="msg" id="pfFor" style="margin:-6px 0 14px"></p>
+ <form class="qf" id="pfF" autocomplete="off" novalidate>
+  <div class="pfk" role="group" aria-label="Kind of proof"><button type="button" data-pk="entry">A session</button><button type="button" data-pk="writeup">A writeup</button><button type="button" data-pk="project">A project</button><button type="button" data-pk="link">A link</button></div>
+  <div data-pkp="entry"><label for="pfE">Session that shows it</label><select id="pfE"></select></div>
+  <div data-pkp="writeup"><label for="pfW">Writeup</label><select id="pfW"></select></div>
+  <div data-pkp="project"><label for="pfP">Portfolio project</label><select id="pfP"></select></div>
+  <div data-pkp="link"><label for="pfL">Link to the work</label><input id="pfL" type="url" inputmode="url" placeholder="https://github.com/…"></div>
+  <button class="btn big" id="pfSave" type="submit">Save proof</button><span class="msg" id="pfMsg" role="status"></span>
+ </form>
+</div></div>
 <div class="ov" id="wuOv" role="dialog" aria-modal="true" aria-labelledby="wuH"><div class="sheet">
  <header><h2 id="wuH">Writeup</h2><button class="x" type="button" data-wu-close aria-label="Close">×</button></header>
  <form class="qf" id="wf" autocomplete="off">
@@ -387,7 +406,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.4.0';
+const APP_VERSION='3.5.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -396,7 +415,7 @@ const PLATS=['HTB Academy','Hack The Box','TryHackMe','PortSwigger Academy','Ove
 const MINS=[10,25,45,90],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const VIEWS=[['home','Today','i-home'],['quiz','Quiz','i-quiz'],['path','Path','i-path'],['jobs','Jobs','i-jobs'],['me','Me','i-me']];
 const PHASES=[{"id": "ph1", "t": "Foundations", "d": "Linux, networking, the web, Python, Git", "weeks": "1-10", "hours": 50, "exit": "You can move around Linux without notes, explain what happens when you load a URL, and have two public repos.", "m": [{"id": "f1", "label": "Linux command line: files, permissions, processes, pipes, SSH", "res": ["HTB Academy: Linux Fundamentals", "OverTheWire Bandit (free)", "s4vitar Linux videos"]}, {"id": "f2", "label": "Networking: TCP/IP, DNS, HTTP, read a packet capture in Wireshark", "res": ["HTB Academy: Introduction to Networking", "Wireshark sample captures (free)"]}, {"id": "f3", "label": "Lab VM and a notes system set up"}, {"id": "f5", "label": "How web apps work: requests, cookies, sessions, APIs", "res": ["HTB Academy: Introduction to Web Applications, Web Requests"]}, {"id": "f6", "label": "Git and GitHub basics: commit, branch, README", "res": ["The Lab Log repo itself is the practice"]}, {"id": "f4", "label": "Ship a small Python tool on GitHub (port scanner or log parser)", "proof": true}, {"id": "f7", "label": "Publish 2 short 'what I learned' writeups", "proof": true, "target": 2}]}, {"id": "ph2", "t": "Defend and assess", "d": "The skills the three entry roles share, plus your healthcare edge", "weeks": "11-28", "hours": 90, "exit": "You have a HIPAA risk assessment and a home SOC lab investigation published, and you can talk through both in an interview.", "m": [{"id": "d1", "label": "HIPAA Security Rule and NIST CSF 2.0: know the safeguards and how a risk analysis works", "res": ["HHS Security Risk Assessment (SRA) Tool (free)", "NIST CSF 2.0 quick start guides (free)"]}, {"id": "d2", "label": "Project: HIPAA security risk assessment with a risk register (AssuroFlow or a fictional Medicare agency)", "proof": true}, {"id": "d3", "label": "Windows and Active Directory basics: users, groups, event logs", "res": ["HTB Academy: Windows Fundamentals, Introduction to Active Directory"]}, {"id": "d4", "label": "Logs and SIEM: search, build a detection, triage an alert", "res": ["HTB Academy: Security Monitoring & SIEM Fundamentals", "Wazuh or Splunk free tier", "TryHackMe SOC rooms"]}, {"id": "d5", "label": "Incident response process and phishing email analysis", "res": ["HTB Academy: Incident Handling Process"]}, {"id": "d6", "label": "Vulnerability scanning: Nmap and one scanner, then rank and explain the findings", "res": ["HTB Academy: Network Enumeration with Nmap", "Nessus Essentials (free)"]}, {"id": "d7", "label": "Project: home SOC lab. Attack your own VM, detect it in the SIEM, write up the investigation", "proof": true}, {"id": "d8", "label": "AI as a co-worker: run 3 investigations with an AI assistant and document where it was wrong", "proof": true, "target": 3}]}, {"id": "ph3", "t": "Get hired", "d": "Web security proof piece, CV, applications. Overlaps with the end of phase 2", "weeks": "24-44", "hours": 80, "exit": "A role is at 70% readiness, your portfolio is public, and you are sending tailored applications every week.", "m": [{"id": "w2", "label": "OWASP Top 10: explain each one and find it in a lab", "res": ["PortSwigger Web Security Academy (free)", "HTB Academy: Web Attacks"]}, {"id": "w1", "label": "Comfortable with a web proxy (Burp Suite)", "res": ["HTB Academy: Using Web Proxies"]}, {"id": "w4", "label": "Project: security review of AssuroFlow with written findings and fixes", "proof": true}, {"id": "h1", "label": "Take on a security task at your current job (HIPAA risk analysis, vendor review, phishing awareness)", "proof": true}, {"id": "h2", "label": "CV and LinkedIn rewritten around projects and the Medicare background", "proof": true}, {"id": "h3", "label": "Portfolio page live with at least 3 proof pieces", "proof": true}, {"id": "h4", "label": "Interview prep: 20 common questions answered out loud, 3 project stories ready"}, {"id": "h7", "label": "Walk through the Lab Log code until you can explain every part of it, because interviewers probe your projects"}, {"id": "h5", "label": "25 tailored applications sent", "target": 25, "source": "applications"}, {"id": "h6", "label": "Talk to 5 people who work in security (meetups, LinkedIn, healthcare security groups)", "target": 5}]}, {"id": "ph4", "t": "Offensive core", "d": "Keep studying after the job lands: enumeration, web attacks, privilege escalation, AD", "weeks": "45-90", "hours": 230, "exit": "You can take an easy box from scan to root alone, with your own methodology notes.", "m": [{"id": "w3", "label": "Personal enumeration methodology note"}, {"id": "a_easy", "label": "10 easy boxes solo, any platform", "target": 10, "source": "log"}, {"id": "o1", "label": "Web attacks in depth: injection, auth, access control, file upload, SSRF"}, {"id": "p1", "label": "Linux privilege escalation"}, {"id": "p2", "label": "Windows privilege escalation"}, {"id": "p3", "label": "Active Directory enumeration and attacks"}, {"id": "a_med", "label": "5 medium boxes, one hint at most", "target": 5, "source": "log"}, {"id": "o2", "label": "Publish 5 box or lab writeups", "proof": true, "target": 5}]}, {"id": "ph5", "t": "Pentester transition", "d": "Reports, specialisation and the move into an offensive role", "weeks": "90+", "hours": null, "exit": "You can run a full test and write the report, which is what pentest leads hire on.", "m": [{"id": "c2", "label": "Write a full practice pentest report", "proof": true}, {"id": "t1", "label": "Finish a multi-machine lab or network end to end"}, {"id": "t2", "label": "One real-world finding: bug bounty, responsible disclosure, or an authorised test at work", "proof": true}, {"id": "t3", "label": "Pick a specialism and go deep: web/API, cloud, AD, or AI/LLM application testing"}, {"id": "t4", "label": "Ask for offensive work in your job (vuln validation, purple team, internal test)"}, {"id": "t5", "label": "Apply to junior pentest or offensive security roles"}]}];
-const RANKS=["Newbie", "Terminal Tourist", "Packet Sniffer", "Script Smith", "Log Reader", "Risk Spotter", "Alert Triager", "Lab Builder", "Bug Spotter", "Junior Analyst", "Analyst", "Enum Grinder", "Privesc Hopper", "AD Wanderer", "Junior Pentester"];
+const RANKS=["Newbie", "Script Smith", "Alert Triager", "Junior Analyst", "Privesc Hopper", "Junior Pentester"];
 const ROLES=[{"id": "grc", "t": "Healthcare security / compliance analyst", "d": "Your fastest door. Risk assessments, policies, audit evidence, vendor reviews. Employers ask for HIPAA knowledge and time in a regulated environment, and you already have both."}, {"id": "soc", "t": "SOC / security analyst", "d": "Still the most common entry title, but AI now does much of the first-pass alert triage. The junior job is shifting to checking AI investigations, tuning detections and clear case notes."}, {"id": "vuln", "t": "Junior vulnerability / AppSec analyst", "d": "Closest to pentesting. Scan, verify, prioritise and write findings. Proof piece: the AssuroFlow review."}];
 const SKILLS=[["linux", "Linux command line", ["soc", "grc", "vuln"]], ["net", "TCP/IP, DNS, HTTP basics", ["soc", "grc", "vuln"]], ["script", "Python or Bash scripting", ["soc", "vuln"]], ["git", "Git and GitHub", ["soc", "vuln"]], ["win", "Windows & Active Directory basics", ["soc", "grc"]], ["siem", "SIEM & log analysis", ["soc"]], ["ir", "Incident response process", ["soc", "grc"]], ["phish", "Phishing & email analysis", ["soc"]], ["hipaa", "HIPAA Security Rule & healthcare compliance", ["grc"]], ["risk", "Risk assessment & risk register (NIST CSF 2.0)", ["grc"]], ["vendor", "Vendor / third-party security review", ["grc"]], ["web", "OWASP Top 10 & web proxy", ["vuln"]], ["scan", "Vulnerability scanning & prioritising", ["soc", "vuln"]], ["cloud", "Cloud basics (identity and access)", ["grc", "vuln"]], ["ai", "Working with AI tools and checking their output", ["soc", "grc", "vuln"]], ["report", "Clear written findings", ["soc", "grc", "vuln"]], ["talk", "Explaining risk to non-technical people", ["soc", "grc", "vuln"]], ["folio", "3+ public projects or writeups", ["soc", "grc", "vuln"]]];
 const SKILL_MS={"linux":["f1","p1"],"net":["f2","f5"],"script":["f4"],"git":["f6","f4"],"win":["d3","p2","p3"],"siem":["d4","d7"],"ir":["d5","d7"],"phish":["d5"],"hipaa":["d1","d2"],"risk":["d1","d2"],"vendor":["h1"],"web":["w2","w1","w4","o1"],"scan":["d6","w3"],"cloud":[],"ai":["d8"],"report":["f7","d2","d7","w4","o2","c2"],"talk":["h1","h2","h4","h6"],"folio":["f7","h3","o2"]};
@@ -405,7 +424,7 @@ const IDEAS=["Lab Log study platform (this app, public repo)", "Python port scan
 const GOAL_SUGG=[{"t": "CompTIA Security+", "why": "The one cert that works as an HR filter: listed in roughly 70% of entry-level SOC postings. Worth it if SOC is the target; the two healthcare GRC postings checked listed no cert.", "when": "Phase 3"}, {"t": "A hands-on blue team cert (HTB CDSA, BTL1, THM SAL1 or Microsoft SC-200)", "why": "Practical proof for SOC roles. Pick one at most.", "when": "Phase 3"}, {"t": "A hands-on pentest cert (HTB CPTS or OSCP)", "why": "CPTS fits the HTB subscription; OSCP is the one hiring leads name most. Only after phase 4.", "when": "Phase 5"}];
 const PST=['Idea','In progress','Done'],AST=['Saved','Applied','Interview','Offer','Rejected'];
 const DEF={weeklyGoal:300,planDays:[2,3,4,5,6],focus:'Linux Fundamentals',slot:'06:15',onboarded:false};
-let db=null,entries=[],done={},counts={},settings={...DEF},career={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],writeups=[],desk=null,sample=null,localMode=false;
+let db=null,entries=[],done={},counts={},settings={...DEF},career={},cproof={},rproof={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],writeups=[],desk=null,sample=null,localMode=false;
 let canWrite=true,loaded=false,setLoaded=false,selMin=45,editId=null,prevL=0,prevB=null,view='home';
 let mem={};try{mem=JSON.parse(localStorage.getItem('lablog.quick')||'{}')}catch(e){}
 if(MINS.includes(+mem.min))selMin=+mem.min;
@@ -450,8 +469,20 @@ function paceTxt(p,mm){const ids=new Set(p.m.map(m=>m.id)),ds=entries.filter(e=>
  const span=(+w[2])-(+w[1])+1,days=Math.max(1,Math.round((day0(new Date())-parse(ds.reduce((a,b)=>a<b?a:b)))/864e5)+1),exp=p.hours*60*Math.min(1,days/(span*7)),gap=exp-mins;
  return t+' · week '+Math.ceil(days/7)+' of about '+span+' · '+(gap<=Math.max(60,exp*.1)?'on pace':hrs(gap)+' behind pace')}
 const lvlOf=xp=>{let L=1;while(xp>=75*L*(L+1))L++;return L};
-const rank=L=>RANKS[Math.min(L,RANKS.length)-1]+(L>RANKS.length?' +'+(L-RANKS.length):'');
-const roleReady=r=>{const s=SKILLS.filter(k=>k[2].includes(r));return Math.round(s.filter(k=>career[k[0]]).length/s.length*100)};
+/* ranks follow finished phases; readiness counts only skills with proof */
+const rankAt=()=>{let i=0;while(i<PHASES.length&&PHASES[i].m.every(msDone))i++;return Math.min(i,RANKS.length-1)};
+const rank=()=>RANKS[rankAt()];
+const proofOk=p=>!!p&&(p.kind==='entry'?entries.some(e=>e.id===p.ref):p.kind==='project'?projects.some(x=>x.id===p.ref):p.kind==='writeup'?writeups.some(w=>w.id===p.ref):p.kind==='link'&&okUrl(p.ref));
+const proofOf=(map,id)=>(Array.isArray(map[id])?map[id]:[]).filter(proofOk);
+const proofLabel=p=>{if(p.kind==='entry'){const e=entries.find(x=>x.id===p.ref);return {t:'Session: '+e.title+' ('+e.date+')'}}
+ if(p.kind==='project'){const x=projects.find(y=>y.id===p.ref);return {t:'Project: '+x.title,href:okUrl(x.link)?x.link:''}}
+ if(p.kind==='writeup'){const w=writeups.find(y=>y.id===p.ref);return {t:'Writeup: '+w.title+(wuPub(w)?'':' (draft)'),href:okUrl(w.link)?w.link:''}}
+ return {t:p.ref.replace(/^https:\/\//,'').replace(/\/$/,''),href:p.ref}};
+const skProven=id=>!!career[id]&&proofOf(cproof,id).length>0;
+const skFrom=id=>career[id]?null:MS.find(m=>(SKILL_MS[id]||[]).includes(m.id)&&msDone(m));
+const roleSk=r=>SKILLS.filter(k=>k[2].includes(r));
+const roleReady=r=>{const s=roleSk(r);return Math.round(s.filter(k=>skProven(k[0])).length/s.length*100)};
+const roleClaimed=r=>{const s=roleSk(r);return Math.round(s.filter(k=>career[k[0]]).length/s.length*100)};
 const BADGES=[
  ['First session','Log anything',S=>entries.length>0],['Never zero','Save a bad day with 10–15 min',S=>entries.some(e=>+e.minutes>0&&+e.minutes<=15)],
  ['Quest clear','Finish all 3 daily quests',S=>[...new Set(entries.map(e=>e.date))].some(k=>questsFor(k).every(Boolean))],
@@ -482,7 +513,7 @@ function render(){
  const S=stats(),{bd,st,week,xp}=S,today=new Date(),tk=ymd(today),P=plan(),goal=settings.weeklyGoal;
  const L=lvlOf(xp),lo=75*(L-1)*L,hi=75*L*(L+1);
  $('pStreak').textContent=st.cur;$('pFrz').textContent=st.fr;$('pLvl').textContent='Lv '+L;
- if(loaded&&prevL&&L>prevL)toast('Level up! You are now '+rank(L));if(loaded)prevL=L;
+ if(loaded&&prevL&&L>prevL)toast('Level up! Level '+L);if(loaded)prevL=L;
  const last=entries[0],logged=!!bd[tk],planned=P.has(today.getDay()),startK=entries.length?entries.reduce((m,e)=>e.date<m?e.date:m,'9999-12-31'):tk;
  let missed=0;for(let d=addDays(day0(today),-1);d>=addDays(day0(today),-7);d=addDays(d,-1)){const k=ymd(d);if(bd[k]||k<startK)break;if(P.has(d.getDay())&&!st.frzDays.has(k))missed++}
  const nextStep=last&&last.stuck?last.stuck:'Open '+(settings.focus||'your current module')+' and do the next section.';
@@ -510,7 +541,7 @@ function render(){
   <p class="msg">${mm[cm.id]?hrs(mm[cm.id])+' logged on this':'No sessions on this one yet'}${cm.target?' · '+Math.min(msCount(cm),cm.target)+'/'+cm.target+' done':''}${cm.res?' · Try: '+esc(cm.res[0]):''}</p>
   <div class="row" style="justify-content:space-between;margin-top:8px"><b>Phase ${PHASES.indexOf(cp)+1}: ${esc(cp.t)}</b><span class="msg num">${n}/${cp.m.length} milestones</span></div>
   <div class="bar"><i style="width:${Math.round(n/cp.m.length*100)}%"></i></div><p class="msg">${esc(paceTxt(cp,mm))}</p>`})();
- $('hLvl').textContent='Level '+L;$('hRank').textContent=rank(L)+' → '+rank(L+1);$('hXp').textContent=xp+' XP';
+ $('hLvl').textContent='Level '+L;const ri=rankAt(),np=PHASES[ri];$('hRank').textContent=ri>=RANKS.length-1?'Rank: '+RANKS[ri]+' · top rank':`Rank: ${RANKS[ri]} · next: ${RANKS[ri+1]} when ${np.t} is done (${np.m.filter(msDone).length}/${np.m.length})`;$('hXp').textContent=xp+' XP';
  $('hBar').style.width=Math.round((xp-lo)/(hi-lo)*100)+'%';$('hToGo').textContent=(hi-xp)+' XP to level '+(L+1);
  const got=BADGES.map(b=>!!b[2](S)),ni=got.indexOf(false);
  $('hNext').innerHTML=ni<0?'<span class="msg">Every badge unlocked.</span>':`${shield(false)}<div><b>Next badge: ${esc(BADGES[ni][0])}</b><div class="msg">${esc(BADGES[ni][1])}</div></div>`;
@@ -557,6 +588,9 @@ async function fillQuestions(){
   if(q){quiz={...quiz,cards:{...(quiz.cards||{}),[e.id]:{...(quiz.cards?.[e.id]||{}),q,qn:note}}};saveQuiz()}else qGenWait=Date.now()+6e4}
  catch(err){qGenWait=Date.now()+(err?.code==='not_granted'?864e5:6e4)}
  qGenBusy=false;renderQuiz()}
+function pfLine(scope,id,map,o){const ps=(Array.isArray(map[id])?map[id]:[]).map((p,i)=>[p,i]).filter(x=>proofOk(x[0]));
+ if(!ps.length&&!o.need)return '';
+ return `<span class="pf">${ps.map(([p,i])=>{const l=proofLabel(p);return `<span>${l.href?`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`:esc(l.t)}${o.rm&&canWrite?`<button class="link del" type="button" data-pfx="${scope}:${id}:${i}" aria-label="Remove this proof">×</button>`:''}</span>`}).join(' · ')}${ps.length?'':'<span class="need">No proof yet.</span>'}${o.need&&canWrite?`<button class="link" type="button" data-pfadd="${scope}:${id}">${ps.length?'+ Add more':'Add proof'}</button>`:''}</span>`}
 function renderPath(){
  $('goals').innerHTML=goals.length?goals.map(g=>`<div class="goal${g.status==='Done'?' done':''}"><input type="checkbox" data-gd="${esc(g.id)}" ${g.status==='Done'?'checked':''} aria-label="Done: ${esc(g.title)}"><div><b>${esc(g.title)}</b><small>${esc(g.kind||'Goal')}${g.due?' · target '+esc(g.due):''}${g.doneAt?' · done '+esc(g.doneAt):''}</small></div><button class="link del" type="button" data-gx="${esc(g.id)}">Remove</button></div>`).join(''):'<div class="msg" style="padding:6px 0">No goals yet. Certs are optional: add one only if it helps the role you want.</div>';
  const haveG=new Set(goals.map(g=>g.title));$('gSugg').innerHTML=GOAL_SUGG.map((g,i)=>haveG.has(g.t)?'':`<button type="button" data-gs="${i}" title="${esc(g.why)}">+ ${esc(g.t)} (${esc(g.when)})</button>`).join('');
@@ -564,8 +598,9 @@ function renderPath(){
  $('phases').innerHTML=PHASES.map((p,pi)=>{let n=0;const items=p.m.map(m=>{const ok=msDone(m);if(ok)n++;
   const tag=(m.proof?'<span class="tag">CV proof</span>':'');
   const res=m.res||mm[m.id]?`<small style="display:block;margin:2px 0 0;white-space:normal">${[mm[m.id]?hrs(mm[m.id])+' logged':'',m.res?'Try: '+esc(m.res.join(' · ')):''].filter(Boolean).join(' · ')}</small>`:'';
+  const pf=m.proof?pfLine('ms',m.id,rproof,m.target?{}:{need:ok,rm:1}):'';
   const wu=canWrite&&(m.proof||WU_MS.includes(m.id))?`<button class="link" type="button" data-wu-ms="${m.id}" style="display:block;font-size:13px">${WU_MS.includes(m.id)?'Write one':'Write it up'}</button>`:'';
-  const body=`<span style="flex:1">${esc(m.label)}${tag}${res}${wu}</span>`;
+  const body=`<span style="flex:1">${esc(m.label)}${tag}${res}${pf}${wu}</span>`;
   if(m.target&&m.source)return `<div class="ms auto${ok?' done':''}"><input type="checkbox" disabled ${ok?'checked':''} aria-label="${esc(m.label)}">${body}<span class="n num">${Math.min(msCount(m),m.target)}/${m.target}</span></div>`;
   if(m.target)return `<div class="ms auto${ok?' done':''}"><input type="checkbox" disabled ${ok?'checked':''} aria-label="${esc(m.label)}">${body}<span class="row" style="gap:6px;flex:none"><button class="link" type="button" data-cnt="${m.id}" data-d="-1" aria-label="Minus one">−</button><span class="num">${Math.min(msCount(m),m.target)}/${m.target}</span><button class="link" type="button" data-cnt="${m.id}" data-d="1" aria-label="Plus one">+</button></span></div>`;
   return `<label class="ms${ok?' done':''}"><input type="checkbox" data-ms="${m.id}" ${ok?'checked':''} ${canWrite?'':'disabled'}>${body}</label>`}).join('');
@@ -574,8 +609,8 @@ function renderPath(){
    <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/p.m.length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div></details>`}).join('');
 }
 function renderJobs(){
- $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id);return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px"><i style="width:${p}%"></i></div></div>`}).join('');
- $('skills').innerHTML=SKILLS.map(([id,l,r])=>`<label class="ms${career[id]?' done':''}"><input type="checkbox" data-sk="${id}" ${career[id]?'checked':''} ${canWrite?'':'disabled'}><span>${esc(l)}</span><small>${r.length===3?'all roles':r.map(x=>x.toUpperCase()).join(' · ')}</small></label>`).join('');
+ $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id),c=roleClaimed(r.id),gap=roleSk(r.id).filter(k=>career[k[0]]&&!skProven(k[0])).length;return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px;display:flex"><i style="width:${p}%"></i><i class="claim" style="width:${c-p}%"></i></div><div class="msg" style="margin-top:6px;font-size:13px">${gap?gap+' ticked skill'+(gap>1?'s need':' needs')+' proof to count':'Counts skills with proof'}</div></div>`}).join('');
+ $('skills').innerHTML=SKILLS.map(([id,l,r])=>{const on=!!career[id],from=skFrom(id);return `<label class="ms${on?' done':''}"><input type="checkbox" data-sk="${id}" ${on?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${esc(l)}${on?pfLine('sk',id,cproof,{need:1,rm:1}):from?`<span class="pf"><span class="need">Suggested:</span> you finished "${esc(from.label)}". Tick it and add proof.</span>`:''}</span><small>${r.length===3?'all roles':r.map(x=>x.toUpperCase()).join(' · ')}</small></label>`}).join('');
  const have=new Set(projects.map(p=>p.title));
  $('ideas').innerHTML=IDEAS.filter(i=>!have.has(i)).map(i=>`<button type="button" data-idea="${esc(i)}">+ ${esc(i)}</button>`).join('');
  const sel=(list,v,attr,id)=>`<select ${attr}="${esc(id)}" aria-label="Status">${list.map(s=>`<option${s===v?' selected':''}>${s}</option>`).join('')}</select>`;
@@ -595,7 +630,7 @@ function renderMe(S,got){
  $('cal').innerHTML=`<div class="months">${mons}</div><div class="wd"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="calg">${cells}</div>`;renderList();
  const from=ymd(addDays(today,-6)),wk=entries.filter(e=>e.date>=from&&e.date<=tk).sort((a,b)=>a.date<b.date?-1:1),L=lvlOf(S.xp);
  const lines=[`Lab Log weekly report (${from} to ${tk})`,`Total: ${wk.reduce((s,e)=>s+(+e.minutes||0),0)} min across ${new Set(wk.map(e=>e.date)).size} day(s), goal ${settings.weeklyGoal}`,
-  `Streak ${S.st.cur} (best ${S.st.best}, ${S.st.fr} freezes) · Level ${L} ${rank(L)} · ${S.xp} XP`,`Job readiness: ${ROLES.map(r=>r.t+' '+roleReady(r.id)+'%').join(', ')}`,''];
+  `Streak ${S.st.cur} (best ${S.st.best}, ${S.st.fr} freezes) · Level ${L} · Rank ${rank()} · ${S.xp} XP`,`Job readiness (skills with proof): ${ROLES.map(r=>r.t+' '+roleReady(r.id)+'%').join(', ')}`,''];
  if(!wk.length)lines.push('No sessions this week.');
  for(const e of wk){lines.push(`- ${e.date} · ${e.minutes} min · ${e.title} [${e.status}]`);if(e.learned)lines.push(`  Learned: ${e.learned}`);if(e.stuck)lines.push(`  Stuck/next: ${e.stuck}`)}
  $('rep').textContent=lines.join('\n');
@@ -710,15 +745,58 @@ $('fc').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='qOw
 $('aiOut').addEventListener('click',ev=>{const b=ev.target.closest('#aiDone');if(!b||!db)return;b.disabled=true;b.textContent='Counted for today';quizDay();saveQuiz();render()});
 
 /* ---------- path, jobs ---------- */
-let msBusy=Promise.resolve();const saveRoad=()=>{const snap={done:{...done},counts:{...counts}};msBusy=msBusy.then(()=>db&&db.doc('progress/roadmap').set(snap)).catch(()=>{})};
-$('phases').addEventListener('change',ev=>{const id=ev.target.dataset?.ms;if(!id||!db)return;done={...done,[id]:ev.target.checked?ymd(new Date()):false};if(ev.target.checked)toast('+100 XP · milestone done');render();saveRoad()});
-$('phases').addEventListener('click',ev=>{const b=ev.target.closest('[data-cnt]');if(!b||!db)return;ev.preventDefault();const id=b.dataset.cnt,m=MS.find(x=>x.id===id),was=msDone(m);
- counts={...counts,[id]:Math.max(0,(+counts[id]||0)+(+b.dataset.d))};const now=msDone(m);if(now&&!was){done={...done,[id]:ymd(new Date())};toast('+100 XP · milestone done')}else if(!now&&was)done={...done,[id]:false};render();saveRoad()});
+let msBusy=Promise.resolve();const saveRoad=()=>{const snap={done:{...done},counts:{...counts},proof:{...rproof}};msBusy=msBusy.then(()=>db&&db.doc('progress/roadmap').set(snap)).catch(()=>{})};
+const msToast=(m,r0)=>{const sk=SKILLS.filter(k=>(SKILL_MS[k[0]]||[]).includes(m.id)&&!career[k[0]]).map(k=>k[1]),r=rankAt();
+ toast(r>r0?'New rank: '+RANKS[r]+'. '+PHASES[r-1].t+' is done.':'+100 XP · milestone done'+(sk.length?'. Claim '+sk.join(', ')+' in Jobs.':''))};
+$('phases').addEventListener('change',ev=>{const id=ev.target.dataset?.ms;if(!id||!db)return;const m=MS.find(x=>x.id===id),r0=rankAt();
+ if(ev.target.checked&&m.proof&&!proofOf(rproof,id).length){ev.target.checked=false;openProof({scope:'ms',id});return}
+ done={...done,[id]:ev.target.checked?ymd(new Date()):false};if(ev.target.checked)msToast(m,r0);render();saveRoad()});
+$('phases').addEventListener('click',ev=>{const b=ev.target.closest('[data-cnt]');if(!b||!db)return;ev.preventDefault();const id=b.dataset.cnt,m=MS.find(x=>x.id===id),was=msDone(m),r0=rankAt(),d=+b.dataset.d;
+ if(m.proof&&d>0){openProof({scope:'ms',id});return}
+ counts={...counts,[id]:Math.max(0,(+counts[id]||0)+d)};if(m.proof&&(rproof[id]||[]).length>counts[id])rproof={...rproof,[id]:rproof[id].slice(0,counts[id])};
+ const now=msDone(m);if(now&&!was){done={...done,[id]:ymd(new Date())};msToast(m,r0)}else if(!now&&was)done={...done,[id]:false};render();saveRoad()});
 $('gSugg').addEventListener('click',ev=>{const b=ev.target.closest('[data-gs]');if(!b||!db)return;const g=GOAL_SUGG[+b.dataset.gs];
  db.collection('goals').doc().set({title:g.t,kind:'Certification',due:'',status:'Active',doneAt:'',createdAt:new Date().toISOString()}).catch(()=>toast('Could not save'))});
-let cBusy=Promise.resolve();
-$('skills').addEventListener('change',ev=>{const id=ev.target.dataset?.sk;if(!id||!db)return;career={...career,[id]:ev.target.checked};render();const snap={...career};
- cBusy=cBusy.then(()=>db.doc('progress/career').set({skills:snap})).catch(()=>{})});
+let cBusy=Promise.resolve();const saveCareer=()=>{const snap={skills:{...career},proof:{...cproof}};cBusy=cBusy.then(()=>db&&db.doc('progress/career').set(snap)).catch(()=>{})};
+$('skills').addEventListener('change',ev=>{const id=ev.target.dataset?.sk;if(!id||!db)return;
+ if(ev.target.checked&&!proofOf(cproof,id).length){ev.target.checked=false;openProof({scope:'sk',id});return}
+ career={...career,[id]:ev.target.checked};if(ev.target.checked)toast('+30 XP · skill proven');render();saveCareer()});
+
+/* ---------- proof sheet ---------- */
+let pfCtx=null,pfKind='entry',pfBack=null;
+const setPk=k=>{pfKind=k;$$('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pk===k));$$('[data-pkp]').forEach(d=>d.classList.toggle('hide',d.dataset.pkp!==k))};
+function openProof(ctx){if(!canWrite)return;pfCtx=ctx;pfBack=document.activeElement;const isSk=ctx.scope==='sk';
+ const label=isSk?SKILLS.find(k=>k[0]===ctx.id)[1]:MS.find(m=>m.id===ctx.id).label;
+ $('pfH').textContent=isSk?'Show you can do it':'Add proof';
+ $('pfFor').textContent=(isSk?'Skill: ':'Milestone: ')+label+'. Pick something you could show in an interview.';
+ const words=String(label).toLowerCase().match(/[a-z0-9+#]{3,}/g)||[],near=isSk?(SKILL_MS[ctx.id]||[]):[ctx.id],hits=e=>{const t=[e.title,e.tags,e.learned].join(' ').toLowerCase();return (near.includes(msOf(e))?10:0)+words.filter(w=>t.includes(w)).length};
+ const es=entries.map(e=>[hits(e),e]).sort((a,b)=>b[0]-a[0]||(a[1].date<b[1].date?1:-1)).slice(0,80).map(x=>x[1]);
+ const cut=t=>t.length>60?t.slice(0,59)+'…':t;
+ $('pfE').innerHTML=es.length?es.map(e=>`<option value="${esc(e.id)}">${esc(e.date+' · '+cut(e.title+(e.learned?': '+e.learned:'')))}</option>`).join(''):'<option value="">No sessions logged yet</option>';
+ $('pfP').innerHTML=projects.length?projects.map(x=>`<option value="${esc(x.id)}">${esc(cut(x.title)+' · '+x.status)}</option>`).join(''):'<option value="">No projects yet. Add one in Jobs, Portfolio.</option>';
+ $('pfW').innerHTML=writeups.length?writeups.map(w=>`<option value="${esc(w.id)}">${esc(cut(w.title)+' · '+(w.status||'Draft'))}</option>`).join(''):'<option value="">No writeups yet. Start one in Jobs, Writeups.</option>';
+ $('pfL').value='';$('pfMsg').textContent='';
+ let pre=null;if(isSk)for(const mid of SKILL_MS[ctx.id]||[]){const ps=proofOf(rproof,mid);if(ps.length){pre=ps[0];break}}
+ setPk(pre?pre.kind:isSk&&entries.length?'entry':'link');
+ if(pre)$({entry:'pfE',project:'pfP',writeup:'pfW'}[pre.kind]||'pfL').value=pre.ref;
+ $('pfOv').classList.add('on');setTimeout(()=>(pfKind==='link'?$('pfL'):$('pfOv').querySelector('[aria-pressed=true]')).focus(),60)}
+function closeProof(){$('pfOv').classList.remove('on');pfCtx=null;render();pfBack?.focus?.()}
+$('pfOv').addEventListener('click',ev=>{if(ev.target===$('pfOv')||ev.target.closest('[data-pfclose]'))closeProof();const b=ev.target.closest('[data-pk]');if(b){setPk(b.dataset.pk);$('pfMsg').textContent=''}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('pfOv').classList.contains('on'))closeProof()});
+$('pfF').addEventListener('submit',ev=>{ev.preventDefault();if(!pfCtx||!db)return;let ref=pfKind==='link'?$('pfL').value.trim():$({entry:'pfE',project:'pfP',writeup:'pfW'}[pfKind]).value;
+ if(pfKind==='link'&&ref&&!/^[a-z]+:\/\//i.test(ref))ref='https://'+ref;
+ const item={kind:pfKind,ref,at:ymd(new Date())};
+ if(!proofOk(item)){$('pfMsg').textContent=pfKind==='link'?'Paste a full link that starts with https://':pfKind==='entry'?'Log a session first, or use a link.':pfKind==='writeup'?'Write one first in Jobs, Writeups, or use a link.':'Add a project first, or use a link.';return}
+ const {scope,id}=pfCtx;
+ if(scope==='sk'){const was=!!career[id];cproof={...cproof,[id]:[...(cproof[id]||[]),item]};career={...career,[id]:true};toast(was?'Proof added':'+30 XP · skill proven');saveCareer()}
+ else{const m=MS.find(x=>x.id===id),was=msDone(m),r0=rankAt();rproof={...rproof,[id]:[...(rproof[id]||[]),item]};
+  if(m.target)counts={...counts,[id]:(+counts[id]||0)+1};else if(!done[id])done={...done,[id]:ymd(new Date())};
+  if(msDone(m)&&!was){if(typeof done[id]!=='string')done={...done,[id]:ymd(new Date())};msToast(m,r0)}else toast('Proof added');saveRoad()}
+ closeProof()});
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-pfadd]'),x=ev.target.closest('[data-pfx]');if(!a&&!x)return;ev.preventDefault();if(!db||!canWrite)return;
+ if(a){const [scope,id]=a.dataset.pfadd.split(':');openProof({scope,id});return}
+ const [scope,id,i]=x.dataset.pfx.split(':'),map=scope==='sk'?cproof:rproof,list=(map[id]||[]).filter((_,j)=>j!==+i);
+ if(scope==='sk'){cproof={...cproof,[id]:list};saveCareer()}else{rproof={...rproof,[id]:list};saveRoad()}render();toast('Proof removed')});
 $$('[data-seg]').forEach(b=>b.addEventListener('click',()=>setSeg(b.dataset.seg)));
 $$('[data-seg2]').forEach(b=>b.addEventListener('click',()=>{$$('[data-seg2]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-pane2]').forEach(p=>p.classList.toggle('hide',p.dataset.pane2!==b.dataset.seg2))}));
 const strip=o=>{const x={...o};delete x.id;return x};
@@ -835,8 +913,8 @@ function journeyData(S){
  ev.sort((a,b)=>a.d<b.d?1:-1);
  const months={};for(const e of entries){const k=e.date.slice(0,7);months[k]=months[k]||{m:0,n:0};months[k].m+=+e.minutes||0;months[k].n++}
  const proof=[...projects.filter(p=>p.status==='Done').map(p=>({k:'Project',t:p.title,href:okUrl(p.link)?p.link:'',d:p.doneAt||''})),...wus.map(w=>({k:'Writeup',t:w.title,href:okUrl(w.link)?w.link:'',d:w.publishedAt||''})),
-  ...MS.filter(m=>m.proof&&msDone(m)&&!wuCount(m.id)).map(m=>({k:'Milestone',t:m.label,href:'',d:typeof done[m.id]==='string'?done[m.id]:''}))].sort((a,b)=>(b.href?1:0)-(a.href?1:0)||String(b.d).localeCompare(String(a.d)));
- return {first,weeks,plats,top,labs,solo,ev,months,proof,writeups:wus,hours:+(S.total/60).toFixed(1),notes:entries.filter(e=>e.learned).length,shipped:projects.filter(p=>p.status==='Done'),skillsProof:SKILLS.filter(k=>career[k[0]]).map(k=>k[1])};
+  ...MS.filter(m=>m.proof&&msDone(m)&&!wuCount(m.id)).map(m=>({k:'Milestone',t:m.label,href:proofOf(rproof,m.id).map(x=>proofLabel(x).href).find(Boolean)||'',d:typeof done[m.id]==='string'?done[m.id]:''}))].sort((a,b)=>(b.href?1:0)-(a.href?1:0)||String(b.d).localeCompare(String(a.d)));
+ return {first,weeks,plats,top,labs,solo,ev,months,proof,writeups:wus,hours:+(S.total/60).toFixed(1),notes:entries.filter(e=>e.learned).length,shipped:projects.filter(p=>p.status==='Done'),skillsProof:SKILLS.filter(k=>skProven(k[0])).map(k=>k[1])};
 }
 const withLink=x=>x.t+(x.href?' ('+x.href+')':'');
 const supportLine=J=>J.first?`${J.hours} hours of hands-on study over ${J.weeks} week${J.weeks>1?'s':''}, ${entries.length} logged session${entries.length===1?'':'s'}${J.labs.length?', '+J.labs.length+' lab'+(J.labs.length>1?'s':'')+' solved ('+J.solo.length+' solo)':''}${J.plats.length?', on '+J.plats.slice(0,4).join(', '):''}.`:'';
@@ -900,7 +978,7 @@ function renderPublic(P){const el=$('pub'),n=v=>+v||0,arr=v=>Array.isArray(v)?v:
    ${proof.length?`<p class="msg" style="margin:12px 0 0">Skills with proof: ${esc(proof.join(', '))}</p>`:''}${plats.length?`<p class="msg" style="margin:8px 0 0">Platforms: ${esc(plats.join(', '))}</p>`:''}</div>
    <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl">${tl||'<div class="msg">Milestones land here.</div>'}</div></div></div>`+foot(String(P.exportedAt||'').slice(0,10))}
 $('bkBtn').addEventListener('click',()=>{const data={app:'lab-log',version:APP_VERSION,exportedAt:new Date().toISOString(),entries:entries.map(strip),projects:projects.map(strip),apps:apps.map(strip),goals:goals.map(strip),writeups:writeups.map(strip),
- ids:{entries:entries.map(e=>e.id),projects:projects.map(e=>e.id),apps:apps.map(e=>e.id),goals:goals.map(e=>e.id),writeups:writeups.map(e=>e.id)},progress:{roadmap:{done,counts},settings,career:{skills:career},quiz}};
+ ids:{entries:entries.map(e=>e.id),projects:projects.map(e=>e.id),apps:apps.map(e=>e.id),goals:goals.map(e=>e.id),writeups:writeups.map(e=>e.id)},progress:{roadmap:{done,counts,proof:rproof},settings,career:{skills:career,proof:cproof},quiz}};
  saveFile('lab-log-backup-'+ymd(new Date())+'.json',JSON.stringify(data,null,1),'application/json')});
 $('rsIn').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f||!db)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='lab-log')throw 0;$('bkMsg').textContent='Restoring…';
@@ -929,7 +1007,7 @@ function renderOb(){const s=obDraft,P=new Set(s.planDays);
  const bodies=[
   `<h1 id="obH">Your cyber training starts here.</h1><p>One habit: study a little on your study days, log it in seconds. Everything else follows.</p>
    <div class="how"><div><b>1</b><span>Study, then tap <strong>Log</strong>. 10 minutes counts.</span></div><div><b>2</b><span>Keep your streak. Rest days never break it, and every 7 days you bank a freeze for a bad day.</span></div>
-   <div><b>3</b><span>Clear 3 daily quests, earn XP, rank up from Newbie to Junior Pentester.</span></div><div><b>4</b><span>Watch your job readiness climb until it says apply.</span></div></div>`,
+   <div><b>3</b><span>Clear 3 daily quests and earn XP. Your rank goes up each time you finish a phase, from Newbie to Junior Pentester.</span></div><div><b>4</b><span>Attach proof to your skills and watch your job readiness climb until it says apply.</span></div></div>`,
   `<h1 id="obH">When do you study?</h1><p>Pick your study days. The rest are rest days.</p><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button type="button" data-od="${d}" aria-pressed="${P.has(d)}">${DN[d]}</button>`).join('')}</div>
    <div style="margin-top:16px"><label for="obSlot">Study time</label><input id="obSlot" type="time" value="${esc(s.slot)}"></div>`,
   `<h1 id="obH">What are you working on first?</h1><p>This pre-fills your log so it takes seconds.</p><label for="obFocus">Current focus</label><input id="obFocus" value="${esc(s.focus)}">
@@ -993,9 +1071,9 @@ go();render();$('ver').textContent='v'+APP_VERSION;
   if(!s.metadata.fromCache){clearTimeout(timer);st.textContent=localMode?'Web version: saved in this browser only. Back up in Me → Settings.':canWrite?'Synced to your Claude account':'Read-only view'}
   loaded=true;render();badgeDock();maybeOnboard()},e=>{clearTimeout(timer);loaded=true;st.textContent='Your log is unavailable right now.';render()});
  const sub=(p,f)=>db.doc(p).onSnapshot(s=>{f(s.exists?s.data()||{}:{});render()},()=>{});
- sub('progress/roadmap',d=>{done={...(d.done||{})};counts={...(d.counts||{})}});
+ sub('progress/roadmap',d=>{done={...(d.done||{})};counts={...(d.counts||{})};rproof={...(d.proof||{})}});
  sub('progress/settings',d=>{settings={...DEF,...d};if(!(+settings.weeklyGoal>=30))settings.weeklyGoal=300;if(!Array.isArray(settings.planDays))settings.planDays=DEF.planDays;setLoaded=true;maybeOnboard()});
- sub('progress/career',d=>{career={...(d.skills||{})}});
+ sub('progress/career',d=>{career={...(d.skills||{})};cproof={...(d.proof||{})}});
  sub('progress/quiz',d=>{quiz={...d,cards:{...(d.cards||{})},days:{...(d.days||{})}};quizLoaded=true});
  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('goals').onSnapshot(s=>{goals=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
