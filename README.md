@@ -1,0 +1,60 @@
+# Lab Log
+
+**A gamified study tracker I built to run my own path into cybersecurity.** Log a session in seconds, protect a streak, clear daily quests, drill your own notes as flashcards, follow a skills roadmap, and turn all of it into CV material automatically.
+
+**[Open the web version](https://therealedo.github.io/lab-log/)** · [Changelog](CHANGELOG.md) · [Roadmap data](data/roadmap.json)
+
+![Today screen: mission card, streak flame, daily quests and level](docs/today.png)
+
+## Why I built it
+
+I work full time and I have started learning security several times, then dropped it. I didn't lack resources. I lacked a system that kept me coming back on the bad days. Lab Log is that system. It is built around three ideas:
+
+1. **Never zero.** Ten minutes counts. Logging takes under 30 seconds, rest days never break the streak, and every 7-day run earns a streak freeze for the day life gets in the way.
+2. **Proof over certificates.** The roadmap is a list of skills to show and pieces to publish, not courses to finish. Any platform counts: HTB, TryHackMe, PortSwigger, a book, a home lab.
+3. **The log is the CV.** Every session, solved lab, milestone and shipped project feeds a Journey page. It writes resume bullets and a Markdown timeline from real data.
+
+## Features
+
+| Area | What it does |
+|---|---|
+| **Quick log** | Minute presets, a pre-filled current focus, one "what I learned" line. Details such as platform, lab difficulty, hints used and next step are optional. Press `N` anywhere to log. |
+| **Habit loop** | A streak on your chosen study days, streak freezes, 3 daily quests (log, note, recall) with a bonus for clearing all 3, XP, 15 ranks and 22 badges. A reward screen after every log. |
+| **Recall drill** | Your own notes come back as flashcards with simple spaced repetition: misses return sooner. An optional "harder question" mode asks Claude to write a scenario question from one of your notes, with a hint before the answer. |
+| **Roadmap** | 5 phases from foundations to a first job and on to pentesting. 38 milestones, auto-counters fed by the log, "done when" exit criteria, and CV-proof milestones. Certifications are optional goals, never gates. |
+| **Job readiness** | 3 realistic entry roles, each scored from the skills you can prove. A portfolio list and an application pipeline from Saved to Offer. |
+| **Journey** | Hours, sessions, labs and projects, time per skill, and a dated timeline. Copy resume bullets, or export `journey.md`. |
+| **Your data** | Cloud sync when opened inside Claude. A browser-only mode in the web version. One-click JSON backup and restore either way. |
+
+<p align="center"><img src="docs/roadmap.png" width="49%" alt="Roadmap with phases, exit criteria and CV proof milestones"> <img src="docs/journey.png" width="49%" alt="Journey page with stats, skills practiced and timeline"></p>
+<p align="center"><img src="docs/history.png" width="49%" alt="16-week activity calendar"> <img src="docs/mobile.png" width="22%" alt="Phone layout with bottom tab bar"></p>
+
+## How it works
+
+- **One file, no build step.** `index.html` is plain HTML, CSS and JavaScript with no framework and no dependencies beyond Google Fonts. Every derived number, including streaks, freezes, XP, levels, badges, readiness and the journey timeline, is computed from the raw log on every render, so it can never drift out of sync with the data.
+- **A storage adapter, two backends.** The app talks to a small document-store interface (`collection().doc().set()`, `onSnapshot`).
+  - Inside Claude, that interface is the artifact database, so data syncs to my account, and Claude can read my log for weekly check-ins.
+  - On GitHub Pages, the same interface is backed by `localStorage`, so the public version works for anyone with no server.
+- **Desktop app.** Inside the Claude desktop app it can be installed with its own window and icon. It draws its own dock icon on a canvas, shows the streak as a badge, and can send a study-time reminder.
+- **Data-driven roadmap.** Phases, milestones, roles, skills and suggested goals live in [`data/roadmap.json`](data/roadmap.json) and are built into the page. Changing the plan is a data change, not a code change.
+- **Safe rendering.** Everything that comes from stored data is escaped before it touches the DOM. Links are only rendered for `https://` URLs.
+
+## Deployment
+
+Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which publishes the web version to GitHub Pages. The private, synced copy I use day to day is published from the same `index.html`, so both always run the same version (shown in the sidebar as `vX.Y.Z`).
+
+## Run it locally
+
+```bash
+git clone https://github.com/therealedo/lab-log.git
+cd lab-log
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+## Roadmap research
+
+The learning roadmap was researched against current entry-level hiring data, including the ISC2 2025 hiring study, recent SOC job postings and healthcare GRC postings. The sources are listed in [`data/roadmap.json`](data/roadmap.json). The short version: the fastest way in for someone with a healthcare compliance background is a security and compliance analyst role. SOC work is shifting toward reviewing AI-driven triage. Pentesting is a goal for later, built on a first job.
+
+## License
+
+MIT
