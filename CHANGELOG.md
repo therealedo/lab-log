@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.0 · 2026-12-08
+- Study timer: tap Start timer, study, tap Stop and log. The log opens with the exact minutes filled in. A running timer syncs across devices and survives a reload, and stopped minutes wait to be logged instead of being lost.
+- Add to calendar (Me → Settings → Study days): downloads a repeating `.ics` event on your study days at your study time, with an alert and a link to Lab Log, so the reminder works when the app is closed.
+- The log's exact-minutes field accepts any whole number of minutes.
+
 ## 3.5.0 · 2026-12-08
 - Public journey page: the GitHub Pages address now shows a read-only Journey for recruiters instead of an empty tracker. It is built only from `data/journey.json`, which you export from the Career page in the Claude version and upload to the repo. Notes, next steps, quiz cards and job applications are never exported. The browser-only tracker moved to `?app`.
 
