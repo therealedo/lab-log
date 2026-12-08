@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.0 · 2026-12-08
+- Ranks follow the roadmap, not minutes: six ranks from Newbie to Junior Pentester, each unlocked by finishing a phase. The XP level stays a plain number.
+- Readiness needs proof: ticking a skill or a CV proof milestone asks for a logged session, a portfolio project or a link. Only skills with proof count toward a role's score and "Apply now".
+- Finishing a milestone suggests the skills it covers. Earlier ticks are kept and marked "No proof yet" until you add some.
+
 ## 3.0.0 · 2026-12-08
 - Platform-agnostic logging: any platform as free text with suggestions, neutral session types, old types mapped automatically.
 - New 5-phase roadmap (38 milestones) from research on entry-level hiring: foundations, defend and assess, get hired, offensive core, pentester transition. Exit criteria, suggested resources and CV-proof milestones.

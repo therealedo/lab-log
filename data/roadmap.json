@@ -450,6 +450,27 @@
     ]
   ],
   "skills_note": "The old 'cert' skill row is removed from readiness. Certs live in optional goals. If the user already ticked 'cert', keep the tick as a completed optional goal.",
+  "skill_milestones": {
+    "linux": ["f1"],
+    "net": ["f2"],
+    "script": ["f4"],
+    "git": ["f6"],
+    "win": ["d3"],
+    "siem": ["d4"],
+    "ir": ["d5"],
+    "phish": ["d5"],
+    "hipaa": ["d1"],
+    "risk": ["d2"],
+    "vendor": ["h1"],
+    "web": ["w2", "w1"],
+    "scan": ["d6"],
+    "cloud": ["t3"],
+    "ai": ["d8"],
+    "report": ["d7", "w4"],
+    "talk": ["h1", "h4"],
+    "folio": ["h3"]
+  },
+  "skill_milestones_note": "A skill is suggested once one of its milestones is finished. A skill only counts toward role readiness when it has proof: a logged session, a portfolio project or a link.",
   "optional_goals": [
     {
       "id": "g_secplus",
@@ -480,23 +501,15 @@
     "5 box or lab writeups",
     "Full practice pentest report"
   ],
-  "ranks_suggestion": [
+  "ranks": [
     "Newbie",
-    "Terminal Tourist",
-    "Packet Sniffer",
     "Script Smith",
-    "Log Reader",
-    "Risk Spotter",
     "Alert Triager",
-    "Lab Builder",
-    "Bug Spotter",
     "Junior Analyst",
-    "Analyst",
-    "Enum Grinder",
     "Privesc Hopper",
-    "AD Wanderer",
     "Junior Pentester"
   ],
+  "ranks_note": "Ranks follow phases, not XP. ranks[0] is the starting rank and ranks[i] unlocks when phases 1 to i are all finished. The XP level stays a plain number.",
   "sources": [
     "https://www.isc2.org/Insights/2025/06/cybersecurity-hiring-trends-study",
     "https://www.commandzero.ai/blog/soc-analyst-career-path-tier-1-automation",
