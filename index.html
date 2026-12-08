@@ -267,7 +267,7 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
   <section class="view" data-view="quiz">
    <p class="msg" style="margin:-8px 0 14px">Each "learned" note becomes a question that comes back after 1, 3, 7, 16, then 35 days. A miss starts the card over. Say the answer out loud, then reveal. +5 XP for each due card you nail.</p>
    <div class="card fc" id="fc"></div>
-   <div class="card" style="margin-top:16px"><h3>Harder question from Claude</h3><p class="msg" style="margin:6px 0 12px">Claude reads one of your notes and asks something that goes past what you wrote, set in the job you are aiming for first. Answering it counts toward the daily quiz quest.</p>
+   <div class="card" style="margin-top:16px"><h3>Harder question</h3><p class="msg" style="margin:6px 0 12px">Takes one of your notes a step further, set in the job you are aiming for first. Inside Claude, Claude writes it with a hint and an answer. Answering it counts toward the daily quiz quest.</p>
     <div class="row"><button class="btn ghost" id="aiQ" type="button">Ask me something harder</button><span class="msg" id="aiMsg"></span></div><div id="aiOut" style="margin-top:12px"></div></div>
    <p class="msg" id="qStats" style="margin-top:14px"></p>
   </section>
@@ -448,7 +448,7 @@ function render(){
  for(let i=0;i<7;i++){const d=addDays(wk,i),kk=ymd(d),m=bd[kk]||0,pl=P.has(d.getDay()),frz=st.frzDays.has(kk);
   ds+=`<button type="button" class="dot${pl?' plan':''}${m?' hit':''}${frz?' frz':''}${pl&&!m&&!frz&&kk<tk&&kk>startK?' miss':''}${kk===tk?' now':''}" data-go="me" title="${DN[d.getDay()]}: ${m} min${pl?'':' (rest day)'}"><i></i>${DN[d.getDay()]}</button>`}
  $('dots').innerHTML=ds;
- const qs=questsFor(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],['Do your recall',(()=>{const n=dueCards().length;return n?n+' card'+(n>1?'s':'')+' due. A few minutes in the Quiz tab.':'Nothing due. Answer Claude\'s harder question.'})(),'quiz']];
+ const qs=questsFor(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],['Do your recall',(()=>{const n=dueCards().length;return n?n+' card'+(n>1?'s':'')+' due. A few minutes in the Quiz tab.':'Nothing due. Answer a harder question.'})(),'quiz']];
  $('quests').innerHTML=QN.map((q,i)=>`<div class="quest${qs[i]?' ok':''}"><span class="ck">${qs[i]?'✓':''}</span><div><b>${q[0]}</b><small>${q[1]}</small></div>${qs[i]?'':q[2]==='quiz'?'<a class="link" href="#quiz">Go</a>':'<button class="link" type="button" data-open="log">Go</button>'}</div>`).join('');
  $('qBonus').textContent=qs.every(Boolean)?'All clear: +25 XP':qs.filter(Boolean).length+'/3 · all 3 = +25 XP';
  $('hLvl').textContent='Level '+L;$('hRank').textContent=rank(L)+' → '+rank(L+1);$('hXp').textContent=xp+' XP';
@@ -461,7 +461,7 @@ function render(){
  if(loaded&&prevB)got.forEach((g,i)=>{if(g&&!prevB[i])toast('Badge unlocked: '+BADGES[i][0])});if(loaded)prevB=got;
 }
 
-let qCard=null,qOpen=false,qSkip=new Set(),quizLoaded=false;
+let qCard=null,qOpen=false,qEdit=false,qSkip=new Set(),quizLoaded=false;
 /* spaced recall: a card is due 1 day after its note, then 3, 7, 16, 35 days after each nail; a miss starts it over */
 const IV=[1,3,7,16,35],QCAP=10,seenDay=c=>c.last?ymd(new Date(c.last)):'';
 function cardOf(e){const c=quiz.cards?.[e.id]||{};if(c.due)return c;
@@ -470,7 +470,7 @@ function cardOf(e){const c=quiz.cards?.[e.id]||{};if(c.due)return c;
  return {...c,lv,due:ymd(addDays(c.last?day0(new Date(c.last)):parse(e.date),IV[c.last?lv:0]))}}
 function dueCards(){const tk=ymd(new Date()),seen=Object.values(quiz.cards||{}).filter(c=>seenDay(c)===tk).length;
  return entries.filter(e=>e.learned).map(e=>[e,cardOf(e).due]).filter(x=>x[1]<=tk).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0).slice(0,Math.max(0,QCAP-seen)).map(x=>x[0])}
-function pickCard(){const d=dueCards();let n=d.find(e=>!qSkip.has(e.id));if(!n&&d.length){qSkip.clear();n=d[0]}qCard=n||null;qOpen=false}
+function pickCard(){const d=dueCards();let n=d.find(e=>!qSkip.has(e.id));if(!n&&d.length){qSkip.clear();n=d[0]}qCard=n||null;qOpen=qEdit=false}
 const qText=e=>{const c=quiz.cards?.[e.id];return c?.q&&c.qn===e.learned?c.q:''};
 function renderQuiz(){
  const due=dueCards(),all=entries.filter(e=>e.learned),C=Object.values(quiz.cards||{});
@@ -479,10 +479,12 @@ function renderQuiz(){
  if(!all.length){$('fc').innerHTML='<div class="empty">No cards yet. Each "learned" note you log becomes a card here.</div>';return}
  if(!qCard){const tk=ymd(new Date()),n=C.filter(c=>seenDay(c)===tk).length,wait=all.filter(e=>cardOf(e).due<=tk).length,nx=all.map(e=>cardOf(e).due).filter(d=>d>tk).sort()[0];
   $('fc').innerHTML=`<div class="msg">Done for today ✓</div><div class="q">${n?n+' card'+(n>1?'s':'')+' reviewed. ':''}${wait?wait+' more wait for tomorrow, so the drill stays short.':nx?'Next card is due '+(nx===ymd(addDays(new Date(),1))?'tomorrow':esc(nx))+'.':'New notes come back tomorrow.'}</div>`;fillQuestions();return}
- const q=qText(qCard);
- $('fc').innerHTML=`<div class="msg">${due.length} due today · ${esc(qCard.title)} · ${esc(qCard.date)}</div><div class="q">${q?esc(q):`What did you note in your "${esc(qCard.title)}" session on ${esc(qCard.date)}? Explain it out loud.`}</div>${!q&&sample&&canWrite?'<div class="msg">Claude is writing a sharper question for this card.</div>':''}
-  ${qOpen?`<div class="a">${esc(qCard.learned)}</div><div class="row"><button class="btn" data-qr="ok" type="button">Nailed it</button><button class="btn ghost" data-qr="fuzzy" type="button">Fuzzy</button><button class="btn ghost" data-qr="miss" type="button">Forgot</button></div>`
-  :`<div class="row"><button class="btn" data-qr="show" type="button">Reveal</button><button class="btn ghost" data-qr="skip" type="button">Skip</button>${q&&sample&&canWrite?'<button class="link" data-qr="redo" type="button">New question</button>':''}</div>`}`;
+ const q=qText(qCard),keep=qEdit&&$('qOwn')?{v:$('qOwn').value,f:document.activeElement===$('qOwn')}:null;
+ $('fc').innerHTML=`<div class="msg">${due.length} due today · ${esc(qCard.title)} · ${esc(qCard.date)}</div><div class="q">${q?esc(q):`What did you note in your "${esc(qCard.title)}" session on ${esc(qCard.date)}? Explain it out loud.`}</div>${!q&&sample&&canWrite&&!qEdit&&Date.now()>=qGenWait?'<div class="msg">Claude is writing a sharper question for this card.</div>':''}
+  ${qEdit?`<div><label for="qOwn">Your question for this card</label><input id="qOwn" maxlength="300" value="${esc(q)}" placeholder="A question your note answers"></div><div class="row"><button class="btn" data-qr="own" type="button">Save question</button><button class="btn ghost" data-qr="noedit" type="button">Cancel</button></div>`
+  :qOpen?`<div class="a">${esc(qCard.learned)}</div><div class="row"><button class="btn" data-qr="ok" type="button">Nailed it</button><button class="btn ghost" data-qr="fuzzy" type="button">Fuzzy</button><button class="btn ghost" data-qr="miss" type="button">Forgot</button></div>`
+  :`<div class="row"><button class="btn" data-qr="show" type="button">Reveal</button><button class="btn ghost" data-qr="skip" type="button">Skip</button>${canWrite?'<button class="link" data-qr="edit" type="button">'+(q?'Edit':'Write')+' question</button>':''}${q&&sample&&canWrite&&Date.now()>=qGenWait?'<button class="link" data-qr="redo" type="button">New question</button>':''}</div>`}`;
+ if(qEdit){if(keep)$('qOwn').value=keep.v;if(!keep||keep.f)$('qOwn').focus()}
  fillQuestions();
 }
 /* Claude turns each note into one specific question, stored on the card with the note text it came from */
@@ -604,6 +606,9 @@ let qBusy=Promise.resolve();const saveQuiz=()=>{const snap=JSON.parse(JSON.strin
 const quizDay=()=>{const tk=ymd(new Date());quiz={...quiz,days:{...(quiz.days||{}),[tk]:(+quiz.days?.[tk]||0)+1}}};
 $('fc').addEventListener('click',ev=>{const b=ev.target.closest('[data-qr]');if(!b||!qCard)return;const r=b.dataset.qr;
  if(r==='show'){qOpen=true;renderQuiz();return}
+ if(r==='edit'||r==='noedit'){qEdit=r==='edit';renderQuiz();return}
+ if(r==='own'){const v=$('qOwn').value.trim().slice(0,300),c={...(quiz.cards?.[qCard.id]||{})};if(v){c.q=v;c.qn=qCard.learned}else{delete c.q;delete c.qn}
+  quiz={...quiz,cards:{...(quiz.cards||{}),[qCard.id]:c}};qEdit=false;saveQuiz();renderQuiz();return}
  if(r==='redo'){const c={...(quiz.cards?.[qCard.id]||{})};delete c.qn;quiz={...quiz,cards:{...(quiz.cards||{}),[qCard.id]:c}};qGenWait=0;renderQuiz();return}
  if(r==='skip')qSkip.add(qCard.id);
  else{const c={...cardOf(qCard)};let lv=+c.lv||0;
@@ -611,18 +616,27 @@ $('fc').addEventListener('click',ev=>{const b=ev.target.closest('[data-qr]');if(
   c.lv=lv;c.due=ymd(addDays(day0(new Date()),IV[lv]));c.last=new Date().toISOString();
   quiz={...quiz,cards:{...(quiz.cards||{}),[qCard.id]:c}};quizDay();if(r==='ok')toast('+5 XP');saveQuiz()}
  pickCard();render()});
+/* without Claude (web version, declined or busy) the harder question comes from a template, never an error */
+const HARD=[n=>`As a junior ${ROLES[0].t}, when would this matter at work: "${n.learned}"? Give one concrete example.`,
+ n=>`Explain "${n.learned}" to a non-technical manager in two sentences. What could go wrong if it were ignored?`,
+ n=>`How would you show "${n.learned}" in a lab, step by step, so a ${ROLES[0].t} lead could check your work?`];
+const aiDoneBtn=()=>canWrite?'<button class="btn ghost" id="aiDone" type="button" style="margin-top:10px">I answered it</button>':'';
+function localHard(n){$('aiMsg').textContent='From your note on '+n.title;
+ $('aiOut').innerHTML=`<div class="fc" style="min-height:0"><div class="q">${esc(HARD[Math.floor(Math.random()*HARD.length)](n))}</div>
+  <details><summary class="link">Show your note</summary><div class="a" style="margin-top:8px">${esc(n.learned)}</div>${aiDoneBtn()}</details></div>`}
 $('aiQ').addEventListener('click',async()=>{
- if(!sample){$('aiMsg').textContent='Claude isn\'t available in this view.';return}
  const notes=entries.filter(e=>e.learned);if(!notes.length){$('aiMsg').textContent='Log a "learned" note first.';return}
- const n=notes[Math.floor(Math.random()*notes.length)];$('aiQ').disabled=true;$('aiMsg').textContent='Thinking…';$('aiOut').innerHTML='';
+ const n=notes[Math.floor(Math.random()*notes.length)];if(!sample){localHard(n);return}
+ $('aiQ').disabled=true;$('aiMsg').textContent='Thinking…';$('aiOut').innerHTML='';
  try{const r=await sample.json(`You coach a self-taught beginner working toward a first cybersecurity job, with penetration testing as the long-term goal. Their study note on "${n.title}": "${n.learned}". Write ONE question that checks real understanding and goes a step past the note, framed as a practical situation a junior ${ROLES[0].t} would face at work. Reply with JSON only: {"question": string, "hint": string (one short nudge, not the answer), "answer": string (under 70 words)}`,{modelTier:'quick'});
-  const q=r&&typeof r==='object'?r:{};$('aiMsg').textContent='From your note on '+n.title+' · framed for: '+ROLES[0].t;
-  $('aiOut').innerHTML=`<div class="fc" style="min-height:0"><div class="q">${esc(q.question||'No question came back. Try again.')}</div>
+  const q=r&&typeof r==='object'?r:{};if(!q.question)throw 0;$('aiMsg').textContent='From your note on '+n.title+' · framed for: '+ROLES[0].t;
+  $('aiOut').innerHTML=`<div class="fc" style="min-height:0"><div class="q">${esc(q.question)}</div>
    <details><summary class="link">One hint</summary><div class="a" style="margin-top:8px">${esc(q.hint||'')}</div></details>
-   <details><summary class="link">Show answer</summary><div class="a" style="margin-top:8px">${esc(q.answer||'')}</div>${q.question&&canWrite?'<button class="btn ghost" id="aiDone" type="button" style="margin-top:10px">I answered it</button>':''}</details></div>`}
- catch(e){$('aiMsg').textContent=e?.code==='rate_limited'?'Too many asks. Try again in a minute.':e?.code==='not_granted'?'Claude access was declined.':'Could not get a question. Try again.'}
+   <details><summary class="link">Show answer</summary><div class="a" style="margin-top:8px">${esc(q.answer||'')}</div>${aiDoneBtn()}</details></div>`}
+ catch(e){localHard(n)}
  $('aiQ').disabled=false});
 
+$('fc').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='qOwn'){ev.preventDefault();$('fc').querySelector('[data-qr=own]').click()}});
 $('aiOut').addEventListener('click',ev=>{const b=ev.target.closest('#aiDone');if(!b||!db)return;b.disabled=true;b.textContent='Counted for today';quizDay();saveQuiz();render()});
 
 /* ---------- path, jobs ---------- */

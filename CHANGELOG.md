@@ -5,6 +5,7 @@
 - Real spacing: each card is due 1, 3, 7, 16, then 35 days after each nail, and a miss starts it over. The quiz shows how many are due today, stops at "Done for today" (10 cards at most), and gives XP only for due cards. Existing cards get a due date from their old scores.
 - The daily recall quest counts any due card you review, or Claude's harder question.
 - Claude's harder question is set in your first target role.
+- Works without Claude: "Write question" lets you set any card's question yourself, and the harder question falls back to role-based prompts from your notes instead of an error.
 
 ## 3.0.0 · 2026-12-08
 - Platform-agnostic logging: any platform as free text with suggestions, neutral session types, old types mapped automatically.
