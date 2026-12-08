@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.10.1 · 2026-12-08
+- Today reminds you to refresh your public journey page once you have proof (or after 4 weeks of logging), and again 30 days after each export. Career shows when you last exported.
+- A tap outside the log sheet, or Esc, no longer throws away what you typed: the first one warns, the second discards. The × button still closes right away.
+- First-run setup has "Have a backup? Restore it", so a new browser or device can start from your backup.
+- Daily quests count only sessions logged at most 2 days late, the same rule as the streak, so backdating can't clear old days for quest XP.
+
 ## 3.10.0 · 2026-12-08
 - Smoother everywhere: switching tabs slides toward the tab you picked and the cards settle in one after another, and the Jobs and Me sections fade in when you switch.
 - Tabs have an animated highlight: a pill that slides along the left rail on desktop and pops in behind the icon on the phone tab bar. Tap the current tab again to jump back to the top.
