@@ -2,7 +2,7 @@
 
 **A gamified study tracker I built to run my own path into cybersecurity.** Log a session in seconds, protect a streak, clear daily quests, drill your own notes as flashcards, follow a skills roadmap, and turn all of it into CV material automatically.
 
-**[Open the web version](https://therealedo.github.io/lab-log/)** · [Changelog](CHANGELOG.md) · [Roadmap data](data/roadmap.json)
+**[See my journey](https://therealedo.github.io/lab-log/)** · [Try the tracker](https://therealedo.github.io/lab-log/?app) · [Changelog](CHANGELOG.md) · [Roadmap data](data/roadmap.json)
 
 ![Today screen: mission card, streak flame, daily quests and level](docs/today.png)
 
@@ -25,7 +25,8 @@ I work full time and I have started learning security several times, then droppe
 | **Job readiness** | 3 realistic entry roles, each scored only from skills with proof attached (a logged session, a writeup, a project or a link). Finishing a milestone suggests the skills it covers. A portfolio list and an application pipeline from Saved to Offer. |
 | **Writeups** | Turn a session or milestone into a short writeup. Claude drafts it from your notes, you edit it and publish it on GitHub. |
 | **Career** | Proof first: published writeups, shipped projects and proof milestones with links, then hours, time per skill and a dated timeline. Copy resume bullets, or export `journey.md`. |
-| **Your data** | Cloud sync when opened inside Claude. A browser-only mode in the web version. One-click JSON backup and restore either way. |
+| **Public page** | The web address shows a read-only copy of my Career page. It is built only from `data/journey.json`, a file I export from the Career page and upload to this repo. Notes, next steps, quiz cards and applications are never in it. Delete the file to take the page down. |
+| **Your data** | Cloud sync when opened inside Claude. A browser-only tracker at `?app` on the web version. One-click JSON backup and restore either way. |
 
 <p align="center"><img src="docs/roadmap.png" width="49%" alt="Roadmap with phases, exit criteria and CV proof milestones"> <img src="docs/journey.png" width="49%" alt="Journey page with stats, skills practiced and timeline"></p>
 <p align="center"><img src="docs/history.png" width="49%" alt="16-week activity calendar"> <img src="docs/mobile.png" width="22%" alt="Phone layout with bottom tab bar"></p>
@@ -35,7 +36,7 @@ I work full time and I have started learning security several times, then droppe
 - **One file, no build step.** `index.html` is plain HTML, CSS and JavaScript with no framework and no dependencies beyond Google Fonts. Every derived number, including streaks, freezes, XP, levels, badges, readiness and the journey timeline, is computed from the raw log on every render, so it can never drift out of sync with the data.
 - **A storage adapter, two backends.** The app talks to a small document-store interface (`collection().doc().set()`, `onSnapshot`).
   - Inside Claude, that interface is the artifact database, so data syncs to my account, and Claude can read my log for weekly check-ins.
-  - On GitHub Pages, the same interface is backed by `localStorage`, so the public version works for anyone with no server.
+  - On GitHub Pages, the main address shows the read-only journey from `data/journey.json`. At `?app`, the same interface is backed by `localStorage`, so the tracker works for anyone with no server.
 - **Desktop app.** Inside the Claude desktop app it can be installed with its own window and icon. It draws its own dock icon on a canvas, shows the streak as a badge, and can send a study-time reminder.
 - **Data-driven roadmap.** Phases, milestones, roles, skills and suggested goals live in [`data/roadmap.json`](data/roadmap.json) and are built into the page. Changing the plan is a data change, not a code change.
 - **Safe rendering.** Everything that comes from stored data is escaped before it touches the DOM. Links are only rendered for `https://` URLs.
@@ -49,7 +50,7 @@ Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/page
 ```bash
 git clone https://github.com/therealedo/lab-log.git
 cd lab-log
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000   # then open http://localhost:8000/?app (or / for the public journey view)
 ```
 
 ## Roadmap research

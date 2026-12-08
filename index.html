@@ -208,6 +208,10 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
 .tl h4{margin:14px 0 6px;font-size:14px;color:var(--mute);font-weight:600}.tl h4:first-child{margin-top:0}
 .ev{position:relative;padding:4px 0 8px;font-size:15px}.ev::before{content:"";position:absolute;left:-25px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--co)}
 .ev.hot::before{background:var(--heat)}.ev small{display:block;color:var(--mute);font-size:13px}
+/* public read-only journey (web version) */
+body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
+#pub{max-width:1120px;margin:0 auto;padding:28px clamp(16px,4vw,44px) 48px;display:grid;gap:16px}
+.pubproof{margin:0;padding-left:20px;display:grid;gap:6px}.pubproof .link{font-size:inherit}#pub .grid2{margin:0}.pubfoot{text-align:center;margin:4px 0 0}
 .goal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .goal input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--co)}
 .goal.done b{text-decoration:line-through;color:var(--mute)}.goal small{display:block;color:var(--mute);font-size:13px}
@@ -309,6 +313,8 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
     <div class="card"><h2>Use it on your CV</h2><p class="msg" style="margin:6px 0 12px">Built from your log, proof first. Copy the bullets into your resume or LinkedIn, or download the full story as Markdown for your GitHub.</p>
      <pre id="jBullets"></pre>
      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="jCopyB">Copy resume bullets</button><button class="btn ghost" type="button" id="jCopyM">Copy as Markdown</button><button class="btn ghost" type="button" id="jDl">Download journey.md</button><span class="msg" id="jMsg"></span></div></div>
+    <div class="card" id="jShare"><h2>Public journey page</h2><p class="msg" style="margin:6px 0 12px">The public web address shows a read-only copy of this page, built only from the file you export here. It has your proof (projects, published writeups and proof milestones, with their links), hours, sessions, labs, skills practiced and timeline. It never has your notes, next steps, quiz cards or job applications. Export the file, then upload it to the repo's <code>data</code> folder. The page updates a minute later.</p>
+     <div class="row"><button class="btn ghost" type="button" id="jPubBtn">Export journey.json</button><a class="btn ghost" href="https://github.com/therealedo/lab-log/upload/main/data" target="_blank" rel="noopener">Upload to GitHub</a><span class="msg" id="jPubMsg"></span></div></div>
     <div class="grid2" style="margin-top:0">
      <div class="card"><h2 style="margin-bottom:10px">What I practiced</h2><div id="jSkills"></div></div>
      <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl" id="jTl"></div></div>
@@ -334,6 +340,7 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
   </section>
  </main>
 </div>
+<main id="pub" class="hide" aria-label="My journey"></main>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <button class="fab" type="button" data-open="log" aria-label="Log a session"><svg><use href="#i-plus"/></svg></button>
 
@@ -399,7 +406,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.4.0';
+const APP_VERSION='3.5.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -902,7 +909,7 @@ function journeyData(S){
  for(const p of projects)if(p.status==='Done')ev.push({d:p.doneAt||String(p.createdAt).slice(0,10),t:'Shipped: '+p.title,s:'Portfolio project',hot:1});
  const wus=writeups.filter(wuPub);for(const w of wus)ev.push({d:w.publishedAt||'',t:'Published: '+w.title,s:'Writeup',hot:1});
  for(const g of goals)if(g.status==='Done')ev.push({d:g.doneAt||'',t:'Goal reached: '+g.title,s:g.kind||'',hot:1});
- for(const a of apps)if(a.status==='Interview'||a.status==='Offer')ev.push({d:a.date,t:(a.status==='Offer'?'Offer from ':'Interview at ')+a.company,s:a.role,hot:1});
+ for(const a of apps)if(a.status==='Interview'||a.status==='Offer')ev.push({d:a.date,t:(a.status==='Offer'?'Offer from ':'Interview at ')+a.company,s:a.role,hot:1,priv:1});
  ev.sort((a,b)=>a.d<b.d?1:-1);
  const months={};for(const e of entries){const k=e.date.slice(0,7);months[k]=months[k]||{m:0,n:0};months[k].m+=+e.minutes||0;months[k].n++}
  const proof=[...projects.filter(p=>p.status==='Done').map(p=>({k:'Project',t:p.title,href:okUrl(p.link)?p.link:'',d:p.doneAt||''})),...wus.map(w=>({k:'Writeup',t:w.title,href:okUrl(w.link)?w.link:'',d:w.publishedAt||''})),
@@ -948,6 +955,28 @@ async function saveFile(name,text,type){let dl=null;try{dl=await window.claude?.
 $('jCopyB').addEventListener('click',()=>copy($('jBullets').textContent,$('jMsg')));
 $('jCopyM').addEventListener('click',()=>copy(journeyMd(journeyData(stats())),$('jMsg')));
 $('jDl').addEventListener('click',()=>saveFile('journey.md',journeyMd(journeyData(stats())),'text/markdown'));
+
+/* ---------- public journey page: export here, read-only view on the web version ---------- */
+const httpsOnly=u=>/^https:\/\//.test(u||'')?u:'';
+function publicJourney(){const J=journeyData(stats());
+ return {app:'lab-log',kind:'public-journey',v:1,exportedAt:new Date().toISOString(),since:J.first,weeks:J.weeks,hours:J.hours,sessions:entries.length,labs:J.labs.length,
+  shipped:J.shipped.map(p=>({title:p.title,link:httpsOnly(p.link)})),proof:(J.proof||[]).map(x=>({k:x.k,t:x.t,href:httpsOnly(x.href),d:x.d||''})),top:J.top.map(([t,m])=>[t,Math.round(m)]),skillsProof:J.skillsProof,plats:J.plats,months:J.months,
+  ev:J.ev.filter(e=>!e.priv).map(e=>({d:e.d,t:e.t,s:e.s,hot:e.hot?1:0}))}}
+$('jPubBtn').addEventListener('click',async()=>{if(!entries.length){$('jPubMsg').textContent='Log a session first.';return}
+ if(await saveFile('journey.json',JSON.stringify(publicJourney(),null,1),'application/json'))$('jPubMsg').textContent='Saved. Upload it to GitHub next.'});
+function renderPublic(P){const el=$('pub'),n=v=>+v||0,arr=v=>Array.isArray(v)?v:[];document.body.classList.add('pub');el.classList.remove('hide');document.title='My path into cybersecurity · Lab Log';
+ const foot=d=>`<p class="msg pubfoot">${d?'Read-only snapshot, updated '+esc(d)+'. ':''}Logged with <a class="link" href="https://github.com/therealedo/lab-log" target="_blank" rel="noopener">Lab Log</a>, a study tracker I designed. <a class="link" href="?app">Try the tracker</a></p>`;
+ if(!P||P.kind!=='public-journey'){el.innerHTML=`<div class="card jhero"><h2>My path into cybersecurity</h2><p>The journey page has not been published yet.</p></div>`+foot('');return}
+ const top=arr(P.top),mx=top.length?n(top[0][1])||1:1,months=P.months||{},shipped=arr(P.shipped).filter(p=>p&&p.title),work=(Array.isArray(P.proof)?P.proof:shipped.map(p=>({k:'Project',t:p.title,href:p.link}))).filter(x=>x&&x.t),proof=arr(P.skillsProof),plats=arr(P.plats);
+ let cur='',tl='';for(const e of arr(P.ev).slice(0,60)){const d=String(e.d||''),m=d.slice(0,7);if(m!==cur){cur=m;const mm=months[m];tl+=`<h4>${esc(m?fmtMonth(m):'Undated')}${mm?' · '+(n(mm.m)/60).toFixed(1)+' h':''}</h4>`}
+  tl+=`<div class="ev${e.hot?' hot':''}">${esc(e.t)}<small>${esc([d,e.s].filter(Boolean).join(' · '))}</small></div>`}
+ const since=P.since&&!isNaN(parse(P.since))?'Since '+parse(P.since).toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})+' · '+n(P.weeks)+' week'+(n(P.weeks)===1?'':'s'):'';
+ el.innerHTML=`<div class="card jhero"><h2>My path into cybersecurity</h2><p>${esc(since)}</p>
+  <div class="jstats"><div><b>${n(P.hours)}</b><span>hours</span></div><div><b>${n(P.sessions)}</b><span>sessions</span></div><div><b>${n(P.labs)}</b><span>labs solved</span></div><div><b>${shipped.length}</b><span>projects shipped</span></div></div></div>
+  ${work.length?`<div class="card"><h2 style="margin-bottom:10px">Proof of work</h2><ul class="pubproof">${work.map(x=>`<li>${httpsOnly(x.href)?`<a class="link" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)} <span class="msg">${esc([x.k,x.d].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></div>`:''}
+  <div class="grid2"><div class="card"><h2 style="margin-bottom:10px">What I practiced</h2>${top.map(([t,m])=>`<div class="sk"><span title="${esc(t)}">${esc(t)}</span><div class="bar"><i style="width:${Math.round(n(m)/mx*100)}%"></i></div><span class="num msg">${(n(m)/60).toFixed(1)}h</span></div>`).join('')||'<div class="msg">Nothing yet.</div>'}
+   ${proof.length?`<p class="msg" style="margin:12px 0 0">Skills with proof: ${esc(proof.join(', '))}</p>`:''}${plats.length?`<p class="msg" style="margin:8px 0 0">Platforms: ${esc(plats.join(', '))}</p>`:''}</div>
+   <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl">${tl||'<div class="msg">Milestones land here.</div>'}</div></div></div>`+foot(String(P.exportedAt||'').slice(0,10))}
 $('bkBtn').addEventListener('click',()=>{const data={app:'lab-log',version:APP_VERSION,exportedAt:new Date().toISOString(),entries:entries.map(strip),projects:projects.map(strip),apps:apps.map(strip),goals:goals.map(strip),writeups:writeups.map(strip),
  ids:{entries:entries.map(e=>e.id),projects:projects.map(e=>e.id),apps:apps.map(e=>e.id),goals:goals.map(e=>e.id),writeups:writeups.map(e=>e.id)},progress:{roadmap:{done,counts,proof:rproof},settings,career:{skills:career,proof:cproof},quiz}};
  saveFile('lab-log-backup-'+ymd(new Date())+'.json',JSON.stringify(data,null,1),'application/json')});
@@ -1032,7 +1061,10 @@ go();render();$('ver').textContent='v'+APP_VERSION;
  setupDesktop();
  try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
  try{db=await window.claude?.use?.('db')}catch(e){db=null}
- if(!db){db=localDb();localMode=true;canWrite=true;$('appTxt').textContent='This is the web version: your data is saved in this browser only. Download a backup regularly, or use the version inside Claude, which syncs to your account.'}
+ if(!db&&!window.claude&&!/[?&]app\b/.test(location.search)){clearTimeout(timer);let P=null;
+  try{const r=await fetch('data/journey.json',{cache:'no-cache'});if(r.ok)P=await r.json()}catch(e){}
+  addEventListener('keydown',ev=>ev.stopImmediatePropagation(),true);renderPublic(P);return}
+ if(!db){db=localDb();localMode=true;canWrite=true;$('jShare').classList.add('hide');$('appTxt').textContent='This is the web version: your data is saved in this browser only. Download a backup regularly, or use the version inside Claude, which syncs to your account.'}
  if(!localMode)try{const user=await window.claude.use('user');const w=user&&user.can?await user.can('data.write'):null;if(w===false){canWrite=false;$('fSave').disabled=true}}catch(e){}
  db.collection('entries').orderBy('date','desc').onSnapshot(s=>{
   entries=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.date===b.date?String(b.createdAt).localeCompare(String(a.createdAt)):a.date<b.date?1:-1);

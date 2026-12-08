@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.5.0 · 2026-12-08
+- Public journey page: the GitHub Pages address now shows a read-only Journey for recruiters instead of an empty tracker. It is built only from `data/journey.json`, which you export from the Career page in the Claude version and upload to the repo. Notes, next steps, quiz cards and job applications are never exported. The browser-only tracker moved to `?app`.
+
 ## 3.4.0 · 2026-12-08
 - Ranks follow the roadmap, not minutes: six ranks from Newbie to Junior Pentester, each unlocked by finishing a phase. The XP level stays a plain number.
 - Readiness needs proof: ticking a skill or a CV proof milestone asks for a logged session, a writeup, a portfolio project or a link. Only skills with proof count toward a role's score and "Apply now".
