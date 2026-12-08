@@ -85,6 +85,9 @@ main{padding:22px clamp(16px,4vw,44px) 40px;max-width:1120px;width:100%;margin:0
 .dot i{display:block;width:100%;aspect-ratio:1;max-width:34px;margin:0 auto 3px;border-radius:50%;border:2px dashed var(--line)}
 .dot.plan i{border:2px solid var(--co)}.dot.hit i{background:var(--heat);border:2px solid var(--heat)}
 .dot.frz i{background:var(--ice);border-color:var(--ice)}.dot.miss i{border-color:var(--red)}.dot.now{color:var(--ink);font-weight:700}
+.dot.pz i{border:2px dashed var(--ice)}.dot.rep i{box-shadow:0 0 0 3px color-mix(in srgb,var(--heat) 35%,transparent)}
+.mission .plan{font-size:14px;color:#b9c8ff}.mission .link{color:#fff;text-decoration:underline;padding:0}
+.nextq{text-align:left;margin-top:18px}.nextq .row input{flex:1;min-width:0}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .quest{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .quest:first-child{border-top:0}
@@ -251,7 +254,7 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
     <div class="card">
      <div class="flame"><svg viewBox="0 0 110 120" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e07a00"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient></defs>
       <path d="M55 6c6 22 34 32 34 64a34 34 0 0 1-68 0c0-16 10-26 16-32 0 10 5 16 11 16 0-20-4-32 7-48z" fill="url(#fg)" id="flameP"/><path d="M55 60c3 10 16 14 16 28a16 16 0 0 1-32 0c0-8 6-12 8-16 1 6 4 8 6 8 0-8-1-14 2-20z" fill="#fff" opacity=".55"/></svg>
-      <div><div class="n" id="hStreak">0</div><div style="font-weight:600" id="hStreakL">day streak</div><div class="msg" id="hBest"></div></div></div>
+      <div><div class="n" id="hStreak">0</div><div style="font-weight:600" id="hStreakL">day streak</div><div class="msg" id="hBest"></div><div class="msg" id="hWeeks"></div></div></div>
      <div class="dots" id="dots"></div>
     </div>
    </div>
@@ -308,9 +311,14 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
     <div class="card"><input id="q" type="search" placeholder="Search sessions" aria-label="Search sessions"><div id="list" style="margin-top:8px"></div></div></div>
    <div class="card hide" data-pane2="report"><p class="msg" style="margin:0 0 12px">For your Sunday check-in. Claude can also read your log directly.</p><pre id="rep"></pre><div class="row" style="margin-top:12px"><button class="btn" id="copyRep" type="button">Copy report</button><span class="msg" id="copyMsg"></span></div></div>
    <div class="stack hide" data-pane2="settings">
-    <div class="card"><h3>Study days</h3><p class="msg" style="margin:4px 0 10px">Rest days never break your streak.</p><div class="days" id="sDays"></div>
+    <div class="card"><h3>Study days</h3><p class="msg" style="margin:4px 0 10px">Rest days never break your streak. A missed study day cracks it, and your next session repairs it.</p><div class="days" id="sDays"></div>
      <div class="two" style="margin-top:14px"><div><label for="slotIn">Study time</label><input id="slotIn" type="time"></div><div><label for="goalIn">Weekly goal (min)</label><input id="goalIn" type="number" min="30" step="15"></div></div>
-     <div style="margin-top:12px"><label for="focusIn">Current focus (pre-fills the log)</label><input id="focusIn" placeholder="Linux Fundamentals"></div></div>
+     <div style="margin-top:12px"><label for="focusIn">Current focus (pre-fills the log)</label><input id="focusIn" placeholder="Linux Fundamentals"></div>
+     <div class="two" style="margin-top:12px"><div><label for="cueIn">If-then plan: after…</label><input id="cueIn" placeholder="coffee"></div><div><label for="backIn">If I miss it…</label><input id="backIn" placeholder="10 minutes at lunch"></div></div>
+     <p class="msg" id="planPrev" style="margin:8px 0 0"></p></div>
+    <div class="card"><h3>Planned pause</h3><p class="msg" style="margin:4px 0 12px">A crunch week? Pause for up to 14 days with a set return date. Your streaks, freezes and reminders wait for you.</p>
+     <div id="pzOff"><label for="pzTo">Back on</label><div class="row"><input id="pzTo" type="date" style="flex:1;min-width:0"><button class="btn ghost" id="pzBtn" type="button">Start pause</button></div></div>
+     <div id="pzOn" class="hide"><p id="pzTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="pzEnd" type="button">End pause now</button></div><span class="msg" id="pzMsg"></span></div>
     <div class="card"><h3>App</h3><p class="msg" style="margin:4px 0 12px" id="appTxt">Install Lab Log from the Claude desktop app for its own window and icon. Your data lives in your Claude account, so it never resets when you switch devices.</p><div class="row"><button class="btn hide" type="button" data-install>Install app</button><button class="btn ghost hide" id="notifBtn" type="button">Turn on study reminders</button><span class="msg" id="appMsg"></span></div></div>
     <div class="card"><h3>Back up your data</h3><p class="msg" style="margin:4px 0 12px">Download everything as one file. You can restore it here or in the web version of Lab Log.</p><div class="row"><button class="btn ghost" id="bkBtn" type="button">Download backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="rsIn" type="file" accept=".json,application/json" hidden></label><span class="msg" id="bkMsg"></span></div></div>
     <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, application and quiz score. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
@@ -352,7 +360,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.0.0';
+const APP_VERSION='3.1.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -367,7 +375,8 @@ const SKILLS=[["linux", "Linux command line", ["soc", "grc", "vuln"]], ["net", "
 const IDEAS=["Lab Log study platform (this app, public repo)", "Python port scanner or log parser", "HIPAA security risk assessment with risk register", "Home SOC lab investigation (Wazuh)", "AI-assisted investigations: where the AI was wrong", "AssuroFlow security review", "5 box or lab writeups", "Full practice pentest report"];
 const GOAL_SUGG=[{"t": "CompTIA Security+", "why": "The one cert that works as an HR filter: listed in roughly 70% of entry-level SOC postings. Worth it if SOC is the target; the two healthcare GRC postings checked listed no cert.", "when": "Phase 3"}, {"t": "A hands-on blue team cert (HTB CDSA, BTL1, THM SAL1 or Microsoft SC-200)", "why": "Practical proof for SOC roles. Pick one at most.", "when": "Phase 3"}, {"t": "A hands-on pentest cert (HTB CPTS or OSCP)", "why": "CPTS fits the HTB subscription; OSCP is the one hiring leads name most. Only after phase 4.", "when": "Phase 5"}];
 const PST=['Idea','In progress','Done'],AST=['Saved','Applied','Interview','Offer','Rejected'];
-const DEF={weeklyGoal:300,planDays:[2,3,4,5,6],focus:'Linux Fundamentals',slot:'06:15',onboarded:false};
+const DEF={weeklyGoal:300,planDays:[2,3,4,5,6],focus:'Linux Fundamentals',slot:'06:15',onboarded:false,cue:'',backup:'',pauses:[]};
+const BACKDATE_FROM='2026-12-09';// sessions created from this day on get streak credit only if dated at most 2 days back; older entries keep theirs
 let db=null,entries=[],done={},counts={},settings={...DEF},career={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],desk=null,sample=null,localMode=false;
 let canWrite=true,loaded=false,setLoaded=false,selMin=45,editId=null,prevL=0,prevB=null,view='home';
 let mem={};try{mem=JSON.parse(localStorage.getItem('lablog.quick')||'{}')}catch(e){}
@@ -375,16 +384,30 @@ if(MINS.includes(+mem.min))selMin=+mem.min;
 
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3000)};
 const slotTxt=()=>{const [h,m]=String(settings.slot||'').split(':').map(Number);if(isNaN(h))return '';return (h%12||12)+':'+pad(m||0)+(h<12?' AM':' PM')};
+const planTxt=()=>{const t=s=>String(s||'').trim().replace(/[.!\s]+$/,''),c=t(settings.cue).replace(/^after\s+/i,''),b=t(settings.backup).replace(/^if i miss it[:,]?\s*/i,'');
+ return [c?'After '+c+(slotTxt()?' at '+slotTxt():'')+' I open '+(settings.focus||'my current module')+'.':'',b?'If I miss it: '+b+'.':''].filter(Boolean).join(' ')};
 const plan=()=>new Set(settings.planDays||[]);
 const minsByDay=()=>{const m={};for(const e of entries)m[e.date]=(m[e.date]||0)+(+e.minutes||0);return m};
-function streakInfo(bd){
- const P=plan(),today=day0(new Date()),tk=ymd(today),frzDays=new Set();
- if(!entries.length)return {cur:0,best:0,fr:0,frzDays};
- let run=0,best=0,fr=0;
- for(let x=parse(entries.reduce((m,e)=>e.date<m?e.date:m,'9999-12-31'));x<=today;x=addDays(x,1)){const k=ymd(x);
-  if(bd[k]){run++;if(run%7===0&&fr<2)fr++;if(run>best)best=run}
-  else if(P.has(x.getDay())&&k!==tk){if(fr>0&&run>0){fr--;frzDays.add(k)}else run=0}}
- return {cur:run,best,fr,frzDays};
+const paused=k=>(settings.pauses||[]).some(p=>p&&k>=p.from&&k<p.to);
+const pauseNow=()=>{const tk=ymd(new Date());return (settings.pauses||[]).find(p=>p&&tk>=p.from&&tk<p.to)||null};
+const fmtDay=k=>parse(k).toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'});
+const credited=e=>!e.createdAt||String(e.createdAt)<BACKDATE_FROM||Math.round((day0(new Date(e.createdAt))-parse(e.date))/864e5)<=2;
+const creditByDay=()=>{const m={};for(const e of entries)if(credited(e))m[e.date]=(m[e.date]||0)+(+e.minutes||0);return m};
+function streakInfo(){
+ const P=plan(),today=day0(new Date()),tk=ymd(today),frzDays=new Set(),repDays=new Set(),bd=creditByDay();
+ const first=Object.keys(bd).filter(k=>bd[k]>0).sort()[0];
+ if(!first)return {cur:0,best:0,fr:0,frzDays,repDays,crack:null,miss:0,wk:0,wkBest:0};
+ let run=0,best=0,fr=0,crack=null,miss=0;
+ for(let x=parse(first);x<=today;x=addDays(x,1)){const k=ymd(x);
+  if(bd[k]){run++;miss=0;if(crack){repDays.add(k);crack=null}if(run%7===0&&fr<2)fr++;if(run>best)best=run}
+  else if(P.has(x.getDay())&&k!==tk&&!paused(k)){
+   if(fr>0&&run>0){fr--;frzDays.add(k)}
+   else{miss++;if(run>0&&!crack)crack=k;else{run=0;crack=null}}}}
+ // weekly streak: weeks that hit the goal in a row; this week and paused weeks never break it
+ const goal=+settings.weeklyGoal||300,cw=ymd(monday(today));let w=monday(parse(first)),wr=0,wkBest=0;
+ for(;ymd(w)<=cw;w=addDays(w,7)){let m=0,pz=false;for(let i=0;i<7;i++){const k=ymd(addDays(w,i));m+=bd[k]||0;if(paused(k))pz=true}
+  if(m>=goal){wr++;if(wr>wkBest)wkBest=wr}else if(ymd(w)!==cw&&!pz)wr=0}
+ return {cur:run,best,fr,frzDays,repDays,crack,miss,wk:wr,wkBest};
 }
 const isLab=e=>typeOf(e)===LAB;
 const autoCount=id=>id==='a_easy'?entries.filter(e=>isLab(e)&&e.difficulty==='Easy'&&e.help==='none'&&e.status==='done').length
@@ -430,23 +453,26 @@ function render(){
  const L=lvlOf(xp),lo=75*(L-1)*L,hi=75*L*(L+1);
  $('pStreak').textContent=st.cur;$('pFrz').textContent=st.fr;$('pLvl').textContent='Lv '+L;
  if(loaded&&prevL&&L>prevL)toast('Level up! You are now '+rank(L));if(loaded)prevL=L;
- const last=entries[0],logged=!!bd[tk],planned=P.has(today.getDay()),startK=entries.length?entries.reduce((m,e)=>e.date<m?e.date:m,'9999-12-31'):tk;
- let missed=0;for(let d=addDays(day0(today),-1);d>=addDays(day0(today),-7);d=addDays(d,-1)){const k=ymd(d);if(bd[k]||k<startK)break;if(P.has(d.getDay())&&!st.frzDays.has(k))missed++}
- const nextStep=last&&last.stuck?last.stuck:'Open '+(settings.focus||'your current module')+' and do the next section.';
- let cls='',k='Today\'s mission',h,p,b='Log a session';
+ const last=entries.reduce((a,e)=>!a||String(e.createdAt)>String(a.createdAt)?e:a,null),logged=!!bd[tk],planned=P.has(today.getDay()),startK=entries.length?entries.reduce((m,e)=>e.date<m?e.date:m,'9999-12-31'):tk;
+ const nextStep=last&&last.stuck?last.stuck:'Open '+(settings.focus||'your current module')+' and do the next section.',pz=pauseNow(),pTxt=planTxt();
+ const [sh,sm]=String(settings.slot||'').split(':').map(Number),late=!isNaN(sh)&&today.getHours()*60+today.getMinutes()>=sh*60+(sm||0)+60;
+ let cls='',k='Today\'s mission',h,p,b='Log a session',ex='';
  if(!entries.length){h='Your first session starts the streak.';p='Open '+(settings.focus||'HTB Academy')+', do one section, then tap below. 10 minutes counts.';b='Log my first session'}
- else if(logged){cls='done';k='Mission complete';h='Streak safe at '+st.cur+'. Nice.';p='Bonus: clear your daily quests for +25 XP.';b='Log another session'}
- else if(missed>=2){cls='risk';k='Get back on track';h='You missed '+missed+' study days.';p='No catch-up marathon. 10 minutes today and you are back.';b='Log 10 minutes'}
- else if(planned){cls='risk';k='Study day'+(slotTxt()?' · '+slotTxt():'');h=st.cur?'Keep your '+st.cur+'-day streak alive.':'Start a new streak today.';p='Next: '+nextStep}
+ else if(logged){cls='done';k='Mission complete';h=st.repDays.has(tk)?'Streak repaired at '+st.cur+'. That is the habit.':'Streak safe at '+st.cur+'. Nice.';p='Bonus: clear your daily quests for +25 XP.';b='Log another session'}
+ else if(pz){k='Planned pause';h='Back on '+fmtDay(pz.to)+'.';p='Your streaks and freezes are on hold until then. A bonus session still counts.';b='Log a bonus session'}
+ else if(st.miss>=2){cls='risk';k='Get back on track';h=st.miss>7?'It has been a while.':'You missed '+st.miss+' study days.';p='No catch-up marathon. 10 minutes today and you are back.';b='Log 10 minutes'}
+ else if(st.crack){cls='risk';k='Streak cracked';h='Log today to repair your '+st.cur+'-day streak.';p='You missed '+fmtDay(st.crack)+'. One session repairs it, 10 minutes counts. Miss the next study day too and it resets.';b='Repair my streak'}
+ else if(planned){k='Study day';const bk=late&&settings.backup;h=bk?'Backup plan: '+String(settings.backup).replace(/[.!\s]+$/,''):'Today\'s session'+(slotTxt()?': '+slotTxt():'');p='Next: '+nextStep;ex=bk?'':pTxt?esc(pTxt):'<a class="link" href="#me" data-goset>Add an if-then plan</a> so the day starts on autopilot.'}
  else{k='Rest day';h='Rest days never break your streak.';p='A bonus session still counts. Next: '+nextStep;b='Log a bonus session'}
  $('mission').className='card mission '+cls;
- $('mission').innerHTML=`<div class="k">${esc(k)}</div><h2>${esc(h)}</h2><p>${esc(p)}</p><button class="btn big" type="button" data-open="log">${esc(b)}</button>`;
- $('hStreak').textContent=st.cur;$('hStreakL').textContent=(st.cur===1?'day':'days')+' streak';
+ $('mission').innerHTML=`<div class="k">${esc(k)}</div><h2>${esc(h)}</h2>${ex?`<p class="plan">${ex}</p>`:''}<p>${esc(p)}</p><button class="btn big" type="button" data-open="log">${esc(b)}</button>`;
+ $('hStreak').textContent=st.cur;$('hStreakL').textContent=(st.cur===1?'day':'days')+' streak'+(st.crack&&!logged?' · cracked':'');
  $('hBest').textContent='Best '+st.best+' · '+st.fr+' freeze'+(st.fr===1?'':'s')+' banked. Earn 1 every 7 days, max 2.';
+ $('hWeeks').textContent=st.wk?'Weekly streak: '+st.wk+' week'+(st.wk===1?'':'s')+' hitting '+goal+' min (best '+st.wkBest+').':'Weekly streak: hit '+goal+' min this week to start one.';
  $('flameP').style.opacity=st.cur?1:.35;
  const wk=monday(today);let ds='';
  for(let i=0;i<7;i++){const d=addDays(wk,i),kk=ymd(d),m=bd[kk]||0,pl=P.has(d.getDay()),frz=st.frzDays.has(kk);
-  ds+=`<button type="button" class="dot${pl?' plan':''}${m?' hit':''}${frz?' frz':''}${pl&&!m&&!frz&&kk<tk&&kk>startK?' miss':''}${kk===tk?' now':''}" data-go="me" title="${DN[d.getDay()]}: ${m} min${pl?'':' (rest day)'}"><i></i>${DN[d.getDay()]}</button>`}
+  const pzd=paused(kk);ds+=`<button type="button" class="dot${pl&&!pzd?' plan':''}${m?' hit':''}${frz?' frz':''}${pzd&&!m?' pz':''}${st.repDays.has(kk)?' rep':''}${pl&&!m&&!frz&&!pzd&&kk<tk&&kk>startK?' miss':''}${kk===tk?' now':''}" data-go="me" title="${DN[d.getDay()]}: ${m} min${pzd?' (paused)':st.repDays.has(kk)?' (streak repaired)':pl?'':' (rest day)'}"><i></i>${DN[d.getDay()]}</button>`}
  $('dots').innerHTML=ds;
  const qs=questsFor(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],['Nail one quiz card','Two minutes in the Quiz tab.','quiz']];
  $('quests').innerHTML=QN.map((q,i)=>`<div class="quest${qs[i]?' ok':''}"><span class="ck">${qs[i]?'✓':''}</span><div><b>${q[0]}</b><small>${q[1]}</small></div>${qs[i]?'':q[2]==='quiz'?'<a class="link" href="#quiz">Go</a>':'<button class="link" type="button" data-open="log">Go</button>'}</div>`).join('');
@@ -510,12 +536,13 @@ function renderMe(S,got){
  $('cal').innerHTML=`<div class="months">${mons}</div><div class="wd"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="calg">${cells}</div>`;renderList();
  const from=ymd(addDays(today,-6)),wk=entries.filter(e=>e.date>=from&&e.date<=tk).sort((a,b)=>a.date<b.date?-1:1),L=lvlOf(S.xp);
  const lines=[`Lab Log weekly report (${from} to ${tk})`,`Total: ${wk.reduce((s,e)=>s+(+e.minutes||0),0)} min across ${new Set(wk.map(e=>e.date)).size} day(s), goal ${settings.weeklyGoal}`,
-  `Streak ${S.st.cur} (best ${S.st.best}, ${S.st.fr} freezes) · Level ${L} ${rank(L)} · ${S.xp} XP`,`Job readiness: ${ROLES.map(r=>r.t+' '+roleReady(r.id)+'%').join(', ')}`,''];
+  `Streak ${S.st.cur} (best ${S.st.best}, ${S.st.fr} freezes) · Weekly streak ${S.st.wk} (best ${S.st.wkBest}) · Level ${L} ${rank(L)} · ${S.xp} XP`,`Job readiness: ${ROLES.map(r=>r.t+' '+roleReady(r.id)+'%').join(', ')}`,''];
  if(!wk.length)lines.push('No sessions this week.');
  for(const e of wk){lines.push(`- ${e.date} · ${e.minutes} min · ${e.title} [${e.status}]`);if(e.learned)lines.push(`  Learned: ${e.learned}`);if(e.stuck)lines.push(`  Stuck/next: ${e.stuck}`)}
  $('rep').textContent=lines.join('\n');
  const P=plan();$('sDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" data-day="${d}" aria-pressed="${P.has(d)}">${DN[d]}</button>`).join('');
- for(const [id,v] of [['slotIn',settings.slot],['goalIn',settings.weeklyGoal],['focusIn',settings.focus]])if(document.activeElement!==$(id))$(id).value=v??'';
+ for(const [id,v] of [['slotIn',settings.slot],['goalIn',settings.weeklyGoal],['focusIn',settings.focus],['cueIn',settings.cue],['backIn',settings.backup]])if(document.activeElement!==$(id))$(id).value=v??'';
+ renderPause();
 }
 function renderList(){
  if(!loaded)return;const q=$('q').value.trim().toLowerCase();
@@ -539,7 +566,7 @@ function openLog(e){lastFocus=document.activeElement;$('f').reset();editId=e?e.i
  $('logH').textContent=e?'Edit session':'Log a session';$('fSave').textContent=e?'Save changes':'Log it';
  $('recent').innerHTML=[...new Set([settings.focus,...entries.map(x=>x.title)].filter(Boolean))].slice(0,12).map(t=>`<option value="${esc(t)}">`).join('');
  boxToggle();chips();$('logBody').classList.remove('hide');$('winBody').classList.add('hide');$('logOv').classList.add('on');setTimeout(()=>$('fLearn').focus(),60)}
-function closeLog(){$('logOv').classList.remove('on');lastFocus?.focus?.()}
+function closeLog(){if(winRef&&!$('winBody').classList.contains('hide'))saveNext();winRef=null;$('logOv').classList.remove('on');lastFocus?.focus?.()}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-open]')){ev.preventDefault();openLog();return}
  const g=ev.target.closest('[data-go]');if(g)location.hash=g.dataset.go;
  if(ev.target.closest('[data-close]')||ev.target===$('logOv'))closeLog();
@@ -556,20 +583,27 @@ $('f').addEventListener('submit',async ev=>{
   createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
  if(!body.title)return;const before=stats();
  $('fSave').disabled=true;$('fMsg').textContent='Saving…';
- try{await (editId?db.doc('entries/'+editId):db.collection('entries').doc()).set(body);
+ try{const ref=editId?db.doc('entries/'+editId):db.collection('entries').doc();await ref.set(body);
   mem={min:selMin,type:body.type,plat:body.platform};try{localStorage.setItem('lablog.quick',JSON.stringify(mem))}catch(e){}
-  if(editId){closeLog();toast('Updated')}else showWin(body,before)}
+  if(editId){closeLog();toast('Updated')}else showWin(body,before,ref)}
  catch(e){$('fMsg').textContent=e?.code==='quota_exceeded'?'Log is full: delete old sessions.':'Could not save, try again.'}
  $('fSave').disabled=false;
 });
-function showWin(body,before){
- const tk=ymd(new Date()),isToday=body.date===tk,newStreak=isToday&&!before.bd[tk]?before.st.cur+1:before.st.cur;
+function showWin(body,before,ref){winRef=ref;winDoc=body;
+ const tk=ymd(new Date()),isToday=body.date===tk,newStreak=isToday&&!before.bd[tk]?before.st.cur+1:before.st.cur,fixed=isToday&&before.st.crack&&!before.bd[tk];
  const q=questsFor(tk);q[0]=q[0]||isToday;q[1]=q[1]||(isToday&&!!body.learned);const left=q.filter(x=>!x).length;
  const line=body.minutes<=15?'Never zero. A short day still counts.':body.minutes>=90?'Big session. That is how levels happen.':'Solid work. Same time next study day.';
- $('winBody').innerHTML=`<div class="xp">+${xpOf(body)} XP</div><h2>${esc(line)}</h2><p class="msg">${isToday?`Streak: <b>${newStreak}</b> day${newStreak===1?'':'s'}`:'Logged for '+esc(body.date)}${left?` · ${left} daily quest${left>1?'s':''} left`:' · All daily quests cleared, +25 XP'}</p>
+ $('winBody').innerHTML=`<div class="xp">+${xpOf(body)} XP</div><h2>${esc(line)}</h2><p class="msg">${isToday?`${fixed?'Streak repaired':'Streak'}: <b>${newStreak}</b> day${newStreak===1?'':'s'}`:'Logged for '+esc(body.date)+(credited(body)?'':'. Sessions dated more than 2 days back don\'t count toward the streak')}${left?` · ${left} daily quest${left>1?'s':''} left`:' · All daily quests cleared, +25 XP'}</p>
+  <div class="nextq"><label for="wNext">First thing next session? <span class="msg">Optional</span></label><div class="row"><input id="wNext" value="${esc(body.stuck)}" placeholder="e.g. Finish the permissions section" autocomplete="off"><button class="btn ghost" type="button" id="wNextBtn">Save</button></div><div class="msg" id="wNextMsg" aria-live="polite"></div></div>
   <div class="row" style="justify-content:center;margin-top:16px">${!q[2]?'<a class="btn" href="#quiz" data-close>Do a quiz card</a>':''}<button class="btn ghost" type="button" data-close>Done</button></div>`;
  $('logBody').classList.add('hide');$('winBody').classList.remove('hide');
 }
+let winRef=null,winDoc=null;
+async function saveNext(){const i=$('wNext');if(!winRef||!i)return;const v=i.value.trim();if(v===(winDoc.stuck||''))return;
+ winDoc={...winDoc,stuck:v,updatedAt:new Date().toISOString()};try{await winRef.set(winDoc);$('wNextMsg').textContent=v?'Saved. It shows on your next mission.':'Cleared.'}catch(e){toast('Could not save your next step')}}
+$('winBody').addEventListener('click',ev=>{if(ev.target.closest('#wNextBtn'))saveNext()});
+$('winBody').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='wNext'){ev.preventDefault();saveNext()}});
+document.addEventListener('click',ev=>{if(!ev.target.closest('[data-goset]'))return;setTimeout(()=>document.querySelector('[data-seg2="settings"]')?.click(),0)});
 $('list').addEventListener('click',async ev=>{const ed=ev.target.closest('[data-ed]'),del=ev.target.closest('[data-del]');
  if(ed){const e=entries.find(x=>x.id===ed.dataset.ed);if(e)openLog(e)}
  if(del&&db){if(del.dataset.arm!=='1'){del.dataset.arm='1';del.textContent='Tap again to delete';setTimeout(()=>{del.dataset.arm='';del.textContent='Delete'},3000);return}
@@ -692,6 +726,15 @@ $('sDays').addEventListener('click',ev=>{const b=ev.target.closest('[data-day]')
 $('goalIn').addEventListener('input',()=>{const v=Math.round(+$('goalIn').value);if(v>=30){settings={...settings,weeklyGoal:v};render();saveSettings()}});
 $('slotIn').addEventListener('input',()=>{settings={...settings,slot:$('slotIn').value};saveSettings()});
 $('focusIn').addEventListener('input',()=>{settings={...settings,focus:$('focusIn').value.trim()};saveSettings()});
+$('cueIn').addEventListener('input',()=>{settings={...settings,cue:$('cueIn').value.trim()};render();saveSettings()});
+$('backIn').addEventListener('input',()=>{settings={...settings,backup:$('backIn').value.trim()};render();saveSettings()});
+function renderPause(){const pz=pauseNow(),tk=ymd(new Date());$('pzOff').classList.toggle('hide',!!pz);$('pzOn').classList.toggle('hide',!pz);
+ $('planPrev').textContent=planTxt()||'Example: after coffee at 6:15 I open Linux Fundamentals. If I miss it: 10 minutes at lunch.';
+ $('pzTo').min=ymd(addDays(new Date(),1));$('pzTo').max=ymd(addDays(new Date(),14));if(pz)$('pzTxt').textContent='Paused since '+fmtDay(pz.from)+'. Back on '+fmtDay(pz.to)+'.'}
+$('pzBtn').addEventListener('click',()=>{const tk=ymd(new Date()),to=$('pzTo').value,max=ymd(addDays(new Date(),14));
+ if(!to||to<=tk||to>max){$('pzMsg').textContent='Pick a return date from tomorrow to '+fmtDay(max)+'.';return}
+ settings={...settings,pauses:[...(settings.pauses||[]).filter(p=>p&&p.to<=tk),{from:tk,to}]};$('pzMsg').textContent='';saveSettings(true);render();toast('Paused until '+fmtDay(to)+'. See you then.')});
+$('pzEnd').addEventListener('click',()=>{const tk=ymd(new Date());settings={...settings,pauses:(settings.pauses||[]).filter(p=>p&&p.from<tk).map(p=>p.to>tk?{...p,to:tk}:p)};saveSettings(true);render();toast('Welcome back.')});
 $('copyRep').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rep').textContent);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Select and copy it manually.'}setTimeout(()=>{$('copyMsg').textContent=''},2500)});
 $('resetBtn').addEventListener('click',async()=>{const b=$('resetBtn');if(!db)return;
  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again: delete everything';setTimeout(()=>{if(!b.disabled){b.dataset.arm='';b.textContent='Reset everything'}},4000);return}
@@ -706,14 +749,15 @@ function renderOb(){const s=obDraft,P=new Set(s.planDays);
  const dots=`<div class="steps">${[0,1,2].map(i=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`;
  const bodies=[
   `<h1 id="obH">Your cyber training starts here.</h1><p>One habit: study a little on your study days, log it in seconds. Everything else follows.</p>
-   <div class="how"><div><b>1</b><span>Study, then tap <strong>Log</strong>. 10 minutes counts.</span></div><div><b>2</b><span>Keep your streak. Rest days never break it, and every 7 days you bank a freeze for a bad day.</span></div>
+   <div class="how"><div><b>1</b><span>Study, then tap <strong>Log</strong>. 10 minutes counts.</span></div><div><b>2</b><span>Keep your streak. Rest days never break it, every 7 days you bank a freeze for a bad day, and a missed day only cracks it until your next session.</span></div>
    <div><b>3</b><span>Clear 3 daily quests, earn XP, rank up from Newbie to Junior Pentester.</span></div><div><b>4</b><span>Watch your job readiness climb until it says apply.</span></div></div>`,
   `<h1 id="obH">When do you study?</h1><p>Pick your study days. The rest are rest days.</p><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button type="button" data-od="${d}" aria-pressed="${P.has(d)}">${DN[d]}</button>`).join('')}</div>
-   <div style="margin-top:16px"><label for="obSlot">Study time</label><input id="obSlot" type="time" value="${esc(s.slot)}"></div>`,
+   <div style="margin-top:16px"><label for="obSlot">Study time</label><input id="obSlot" type="time" value="${esc(s.slot)}"></div>
+   <p style="margin:16px 0 8px">Tie it to something you already do, and pick a backup.</p><div class="two"><div><label for="obCue">After…</label><input id="obCue" placeholder="coffee" value="${esc(s.cue)}"></div><div><label for="obBack">If I miss it…</label><input id="obBack" placeholder="10 minutes at lunch" value="${esc(s.backup)}"></div></div>`,
   `<h1 id="obH">What are you working on first?</h1><p>This pre-fills your log so it takes seconds.</p><label for="obFocus">Current focus</label><input id="obFocus" value="${esc(s.focus)}">
    <div style="margin-top:14px"><label for="obGoal">Weekly goal in minutes</label><input id="obGoal" type="number" min="30" step="15" value="${esc(s.weeklyGoal)}"></div>`];
  $('ob').innerHTML=dots+bodies[obStep]+`<div class="row" style="margin-top:24px">${obStep?'<button class="btn ghost" type="button" data-ob="back">Back</button>':''}<button class="btn" type="button" data-ob="next" style="flex:1">${obStep<2?'Next':'Start training'}</button></div>`}
-function obRead(){if($('obSlot'))obDraft.slot=$('obSlot').value;if($('obFocus'))obDraft.focus=$('obFocus').value.trim();if($('obGoal')){const v=Math.round(+$('obGoal').value);if(v>=30)obDraft.weeklyGoal=v}}
+function obRead(){if($('obSlot'))obDraft.slot=$('obSlot').value;if($('obCue'))obDraft.cue=$('obCue').value.trim();if($('obBack'))obDraft.backup=$('obBack').value.trim();if($('obFocus'))obDraft.focus=$('obFocus').value.trim();if($('obGoal')){const v=Math.round(+$('obGoal').value);if(v>=30)obDraft.weeklyGoal=v}}
 $('ob').addEventListener('click',ev=>{const d=ev.target.closest('[data-od]');if(d){obRead();const P=new Set(obDraft.planDays),n=+d.dataset.od;P.has(n)?P.delete(n):P.add(n);obDraft.planDays=[...P].sort();renderOb();return}
  const b=ev.target.closest('[data-ob]');if(!b)return;obRead();
  if(b.dataset.ob==='back'){obStep--;renderOb();return}
@@ -730,10 +774,10 @@ function drawIcon(){const c=document.createElement('canvas');c.width=c.height=25
  x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.moveTo(128,140);x.bezierCurveTo(134,162,166,170,166,196);x.bezierCurveTo(166,216,149,230,128,230);x.bezierCurveTo(107,230,90,216,90,196);x.bezierCurveTo(90,180,104,170,110,160);x.bezierCurveTo(112,174,120,178,124,178);x.bezierCurveTo(124,160,122,152,128,140);x.fill();
  return c.toDataURL('image/png')}
 let lastNotified='';
-function reminderTick(){const n=new Date(),tk=ymd(n),bd=minsByDay();if(lastNotified===tk||!plan().has(n.getDay())||bd[tk])return;
+function reminderTick(){const n=new Date(),tk=ymd(n),bd=minsByDay();if(lastNotified===tk||!plan().has(n.getDay())||bd[tk]||paused(tk))return;
  const [h,m]=String(settings.slot||'').split(':').map(Number);if(isNaN(h))return;
  if(n.getHours()*60+n.getMinutes()>=h*60+(m||0)){lastNotified=tk;const c=streakInfo(bd).cur;
-  desk.notification.show({body:`Study time. ${c?'Your '+c+'-day streak is on the line.':'Start a streak today.'} 10 minutes counts.`}).catch(()=>{})}}
+  desk.notification.show({body:`Today's session: ${slotTxt()}. ${settings.cue?'After '+String(settings.cue).replace(/^after\s+/i,'')+', open '+(settings.focus||'your module')+'.':c?'Your '+c+'-day streak is waiting.':'Start a streak today.'} 10 minutes counts.`}).catch(()=>{})}}
 async function setupDesktop(){
  try{desk=await window.claude?.use?.('desktop')}catch(e){desk=null}
  if(desk?.window){desk.app?.dock?.setIcon(drawIcon()).catch(()=>{});$('appTxt').textContent='You are in the Lab Log app. Your data lives in your Claude account, so nothing is lost if you reinstall or switch devices.';
@@ -769,7 +813,7 @@ go();render();$('ver').textContent='v'+APP_VERSION;
   loaded=true;render();badgeDock();maybeOnboard()},e=>{clearTimeout(timer);loaded=true;st.textContent='Your log is unavailable right now.';render()});
  const sub=(p,f)=>db.doc(p).onSnapshot(s=>{f(s.exists?s.data()||{}:{});render()},()=>{});
  sub('progress/roadmap',d=>{done={...(d.done||{})};counts={...(d.counts||{})}});
- sub('progress/settings',d=>{settings={...DEF,...d};if(!(+settings.weeklyGoal>=30))settings.weeklyGoal=300;if(!Array.isArray(settings.planDays))settings.planDays=DEF.planDays;setLoaded=true;maybeOnboard()});
+ sub('progress/settings',d=>{settings={...DEF,...d};if(!(+settings.weeklyGoal>=30))settings.weeklyGoal=300;if(!Array.isArray(settings.planDays))settings.planDays=DEF.planDays;if(!Array.isArray(settings.pauses))settings.pauses=[];setLoaded=true;maybeOnboard()});
  sub('progress/career',d=>{career={...(d.skills||{})}});
  sub('progress/quiz',d=>{quiz={cards:{...(d.cards||{})},days:{...(d.days||{})}}});
  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
