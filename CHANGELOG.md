@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.0 · 2026-12-08
+- Link each session to a roadmap milestone: the log sheet shows the current phase's milestones as one-tap chips and remembers the last one. Older sessions are matched to a milestone from their title and tags until you edit them.
+- Hours roll up per milestone, per phase ("6.5 of about 50 hours", week and pace) and per skill in the Journey view.
+- Today shows the milestone you are working toward and the phase progress. The level card is smaller.
+
 ## 3.0.0 · 2026-12-08
 - Platform-agnostic logging: any platform as free text with suggestions, neutral session types, old types mapped automatically.
 - New 5-phase roadmap (38 milestones) from research on entry-level hiring: foundations, defend and assess, get hired, offensive core, pentester transition. Exit criteria, suggested resources and CV-proof milestones.
