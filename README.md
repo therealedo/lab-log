@@ -12,7 +12,7 @@ I work full time and I have started learning security several times, then droppe
 
 1. **Never zero.** Ten minutes counts. Logging takes under 30 seconds, rest days never break the streak, and every 7-day run earns a streak freeze for the day life gets in the way.
 2. **Proof over certificates.** The roadmap is a list of skills to show and pieces to publish, not courses to finish. Any platform counts: HTB, TryHackMe, PortSwigger, a book, a home lab.
-3. **The log is the CV.** Every session, solved lab, milestone and shipped project feeds a Journey page. It writes resume bullets and a Markdown timeline from real data.
+3. **The log is the CV.** Every session, solved lab, milestone and shipped project feeds a proof-first Career page. It helps write up sessions for GitHub, and writes resume bullets and a Markdown timeline from real data.
 
 ## Features
 
@@ -21,9 +21,10 @@ I work full time and I have started learning security several times, then droppe
 | **Quick log** | Minute presets, a pre-filled current focus, one "what I learned" line. Details such as platform, lab difficulty, hints used and next step are optional. Press `N` anywhere to log. |
 | **Habit loop** | A streak on your chosen study days, streak freezes, 3 daily quests (log, note, recall) with a bonus for clearing all 3, XP, 15 ranks and 22 badges. A reward screen after every log. |
 | **Recall drill** | Claude turns each note into a specific question. Cards come back after 1, 3, 7, 16 and 35 days, a miss starts a card over, and the drill ends at "Done for today". An optional "harder question" mode asks Claude for a scenario question from one of your notes, set in your first target role, with a hint before the answer. |
-| **Roadmap** | 5 phases from foundations to a first job and on to pentesting. 38 milestones, auto-counters fed by the log, "done when" exit criteria, and CV-proof milestones. Certifications are optional goals, never gates. |
+| **Roadmap** | 5 phases from foundations to a first job and on to pentesting. 39 milestones, auto-counters fed by the log, "done when" exit criteria, and CV-proof milestones. Certifications are optional goals, never gates. |
 | **Job readiness** | 3 realistic entry roles, each scored from the skills you can prove. A portfolio list and an application pipeline from Saved to Offer. |
-| **Journey** | Hours, sessions, labs and projects, time per skill, and a dated timeline. Copy resume bullets, or export `journey.md`. |
+| **Writeups** | Turn a session or milestone into a short writeup. Claude drafts it from your notes, you edit it and publish it on GitHub. |
+| **Career** | Proof first: published writeups, shipped projects and proof milestones with links, then hours, time per skill and a dated timeline. Copy resume bullets, or export `journey.md`. |
 | **Your data** | Cloud sync when opened inside Claude. A browser-only mode in the web version. One-click JSON backup and restore either way. |
 
 <p align="center"><img src="docs/roadmap.png" width="49%" alt="Roadmap with phases, exit criteria and CV proof milestones"> <img src="docs/journey.png" width="49%" alt="Journey page with stats, skills practiced and timeline"></p>
