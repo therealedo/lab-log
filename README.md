@@ -27,7 +27,7 @@ I work full time and I have started learning security several times, then droppe
 | **Writeups** | Turn a session or milestone into a short writeup. Claude drafts it from your notes, you edit it and publish it on GitHub. |
 | **Career** | Proof first: published writeups, shipped projects and proof milestones with links, then hours, time per skill and a dated timeline. Copy resume bullets, or export `journey.md`. |
 | **Public page** | The web address shows a read-only copy of my Career page. It is built only from `data/journey.json`, a file I export from the Career page and upload to this repo. Notes, next steps, quiz cards and applications are never in it. Delete the file to take the page down. |
-| **Bring your own AI** | Inside Claude, the AI features use Claude directly. On the web version, anyone can connect their own AI in Me → Settings: Claude with an Anthropic API key, OpenAI, OpenRouter, a local model (Ollama or LM Studio) or any OpenAI-compatible service. The key stays in their browser and never goes into the log or backups. Without one, every feature falls back to a manual version. |
+| **Bring your own AI** | Inside Claude, the AI features use Claude directly. On the web version, anyone can connect their own AI in Me → Settings: Claude with an Anthropic API key, OpenAI, OpenRouter, a local model (Ollama or LM Studio) or any OpenAI-compatible service. The key is held in memory, or saved only encrypted under a passphrase, and never goes into the log or backups. Without one, every feature falls back to a manual version. See [Security](#security). |
 | **Your data** | Cloud sync when opened inside Claude. A browser-only tracker at `?app` on the web version. One-click JSON backup and restore either way. |
 
 <p align="center"><img src="docs/roadmap.png" width="49%" alt="Roadmap with phases, exit criteria and CV proof milestones"> <img src="docs/journey.png" width="49%" alt="Journey page with stats, skills practiced and timeline"></p>
@@ -55,6 +55,17 @@ git clone https://github.com/therealedo/lab-log.git
 cd lab-log
 python3 -m http.server 8000   # then open http://localhost:8000/?app (or / for the public journey view)
 ```
+
+## Security
+
+The web version lets visitors use their own AI key, so it is built to keep that key away from anything but the provider they chose.
+
+- **No readable key at rest.** By default the key lives only in the tab's memory and is gone on close or reload. "Remember on this device" saves only AES-256-GCM ciphertext, encrypted with a key derived from the visitor's passphrase (PBKDF2-SHA256, 600,000 iterations, random salt, passphrase of at least 12 characters). The provider, address and model are bound to the ciphertext as authenticated data. v3.9.0 briefly stored keys in plain text; v3.9.1 deletes that copy the first time it loads.
+- **Never in your data.** The key is not written to the log, backups or the public journey page, and requests go straight to the provider with no cookies and no referrer.
+- **Content Security Policy.** The GitHub Pages deploy adds a strict CSP ([`tools/add-csp.py`](tools/add-csp.py)): only the app's own script runs, matched by its SHA-256 hash. There are no frames, plugins, workers, base-URL changes or form posts, and connections go only to HTTPS hosts or the visitor's own computer. The copy inside Claude runs in Claude's own sandbox and is not changed.
+- **Isolation guards.** The browser lets pages from the same site reach into each other. So Lab Log refuses to take or unlock a key when another page frames it, opened it, or controls it through a service worker.
+
+**Remaining risk.** GitHub Pages serves all of `therealedo.github.io` from one origin. So any other page I publish there could read Lab Log's storage, though it would only find ciphertext. Code there could also try to guess a weak passphrase offline. Keys should always have a spending limit at the provider. The complete fix is to serve Lab Log from its own origin, such as a custom domain.
 
 ## Roadmap research
 

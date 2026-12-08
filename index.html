@@ -374,10 +374,12 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
      <div id="aiBaseRow" style="margin-top:12px"><label for="aiBase">Address</label><input id="aiBase" type="url" autocomplete="off" spellcheck="false" placeholder="https://…/v1"></div>
      <div id="aiKeyRow" style="margin-top:12px"><label for="aiKey">API key</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false"></div>
      <p class="msg" id="aiHelp" style="margin:8px 0 0"></p>
-     <label class="row" style="margin-top:12px;gap:8px;font-weight:400"><input type="checkbox" id="aiRemember" checked style="width:auto"> Remember on this device</label>
+     <div id="aiLock" class="hide" style="margin-top:12px"><p class="msg" id="aiLockTxt" style="margin:0 0 8px"></p><div class="row"><input id="aiUnPass" type="password" autocomplete="current-password" aria-label="Passphrase" placeholder="Passphrase" style="flex:1 1 12em"><button class="btn" id="aiUnlock" type="button">Unlock</button></div></div>
+     <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:400"><input type="checkbox" id="aiRemember" style="width:auto;flex:none;margin:0"> Remember on this device, locked with a passphrase</label>
+     <div id="aiPassRow" class="hide" style="margin-top:8px"><label for="aiPass">Passphrase</label><input id="aiPass" type="password" autocomplete="new-password" placeholder="At least 12 characters, not your API key"><p class="msg" style="margin:6px 0 0">You type it each time you open Lab Log. If you forget it, connect again with your key.</p></div>
      <div class="row" style="margin-top:12px"><button class="btn" id="aiSave" type="button">Connect and test</button><button class="btn ghost" id="aiList" type="button">Load models</button><button class="btn ghost hide" id="aiForget" type="button">Disconnect</button></div>
      <p class="msg" id="aiMsg2" role="status" style="margin:10px 0 0"></p>
-     <details style="margin-top:10px"><summary class="link">Where your key and notes go</summary><p class="msg" style="margin:8px 0 0">Your key is stored only in this browser, and only if you tick "Remember on this device"; otherwise it is gone when you close the tab. It is never put in your log, your backups or your public journey page, and it is never sent to the Lab Log owner. Lab Log sends it straight from your browser to the provider you pick, together with the notes each feature needs. Once connected, new "learned" notes are also turned into quiz questions in the background. Anyone who can use this browser profile could read a remembered key, so don't connect on a shared computer, and give the key a spending limit at your provider. Disconnect deletes it from this browser.</p></details></div>
+     <details style="margin-top:10px"><summary class="link">Where your key and notes go</summary><p class="msg" style="margin:8px 0 0">By default your key is held only in this tab's memory and is gone when you close or reload it. Nothing readable is saved. If you tick "Remember", the key is encrypted in your browser (AES-256 with a key made from your passphrase) and only the locked copy is saved, so other pages and programs that can read this browser's storage get nothing usable. Your key never goes into your log, backups or public journey page, and it is never sent to the Lab Log owner. It goes straight from your browser to the provider you pick, together with the notes each feature needs. Once connected, new "learned" notes are also turned into quiz questions in the background. Lab Log refuses to hold a key when it is embedded in another page or opened by one. Give the key a spending limit at your provider. Disconnect deletes it.</p></details></div>
     <div class="card"><h3>Back up your data</h3><p class="msg" style="margin:4px 0 12px">Download everything as one file. You can restore it here or in the web version of Lab Log.</p><div class="row"><button class="btn ghost" id="bkBtn" type="button">Download backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="rsIn" type="file" accept=".json,application/json" hidden></label><span class="msg" id="bkMsg"></span></div></div>
     <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, writeup, application, quiz score and interview story. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
    </div>
@@ -451,7 +453,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.9.0';
+const APP_VERSION='3.9.1';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -1369,8 +1371,8 @@ $('calBtn').addEventListener('click',async()=>{const ics=studyIcs();if(!ics){$('
 /* ---------- AI: the one adapter every AI feature calls ----------
    Inside Claude, `ai` is the built-in Claude bridge. On the public web version it is the visitor's own
    provider, set in Me → Settings, or null (features fall back to their manual versions).
-   The visitor's key stays in their browser (localStorage, or sessionStorage if not remembered) and is
-   never written to the db, backups or the journey page. */
+   The visitor's key is held in memory, or saved only as passphrase-encrypted ciphertext (see aiSeal),
+   and is never written to the db, backups or the journey page. */
 let aiSrc='';
 const AI_KEY='lablog.ai';
 const AI_PROV={
@@ -1383,16 +1385,37 @@ const AI_PROV={
  custom:{n:'Other (OpenAI-compatible)',base:'',model:'',key:1,help:'Any service with an OpenAI-style /chat/completions endpoint that allows requests from a web page (CORS). Leave the key empty if it needs none.'}};
 const aiFail=(code,msg,status)=>Object.assign(new Error(msg||code),{code,status});
 const AIN=()=>aiSrc==='claude'||(aiSrc==='byo'&&ai?.prov==='anthropic')?'Claude':'AI';
-const noAi=()=>localMode?'Connect your own AI in Me → Settings to use this.':'Claude isn\'t available in this view.';
+const noAi=()=>!localMode?'Claude isn\'t available in this view.':aiSealed()?.ct?'Unlock your AI in Me → Settings to use this.':'Connect your own AI in Me → Settings to use this.';
 function aiErr(e,fallback){const c=e?.code;
  return c==='rate_limited'?'Too many asks. Try again in a minute.':c==='not_granted'?'Claude access was declined.'
   :c==='auth'?'Your AI key was refused. Check it in Me → Settings.':c==='billing'?'Your AI account is out of credit or over its limit.'
   :c==='network'?'Could not reach your AI. Check the address in Me → Settings, or whether it allows requests from this page.'
   :c==='timeout'?'Your AI took too long. Try again.':c==='refused'?'The AI declined this one. Try again.'
-  :c==='not_found'?'Your AI does not know that model. Pick another in Me → Settings.':fallback||AIN()+' did not answer. Try again.'}
-function aiLoad(){for(const k of ['localStorage','sessionStorage'])try{const c=JSON.parse(window[k].getItem(AI_KEY)||'null');if(c&&AI_PROV[c.prov]&&c.base&&c.model)return {...c,remember:k==='localStorage'}}catch(e){}return null}
-function aiStore(c){for(const k of ['localStorage','sessionStorage'])try{window[k].removeItem(AI_KEY)}catch(e){}
- if(c)try{(c.remember?localStorage:sessionStorage).setItem(AI_KEY,JSON.stringify({prov:c.prov,base:c.base,model:c.model,key:c.key}))}catch(e){}}
+  :c==='bad_pass'?'That passphrase does not unlock it.':c==='not_found'?'Your AI does not know that model. Pick another in Me → Settings.':fallback||AIN()+' did not answer. Try again.'}
+/* The key is never stored readable. It lives in memory (aiMem) for this tab; "Remember" saves only an
+   AES-GCM ciphertext made with a PBKDF2 key from the visitor's passphrase. v3.9.0 stored it in plain text
+   under lablog.ai: that copy is deleted on load. */
+const AI_SEAL='lablog.ai.sealed',AI_ITER=600000,te=new TextEncoder(),td=new TextDecoder();
+let aiMem=null,aiNote='';
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const aiAad=c=>te.encode([c.prov,c.base,c.model].join('|'));
+function aiGuard(){ /* another page on this site that frames or opened Lab Log, or a foreign service worker, could read memory */
+ let op=false;try{op=!!(window.opener&&window.opener.document)}catch(e){}
+ return window.top!==window.self?'framed':op?'opener':navigator.serviceWorker?.controller?'sw':''}
+async function aiKdf(pass,salt,it){const k=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function aiSeal(c,pass){const rec={v:2,prov:c.prov,base:c.base,model:c.model};
+ if(c.key){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await aiKdf(pass,salt,AI_ITER);
+  Object.assign(rec,{it:AI_ITER,salt:b64(salt),iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aiAad(c)},k,te.encode(c.key)))})}
+ localStorage.setItem(AI_SEAL,JSON.stringify(rec))}
+function aiSealed(){try{const r=JSON.parse(localStorage.getItem(AI_SEAL)||'null');return r&&r.v===2&&AI_PROV[r.prov]&&r.base&&r.model?r:null}catch(e){return null}}
+async function aiOpen(rec,pass){if(!rec.ct)return {prov:rec.prov,base:rec.base,model:rec.model,key:''};
+ const k=await aiKdf(pass,unb64(rec.salt),+rec.it||AI_ITER);
+ try{return {prov:rec.prov,base:rec.base,model:rec.model,key:td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.iv),additionalData:aiAad(rec)},k,unb64(rec.ct)))}}
+ catch(e){throw aiFail('bad_pass')}}
+function aiUnseal(){try{localStorage.removeItem(AI_SEAL)}catch(e){}}
+function aiLegacy(){let c=null;for(const k of ['localStorage','sessionStorage'])try{const v=window[k].getItem('lablog.ai');if(v){window[k].removeItem('lablog.ai');const o=JSON.parse(v);if(o&&AI_PROV[o.prov]&&o.base&&o.model)c=c||o}}catch(e){}
+ return c?{prov:c.prov,base:c.base,model:c.model,key:String(c.key||'')}:null}
 function aiJson(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
  try{return JSON.parse(t)}catch(e){}const a=t.indexOf('{'),b=t.lastIndexOf('}');
  if(a>=0&&b>a)try{return JSON.parse(t.slice(a,b+1))}catch(e){}throw aiFail('bad_json')}
@@ -1420,41 +1443,56 @@ function byoAI(c){const base=c.base.replace(/\/+$/,''),anth=c.prov==='anthropic'
  return {byo:true,prov:c.prov,model:c.model,
   async json(prompt,o={}){const t=anth?await claude(prompt,o):await chat(prompt);if(!t.trim())throw aiFail('empty');return aiJson(t)},
   async models(){const r=await call('/models'+(anth?'?limit=100':''),{});return (Array.isArray(r?.data)?r.data:Array.isArray(r?.models)?r.models:[]).map(m=>m?.id||m?.name).filter(Boolean).sort()}}}
-function aiUse(c){ai=c?byoAI(c):null;aiSrc=c?'byo':'';qGenWait=0;render()}
+function aiUse(c,quiet){aiMem=c?{...c}:null;ai=c?byoAI(aiMem):null;aiSrc=c?'byo':'';qGenWait=0;if(!quiet)render()}
 /* settings card, shown on the web version only */
 function setupAiCard(){const card=$('aiCard');if(aiSrc==='claude'||!localMode){card.classList.add('hide');return}card.classList.remove('hide');
- const sel=$('aiProv');sel.innerHTML=Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
- const cur=aiLoad();let lastProv=cur?.prov||'anthropic';
- const show=(fill)=>{const P=AI_PROV[sel.value];$('aiKeyRow').classList.toggle('hide',!P.key&&sel.value!=='custom');
+ const sel=$('aiProv'),msg=t=>{$('aiMsg2').textContent=t};sel.innerHTML=Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+ const g=aiGuard();if(g){card.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
+  msg(g==='sw'?'Another page on this site is controlling this one, so Lab Log won\'t take a key here. Clear this site\'s data in your browser, then reload.':'Lab Log is embedded in or was opened by another page, so it won\'t take a key here. Open Lab Log in its own tab.');return}
+ let lastProv='anthropic';
+ const show=fill=>{const P=AI_PROV[sel.value];$('aiKeyRow').classList.toggle('hide',!P.key&&sel.value!=='custom');
   $('aiBaseRow').classList.toggle('hide',sel.value!=='local'&&sel.value!=='custom');$('aiHelp').textContent=P.help;
-  $('aiKey').placeholder=sel.value==='custom'?'Optional':'Paste your key';$('aiModel').placeholder=P.model||'Type a name, or use Load models';
-  if(fill){$('aiBase').value=P.base;$('aiModel').value=P.model;$('aiKey').value='';$('aiModels').innerHTML=''}};
- const status=()=>{const c=aiLoad();$('aiForget').classList.toggle('hide',!c);
-  if(c&&!$('aiMsg2').dataset.busy)$('aiMsg2').textContent=`Connected: ${AI_PROV[c.prov].n} · ${c.model}${c.remember?'':' · until you close this tab'}.`};
- sel.value=lastProv;show(true);
- if(cur){$('aiBase').value=cur.base;$('aiModel').value=cur.model;$('aiKey').value=cur.key||'';$('aiRemember').checked=cur.remember}
- status();
- sel.addEventListener('change',()=>{if(sel.value!==lastProv){lastProv=sel.value;show(true);$('aiMsg2').textContent=''}});
- const read=()=>{const P=AI_PROV[sel.value],base=($('aiBase').value.trim()||P.base).replace(/\/+$/,'');
-  return {prov:sel.value,base,model:$('aiModel').value.trim(),key:$('aiKey').value.trim(),remember:$('aiRemember').checked}};
+  $('aiModel').placeholder=P.model||'Type a name, or use Load models';
+  if(fill){$('aiBase').value=P.base;$('aiModel').value=P.model;$('aiKey').value='';$('aiModels').innerHTML=''}keyPh()};
+ const keyPh=()=>{$('aiKey').placeholder=aiMem?.key&&aiMem.prov===sel.value?'Connected. Paste a new key to replace it':sel.value==='custom'?'Optional':'Paste your key'};
+ const fillFrom=c=>{sel.value=lastProv=c.prov;show(false);$('aiBase').value=c.base;$('aiModel').value=c.model;$('aiKey').value='';keyPh()};
+ const status=()=>{const rec=aiSealed();$('aiForget').classList.toggle('hide',!aiMem&&!rec);
+  $('aiLock').classList.toggle('hide',!!aiMem||!rec?.ct);if(!aiMem&&rec?.ct)$('aiLockTxt').textContent=`Saved and locked: ${AI_PROV[rec.prov].n} · ${rec.model}. Enter your passphrase to unlock it for this tab.`;
+  $('aiRemember').checked=!!rec;$('aiPassRow').classList.add('hide');
+  if(!$('aiMsg2').dataset.busy)msg(aiMem?`Connected: ${AI_PROV[aiMem.prov].n} · ${aiMem.model}. ${rec?'Saved on this device, locked with your passphrase.':'Held in this tab only, gone when you close it.'}${aiNote?' '+aiNote:''}`:'')};
+ sel.value=lastProv;show(true);const rec0=aiSealed();if(aiMem)fillFrom(aiMem);else if(rec0)fillFrom(rec0);status();
+ sel.addEventListener('change',()=>{if(sel.value!==lastProv){lastProv=sel.value;show(true);msg('')}});
+ $('aiRemember').addEventListener('change',async()=>{const on=$('aiRemember').checked;
+  if(!on){if(aiSealed()){aiUnseal();aiNote='';status();msg(aiMem?'The saved copy was deleted. Your AI stays connected in this tab only.':'The saved copy was deleted.')}return}
+  $('aiPassRow').classList.toggle('hide',!(AI_PROV[sel.value].key||$('aiKey').value.trim()||aiMem?.key));
+  if(aiMem&&!aiMem.key){await aiSeal(aiMem,'');status();return}
+  msg(aiMem?'Choose a passphrase, then press Connect and test to save it locked.':'Choose a passphrase. It is saved when you connect.');$('aiPass').focus()});
+ const read=()=>{const P=AI_PROV[sel.value],base=($('aiBase').value.trim()||P.base).replace(/\/+$/,''),typed=$('aiKey').value.trim();
+  return {prov:sel.value,base,model:$('aiModel').value.trim(),key:typed||(aiMem&&aiMem.prov===sel.value&&aiMem.base===base?aiMem.key:'')}};
  const check=(c,needModel)=>{let u;try{u=new URL(c.base)}catch(e){return 'Enter the address, starting with https://'}
   const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname);
   if(u.protocol!=='https:'&&!(u.protocol==='http:'&&local))return 'The address must start with https:// (http:// only for localhost).';
   if(AI_PROV[c.prov].key&&c.prov!=='custom'&&!c.key)return 'Paste your API key.';
   if(needModel&&!c.model)return 'Choose a model. Load models lists what your key can use.';return ''};
- const busy=(on,t)=>{$('aiSave').disabled=$('aiList').disabled=on;$('aiMsg2').dataset.busy=on?'1':'';if(t!=null)$('aiMsg2').textContent=t};
- $('aiList').addEventListener('click',async()=>{const c=read(),bad=check(c,false);if(bad){$('aiMsg2').textContent=bad;return}busy(true,'Loading models…');
+ const busy=(on,t)=>{['aiSave','aiList','aiUnlock'].forEach(id=>$(id).disabled=on);$('aiMsg2').dataset.busy=on?'1':'';if(t!=null)msg(t)};
+ $('aiList').addEventListener('click',async()=>{const c=read(),bad=check(c,false);if(bad){msg(bad);return}busy(true,'Loading models…');
   try{const ms=await byoAI(c).models();$('aiModels').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');
    busy(false,ms.length?`${ms.length} models found. Pick one in the Model box.`:'No models listed. Type the model name.');$('aiModel').focus()}
   catch(e){busy(false,aiErr(e,'Could not list models.')+(e?.message&&e.code!=='network'?' ('+e.message+')':''))}});
- $('aiSave').addEventListener('click',async()=>{const c=read(),bad=check(c,true);if(bad){$('aiMsg2').textContent=bad;return}busy(true,'Testing…');
-  try{const r=await byoAI(c).json('Connection test. Reply with exactly this JSON: {"ok": true}',{modelTier:'quick'});
-   if(!r||r.ok!==true)throw aiFail('bad_json');aiStore(c);aiUse(c);busy(false,'');status();toast('AI connected')}
+ $('aiSave').addEventListener('click',async()=>{const c=read(),bad=check(c,true);if(bad){msg(bad);return}
+  const remember=$('aiRemember').checked,pass=$('aiPass').value;
+  if(remember&&c.key&&pass.length<12){$('aiPassRow').classList.remove('hide');msg('Choose a passphrase of at least 12 characters, or untick Remember.');$('aiPass').focus();return}
+  busy(true,'Testing…');
+  try{const r=await byoAI(c).json('Connection test. Reply with exactly this JSON: {"ok": true}',{modelTier:'quick'});if(!r||r.ok!==true)throw aiFail('bad_json');
+   aiUnseal();if(remember){busy(true,'Locking the saved copy…');await aiSeal(c,pass)}
+   aiNote='';aiUse(c);$('aiKey').value='';$('aiPass').value='';busy(false,'');status();toast('AI connected')}
   catch(e){busy(false,(e?.code==='bad_json'||e?.code==='empty'?'It answered, but not in the JSON Lab Log needs. Try a stronger model.':aiErr(e,'The test failed.'))+(e?.message&&!['network','bad_json','empty','timeout'].includes(e.code)?' ('+e.message+')':''))}});
- $('aiRemember').addEventListener('change',()=>{const c=aiLoad();if(c){aiStore({...c,remember:$('aiRemember').checked});status()}});
- $('aiForget').addEventListener('click',()=>{aiStore(null);aiUse(null);$('aiKey').value='';$('aiMsg2').textContent='Disconnected. Your key was deleted from this browser.';$('aiForget').classList.add('hide')});
+ const unlock=async()=>{const rec=aiSealed(),pass=$('aiUnPass').value;if(!rec)return status();if(!pass){$('aiUnPass').focus();return}busy(true,'Unlocking…');
+  try{const c=await aiOpen(rec,pass);$('aiUnPass').value='';aiNote='';aiUse(c);fillFrom(c);busy(false,'');status();toast('AI unlocked')}
+  catch(e){busy(false,aiErr(e,'Could not unlock it.'))}};
+ $('aiUnlock').addEventListener('click',unlock);$('aiUnPass').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();unlock()}});
+ $('aiForget').addEventListener('click',()=>{aiUnseal();aiUse(null);aiNote='';$('aiKey').value='';$('aiPass').value='';$('aiUnPass').value='';show(false);status();msg('Disconnected. Your key was deleted from this tab and this browser.')});
 }
-
 /* ---------- local storage fallback (web version outside Claude) ---------- */
 function localDb(){const KEY='lablog.localdb';let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  const subs=new Set(),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}setTimeout(()=>subs.forEach(f=>f()),0)},rid=()=>Math.random().toString(36).slice(2,12);
@@ -1475,7 +1513,9 @@ go();render();$('ver').textContent='v'+APP_VERSION;
   try{const r=await fetch('data/journey.json',{cache:'no-cache'});if(r.ok)P=await r.json()}catch(e){}
   addEventListener('keydown',ev=>ev.stopImmediatePropagation(),true);renderPublic(P);return}
  if(!db){db=localDb();localMode=true;canWrite=true;$('jShare').classList.add('hide');$('appTxt').textContent='This is the web version: your data is saved in this browser only. Download a backup regularly, or use the version inside Claude, which syncs to your account.'}
- if(!ai&&localMode){const c=aiLoad();if(c){ai=byoAI(c);aiSrc='byo'}}
+ if(!ai&&localMode){const old=aiLegacy(),rec=aiSealed();
+  if(old&&!aiGuard()){aiUse(old,true);aiNote='For safety, the key saved by the previous version was deleted from browser storage. Tick Remember to save it locked with a passphrase.'}
+  else if(rec&&!rec.ct&&!aiGuard())aiUse({prov:rec.prov,base:rec.base,model:rec.model,key:''},true)}
  setupAiCard();
  if(!localMode)try{const user=await window.claude.use('user');const w=user&&user.can?await user.can('data.write'):null;if(w===false){canWrite=false;$('fSave').disabled=true}}catch(e){}
  db.collection('entries').orderBy('date','desc').onSnapshot(s=>{
