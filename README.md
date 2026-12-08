@@ -20,7 +20,7 @@ I work full time and I have started learning security several times, then droppe
 |---|---|
 | **Quick log** | Minute presets, a pre-filled current focus, one "what I learned" line. Details such as platform, lab difficulty, hints used and next step are optional. Press `N` anywhere to log. |
 | **Habit loop** | A streak on your chosen study days, streak freezes, 3 daily quests (log, note, recall) with a bonus for clearing all 3, XP, 15 ranks and 22 badges. A reward screen after every log. |
-| **Recall drill** | Your own notes come back as flashcards with simple spaced repetition: misses return sooner. An optional "harder question" mode asks Claude to write a scenario question from one of your notes, with a hint before the answer. |
+| **Recall drill** | Claude turns each note into a specific question. Cards come back after 1, 3, 7, 16 and 35 days, a miss starts a card over, and the drill ends at "Done for today". An optional "harder question" mode asks Claude for a scenario question from one of your notes, set in your first target role, with a hint before the answer. |
 | **Roadmap** | 5 phases from foundations to a first job and on to pentesting. 38 milestones, auto-counters fed by the log, "done when" exit criteria, and CV-proof milestones. Certifications are optional goals, never gates. |
 | **Job readiness** | 3 realistic entry roles, each scored from the skills you can prove. A portfolio list and an application pipeline from Saved to Offer. |
 | **Journey** | Hours, sessions, labs and projects, time per skill, and a dated timeline. Copy resume bullets, or export `journey.md`. |
