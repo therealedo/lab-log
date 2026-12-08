@@ -27,6 +27,7 @@ I work full time and I have started learning security several times, then droppe
 | **Writeups** | Turn a session or milestone into a short writeup. Claude drafts it from your notes, you edit it and publish it on GitHub. |
 | **Career** | Proof first: published writeups, shipped projects and proof milestones with links, then hours, time per skill and a dated timeline. Copy resume bullets, or export `journey.md`. |
 | **Public page** | The web address shows a read-only copy of my Career page. It is built only from `data/journey.json`, a file I export from the Career page and upload to this repo. Notes, next steps, quiz cards and applications are never in it. Delete the file to take the page down. |
+| **Bring your own AI** | Inside Claude, the AI features use Claude directly. On the web version, anyone can connect their own AI in Me → Settings: Claude with an Anthropic API key, OpenAI, OpenRouter, a local model (Ollama or LM Studio) or any OpenAI-compatible service. The key stays in their browser and never goes into the log or backups. Without one, every feature falls back to a manual version. |
 | **Your data** | Cloud sync when opened inside Claude. A browser-only tracker at `?app` on the web version. One-click JSON backup and restore either way. |
 
 <p align="center"><img src="docs/roadmap.png" width="49%" alt="Roadmap with phases, exit criteria and CV proof milestones"> <img src="docs/journey.png" width="49%" alt="Journey page with stats, skills practiced and timeline"></p>
@@ -38,6 +39,7 @@ I work full time and I have started learning security several times, then droppe
 - **A storage adapter, two backends.** The app talks to a small document-store interface (`collection().doc().set()`, `onSnapshot`).
   - Inside Claude, that interface is the artifact database, so data syncs to my account, and Claude can read my log for weekly check-ins.
   - On GitHub Pages, the main address shows the read-only journey from `data/journey.json`. At `?app`, the same interface is backed by `localStorage`, so the tracker works for anyone with no server.
+  - AI goes through one adapter the same way: the Claude bridge inside Claude, the visitor's own provider (called straight from their browser) on the web, or nothing, in which case each feature shows its manual version.
 - **Desktop app.** Inside the Claude desktop app it can be installed with its own window and icon. It draws its own dock icon on a canvas, shows the streak as a badge, and can send a study-time reminder.
 - **Data-driven roadmap.** Phases, milestones, roles, skills and suggested goals live in [`data/roadmap.json`](data/roadmap.json) and are built into the page. Changing the plan is a data change, not a code change.
 - **Safe rendering.** Everything that comes from stored data is escaped before it touches the DOM. Links are only rendered for `https://` URLs.

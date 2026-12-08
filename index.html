@@ -305,7 +305,7 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
   <section class="view" data-view="quiz">
    <p class="msg" style="margin:-8px 0 14px">Each "learned" note becomes a question that comes back after 1, 3, 7, 16, then 35 days. A miss starts the card over. Say the answer out loud, then reveal. +5 XP for each due card you nail.</p>
    <div class="card fc" id="fc"></div>
-   <div class="card" style="margin-top:16px"><h3>Harder question</h3><p class="msg" style="margin:6px 0 12px">Takes one of your notes a step further, set in the job you are aiming for first. Inside Claude, Claude writes it with a hint and an answer. Answering it counts toward the daily quiz quest.</p>
+   <div class="card" style="margin-top:16px"><h3>Harder question</h3><p class="msg" style="margin:6px 0 12px">Takes one of your notes a step further, set in the job you are aiming for first. With Claude or your own AI connected in Settings, it comes with a hint and an answer. Answering it counts toward the daily quiz quest.</p>
     <div class="row"><button class="btn ghost" id="aiQ" type="button">Ask me something harder</button><span class="msg" id="aiMsg"></span></div><div id="aiOut" style="margin-top:12px"></div></div>
    <p class="msg" id="qStats" style="margin-top:14px"></p>
   </section>
@@ -369,6 +369,15 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
      <div id="pzOff"><label for="pzTo">Back on</label><div class="row"><input id="pzTo" type="date" style="flex:1;min-width:0"><button class="btn ghost" id="pzBtn" type="button">Start pause</button></div></div>
      <div id="pzOn" class="hide"><p id="pzTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="pzEnd" type="button">End pause now</button></div><span class="msg" id="pzMsg"></span></div>
     <div class="card"><h3>App</h3><p class="msg" style="margin:4px 0 12px" id="appTxt">Install Lab Log from the Claude desktop app for its own window and icon. Your data lives in your Claude account, so it never resets when you switch devices.</p><div class="row"><button class="btn hide" type="button" data-install>Install app</button><button class="btn ghost hide" id="notifBtn" type="button">Turn on study reminders</button><span class="msg" id="appMsg"></span></div></div>
+    <div class="card hide" id="aiCard"><h3>Connect your own AI</h3><p class="msg" style="margin:4px 0 12px">Turns on the AI features in this web version: quiz questions from your notes, harder questions, writeup and story drafts, mock interviews and oral exams with feedback. Bring your own key from Claude, OpenAI, OpenRouter, a model running on your computer, or any OpenAI-compatible service. You pay your provider for what you use.</p>
+     <div class="two"><div><label for="aiProv">Provider</label><select id="aiProv"></select></div><div><label for="aiModel">Model</label><input id="aiModel" list="aiModels" autocomplete="off" spellcheck="false"><datalist id="aiModels"></datalist></div></div>
+     <div id="aiBaseRow" style="margin-top:12px"><label for="aiBase">Address</label><input id="aiBase" type="url" autocomplete="off" spellcheck="false" placeholder="https://…/v1"></div>
+     <div id="aiKeyRow" style="margin-top:12px"><label for="aiKey">API key</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false"></div>
+     <p class="msg" id="aiHelp" style="margin:8px 0 0"></p>
+     <label class="row" style="margin-top:12px;gap:8px;font-weight:400"><input type="checkbox" id="aiRemember" checked style="width:auto"> Remember on this device</label>
+     <div class="row" style="margin-top:12px"><button class="btn" id="aiSave" type="button">Connect and test</button><button class="btn ghost" id="aiList" type="button">Load models</button><button class="btn ghost hide" id="aiForget" type="button">Disconnect</button></div>
+     <p class="msg" id="aiMsg2" role="status" style="margin:10px 0 0"></p>
+     <details style="margin-top:10px"><summary class="link">Where your key and notes go</summary><p class="msg" style="margin:8px 0 0">Your key is stored only in this browser, and only if you tick "Remember on this device"; otherwise it is gone when you close the tab. It is never put in your log, your backups or your public journey page, and it is never sent to the Lab Log owner. Lab Log sends it straight from your browser to the provider you pick, together with the notes each feature needs. Once connected, new "learned" notes are also turned into quiz questions in the background. Anyone who can use this browser profile could read a remembered key, so don't connect on a shared computer, and give the key a spending limit at your provider. Disconnect deletes it from this browser.</p></details></div>
     <div class="card"><h3>Back up your data</h3><p class="msg" style="margin:4px 0 12px">Download everything as one file. You can restore it here or in the web version of Lab Log.</p><div class="row"><button class="btn ghost" id="bkBtn" type="button">Download backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="rsIn" type="file" accept=".json,application/json" hidden></label><span class="msg" id="bkMsg"></span></div></div>
     <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, writeup, application, quiz score and interview story. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
    </div>
@@ -416,7 +425,7 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
  <header><h2 id="wuH">Writeup</h2><button class="x" type="button" data-wu-close aria-label="Close">×</button></header>
  <form class="qf" id="wf" autocomplete="off">
   <p class="msg" id="wuFrom" style="margin:-6px 0 0"></p>
-  <div class="row hide" id="wuAiRow"><button class="btn ghost" type="button" id="wuDraft">Draft with Claude</button><span class="msg" id="wuAi"></span></div>
+  <div class="row hide" id="wuAiRow"><button class="btn ghost" type="button" id="wuDraft">Draft with AI</button><span class="msg" id="wuAi"></span></div>
   <div><label for="wTitle">Title</label><input id="wTitle" required></div>
   <div class="wsec"><label for="wDid">What I did</label><textarea id="wDid" placeholder="The lab, course or project, what you set out to do, and the steps you took."></textarea></div>
   <div class="wsec"><label for="wFound">What I found</label><textarea id="wFound" placeholder="What you discovered: open services, a weakness, a log entry that gave it away, the answer."></textarea></div>
@@ -442,7 +451,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.8.0';
+const APP_VERSION='3.9.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -450,7 +459,7 @@ const typeOf=e=>TYPE_ALIAS[e.type]||e.type||'Course / module';
 const PLATS=['HTB Academy','Hack The Box','TryHackMe','PortSwigger Academy','OverTheWire','picoCTF','LetsDefend','Blue Team Labs','Hack4u','Coursera','YouTube','Book','Home lab','Own project'];
 const MINS=[10,25,45,90],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const VIEWS=[['home','Today','i-home'],['quiz','Quiz','i-quiz'],['path','Path','i-path'],['jobs','Jobs','i-jobs'],['me','Me','i-me']];
-const PHASES=[{"id": "ph1", "t": "Foundations", "d": "Linux, networking, the web, Python, Git", "weeks": "1-10", "hours": 50, "exit": "You can move around Linux without notes, explain what happens when you load a URL, and have two public repos.", "m": [{"id": "f1", "label": "Linux command line: files, permissions, processes, pipes, SSH", "res": ["HTB Academy: Linux Fundamentals", "OverTheWire Bandit (free)", "s4vitar Linux videos"]}, {"id": "f2", "label": "Networking: TCP/IP, DNS, HTTP, read a packet capture in Wireshark", "res": ["HTB Academy: Introduction to Networking", "Wireshark sample captures (free)"]}, {"id": "f3", "label": "Lab VM and a notes system set up"}, {"id": "f5", "label": "How web apps work: requests, cookies, sessions, APIs", "res": ["HTB Academy: Introduction to Web Applications, Web Requests"]}, {"id": "f6", "label": "Git and GitHub basics: commit, branch, README", "res": ["The Lab Log repo itself is the practice"]}, {"id": "f4", "label": "Ship a small Python tool on GitHub (port scanner or log parser)", "proof": true}, {"id": "f7", "label": "Publish 2 short 'what I learned' writeups", "proof": true, "target": 2}]}, {"id": "ph2", "t": "Defend and assess", "d": "The skills the three entry roles share, plus your healthcare edge", "weeks": "11-28", "hours": 90, "exit": "You have a HIPAA risk assessment and a home SOC lab investigation published, and you can talk through both in an interview.", "m": [{"id": "d1", "label": "HIPAA Security Rule and NIST CSF 2.0: know the safeguards and how a risk analysis works", "res": ["HHS Security Risk Assessment (SRA) Tool (free)", "NIST CSF 2.0 quick start guides (free)"]}, {"id": "d2", "label": "Project: HIPAA security risk assessment with a risk register (AssuroFlow or a fictional Medicare agency)", "proof": true}, {"id": "d3", "label": "Windows and Active Directory basics: users, groups, event logs", "res": ["HTB Academy: Windows Fundamentals, Introduction to Active Directory"]}, {"id": "d4", "label": "Logs and SIEM: search, build a detection, triage an alert", "res": ["HTB Academy: Security Monitoring & SIEM Fundamentals", "Wazuh or Splunk free tier", "TryHackMe SOC rooms"]}, {"id": "d5", "label": "Incident response process and phishing email analysis", "res": ["HTB Academy: Incident Handling Process"]}, {"id": "d6", "label": "Vulnerability scanning: Nmap and one scanner, then rank and explain the findings", "res": ["HTB Academy: Network Enumeration with Nmap", "Nessus Essentials (free)"]}, {"id": "d7", "label": "Project: home SOC lab. Attack your own VM, detect it in the SIEM, write up the investigation", "proof": true}, {"id": "d8", "label": "AI as a co-worker: run 3 investigations with an AI assistant and document where it was wrong", "proof": true, "target": 3}]}, {"id": "ph3", "t": "Get hired", "d": "Web security proof piece, CV, applications. Overlaps with the end of phase 2", "weeks": "24-44", "hours": 80, "exit": "A role is at 70% readiness, your portfolio is public, and you are sending tailored applications every week.", "m": [{"id": "w2", "label": "OWASP Top 10: explain each one and find it in a lab", "res": ["PortSwigger Web Security Academy (free)", "HTB Academy: Web Attacks"]}, {"id": "w1", "label": "Comfortable with a web proxy (Burp Suite)", "res": ["HTB Academy: Using Web Proxies"]}, {"id": "w4", "label": "Project: security review of AssuroFlow with written findings and fixes", "proof": true}, {"id": "h1", "label": "Take on a security task at your current job (HIPAA risk analysis, vendor review, phishing awareness)", "proof": true}, {"id": "h2", "label": "CV and LinkedIn rewritten around projects and the Medicare background", "proof": true}, {"id": "h3", "label": "Portfolio page live with at least 3 proof pieces", "proof": true}, {"id": "h4", "label": "Interview prep: 20 common questions answered out loud, 3 project stories ready"}, {"id": "h7", "label": "Walk through the Lab Log code until you can explain every part of it, because interviewers probe your projects"}, {"id": "h5", "label": "25 tailored applications sent", "target": 25, "source": "applications"}, {"id": "h6", "label": "Talk to 5 people who work in security (meetups, LinkedIn, healthcare security groups)", "target": 5}]}, {"id": "ph4", "t": "Offensive core", "d": "Keep studying after the job lands: enumeration, web attacks, privilege escalation, AD", "weeks": "45-90", "hours": 230, "exit": "You can take an easy box from scan to root alone, with your own methodology notes.", "m": [{"id": "w3", "label": "Personal enumeration methodology note"}, {"id": "a_easy", "label": "10 easy boxes solo, any platform", "target": 10, "source": "log"}, {"id": "o1", "label": "Web attacks in depth: injection, auth, access control, file upload, SSRF"}, {"id": "p1", "label": "Linux privilege escalation"}, {"id": "p2", "label": "Windows privilege escalation"}, {"id": "p3", "label": "Active Directory enumeration and attacks"}, {"id": "a_med", "label": "5 medium boxes, one hint at most", "target": 5, "source": "log"}, {"id": "o2", "label": "Publish 5 box or lab writeups", "proof": true, "target": 5}]}, {"id": "ph5", "t": "Pentester transition", "d": "Reports, specialisation and the move into an offensive role", "weeks": "90+", "hours": null, "exit": "You can run a full test and write the report, which is what pentest leads hire on.", "m": [{"id": "c2", "label": "Write a full practice pentest report", "proof": true}, {"id": "t1", "label": "Finish a multi-machine lab or network end to end"}, {"id": "t2", "label": "One real-world finding: bug bounty, responsible disclosure, or an authorised test at work", "proof": true}, {"id": "t3", "label": "Pick a specialism and go deep: web/API, cloud, AD, or AI/LLM application testing"}, {"id": "t4", "label": "Ask for offensive work in your job (vuln validation, purple team, internal test)"}, {"id": "t5", "label": "Apply to junior pentest or offensive security roles"}]}];
+const PHASES=[{"id": "ph1", "t": "Foundations", "d": "Linux, networking, the web, Python, Git", "weeks": "1-10", "hours": 50, "exit": "You can move around Linux without notes, explain what happens when you load a URL, and have two public repos.", "m": [{"id": "f1", "label": "Linux command line: files, permissions, processes, pipes, SSH", "res": ["HTB Academy: Linux Fundamentals", "OverTheWire Bandit (free)", "s4vitar Linux videos"]}, {"id": "f2", "label": "Networking: TCP/IP, DNS, HTTP, read a packet capture in Wireshark", "res": ["HTB Academy: Introduction to Networking", "Wireshark ai captures (free)"]}, {"id": "f3", "label": "Lab VM and a notes system set up"}, {"id": "f5", "label": "How web apps work: requests, cookies, sessions, APIs", "res": ["HTB Academy: Introduction to Web Applications, Web Requests"]}, {"id": "f6", "label": "Git and GitHub basics: commit, branch, README", "res": ["The Lab Log repo itself is the practice"]}, {"id": "f4", "label": "Ship a small Python tool on GitHub (port scanner or log parser)", "proof": true}, {"id": "f7", "label": "Publish 2 short 'what I learned' writeups", "proof": true, "target": 2}]}, {"id": "ph2", "t": "Defend and assess", "d": "The skills the three entry roles share, plus your healthcare edge", "weeks": "11-28", "hours": 90, "exit": "You have a HIPAA risk assessment and a home SOC lab investigation published, and you can talk through both in an interview.", "m": [{"id": "d1", "label": "HIPAA Security Rule and NIST CSF 2.0: know the safeguards and how a risk analysis works", "res": ["HHS Security Risk Assessment (SRA) Tool (free)", "NIST CSF 2.0 quick start guides (free)"]}, {"id": "d2", "label": "Project: HIPAA security risk assessment with a risk register (AssuroFlow or a fictional Medicare agency)", "proof": true}, {"id": "d3", "label": "Windows and Active Directory basics: users, groups, event logs", "res": ["HTB Academy: Windows Fundamentals, Introduction to Active Directory"]}, {"id": "d4", "label": "Logs and SIEM: search, build a detection, triage an alert", "res": ["HTB Academy: Security Monitoring & SIEM Fundamentals", "Wazuh or Splunk free tier", "TryHackMe SOC rooms"]}, {"id": "d5", "label": "Incident response process and phishing email analysis", "res": ["HTB Academy: Incident Handling Process"]}, {"id": "d6", "label": "Vulnerability scanning: Nmap and one scanner, then rank and explain the findings", "res": ["HTB Academy: Network Enumeration with Nmap", "Nessus Essentials (free)"]}, {"id": "d7", "label": "Project: home SOC lab. Attack your own VM, detect it in the SIEM, write up the investigation", "proof": true}, {"id": "d8", "label": "AI as a co-worker: run 3 investigations with an AI assistant and document where it was wrong", "proof": true, "target": 3}]}, {"id": "ph3", "t": "Get hired", "d": "Web security proof piece, CV, applications. Overlaps with the end of phase 2", "weeks": "24-44", "hours": 80, "exit": "A role is at 70% readiness, your portfolio is public, and you are sending tailored applications every week.", "m": [{"id": "w2", "label": "OWASP Top 10: explain each one and find it in a lab", "res": ["PortSwigger Web Security Academy (free)", "HTB Academy: Web Attacks"]}, {"id": "w1", "label": "Comfortable with a web proxy (Burp Suite)", "res": ["HTB Academy: Using Web Proxies"]}, {"id": "w4", "label": "Project: security review of AssuroFlow with written findings and fixes", "proof": true}, {"id": "h1", "label": "Take on a security task at your current job (HIPAA risk analysis, vendor review, phishing awareness)", "proof": true}, {"id": "h2", "label": "CV and LinkedIn rewritten around projects and the Medicare background", "proof": true}, {"id": "h3", "label": "Portfolio page live with at least 3 proof pieces", "proof": true}, {"id": "h4", "label": "Interview prep: 20 common questions answered out loud, 3 project stories ready"}, {"id": "h7", "label": "Walk through the Lab Log code until you can explain every part of it, because interviewers probe your projects"}, {"id": "h5", "label": "25 tailored applications sent", "target": 25, "source": "applications"}, {"id": "h6", "label": "Talk to 5 people who work in security (meetups, LinkedIn, healthcare security groups)", "target": 5}]}, {"id": "ph4", "t": "Offensive core", "d": "Keep studying after the job lands: enumeration, web attacks, privilege escalation, AD", "weeks": "45-90", "hours": 230, "exit": "You can take an easy box from scan to root alone, with your own methodology notes.", "m": [{"id": "w3", "label": "Personal enumeration methodology note"}, {"id": "a_easy", "label": "10 easy boxes solo, any platform", "target": 10, "source": "log"}, {"id": "o1", "label": "Web attacks in depth: injection, auth, access control, file upload, SSRF"}, {"id": "p1", "label": "Linux privilege escalation"}, {"id": "p2", "label": "Windows privilege escalation"}, {"id": "p3", "label": "Active Directory enumeration and attacks"}, {"id": "a_med", "label": "5 medium boxes, one hint at most", "target": 5, "source": "log"}, {"id": "o2", "label": "Publish 5 box or lab writeups", "proof": true, "target": 5}]}, {"id": "ph5", "t": "Pentester transition", "d": "Reports, specialisation and the move into an offensive role", "weeks": "90+", "hours": null, "exit": "You can run a full test and write the report, which is what pentest leads hire on.", "m": [{"id": "c2", "label": "Write a full practice pentest report", "proof": true}, {"id": "t1", "label": "Finish a multi-machine lab or network end to end"}, {"id": "t2", "label": "One real-world finding: bug bounty, responsible disclosure, or an authorised test at work", "proof": true}, {"id": "t3", "label": "Pick a specialism and go deep: web/API, cloud, AD, or AI/LLM application testing"}, {"id": "t4", "label": "Ask for offensive work in your job (vuln validation, purple team, internal test)"}, {"id": "t5", "label": "Apply to junior pentest or offensive security roles"}]}];
 const RANKS=["Newbie", "Script Smith", "Alert Triager", "Junior Analyst", "Privesc Hopper", "Junior Pentester"];
 const ROLES=[{"id": "grc", "t": "Healthcare security / compliance analyst", "d": "Your fastest door. Risk assessments, policies, audit evidence, vendor reviews. Employers ask for HIPAA knowledge and time in a regulated environment, and you already have both."}, {"id": "soc", "t": "SOC / security analyst", "d": "Still the most common entry title, but AI now does much of the first-pass alert triage. The junior job is shifting to checking AI investigations, tuning detections and clear case notes."}, {"id": "vuln", "t": "Junior vulnerability / AppSec analyst", "d": "Closest to pentesting. Scan, verify, prioritise and write findings. Proof piece: the AssuroFlow review."}];
 const SKILLS=[["linux", "Linux command line", ["soc", "grc", "vuln"]], ["net", "TCP/IP, DNS, HTTP basics", ["soc", "grc", "vuln"]], ["script", "Python or Bash scripting", ["soc", "vuln"]], ["git", "Git and GitHub", ["soc", "vuln"]], ["win", "Windows & Active Directory basics", ["soc", "grc"]], ["siem", "SIEM & log analysis", ["soc"]], ["ir", "Incident response process", ["soc", "grc"]], ["phish", "Phishing & email analysis", ["soc"]], ["hipaa", "HIPAA Security Rule & healthcare compliance", ["grc"]], ["risk", "Risk assessment & risk register (NIST CSF 2.0)", ["grc"]], ["vendor", "Vendor / third-party security review", ["grc"]], ["web", "OWASP Top 10 & web proxy", ["vuln"]], ["scan", "Vulnerability scanning & prioritising", ["soc", "vuln"]], ["cloud", "Cloud basics (identity and access)", ["grc", "vuln"]], ["ai", "Working with AI tools and checking their output", ["soc", "grc", "vuln"]], ["report", "Clear written findings", ["soc", "grc", "vuln"]], ["talk", "Explaining risk to non-technical people", ["soc", "grc", "vuln"]], ["folio", "3+ public projects or writeups", ["soc", "grc", "vuln"]]];
@@ -516,7 +525,7 @@ function bankMock(roleId){const iq=id=>{const q=IQ.find(x=>x[0]===id);return {q:
   {...iq(pickN(['stuck','mistake','explain','news'],1)[0]),kind:'behavioral'}]}
 const DEF={weeklyGoal:300,planDays:[2,3,4,5,6],focus:'Linux Fundamentals',slot:'06:15',onboarded:false,cue:'',backup:'',pauses:[]};
 const BACKDATE_FROM='2026-12-09';// sessions created from this day on get streak credit only if dated at most 2 days back; older entries keep theirs
-let db=null,entries=[],done={},counts={},settings={...DEF},career={},cproof={},rproof={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],writeups=[],desk=null,sample=null,localMode=false;
+let db=null,entries=[],done={},counts={},settings={...DEF},career={},cproof={},rproof={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],writeups=[],desk=null,ai=null,localMode=false;
 let iv={qs:{},days:{},stories:[],mocks:[]},exams={};
 let canWrite=true,loaded=false,setLoaded=false,selMin=45,editId=null,prevL=0,prevB=null,view='home';
 let mem={};try{mem=JSON.parse(localStorage.getItem('lablog.quick')||'{}')}catch(e){}
@@ -689,20 +698,20 @@ function renderQuiz(){
  if(!qCard){const tk=ymd(new Date()),n=C.filter(c=>seenDay(c)===tk).length,wait=all.filter(e=>cardOf(e).due<=tk).length,nx=all.map(e=>cardOf(e).due).filter(d=>d>tk).sort()[0];
   $('fc').innerHTML=`<div class="msg">Done for today ✓</div><div class="q">${n?n+' card'+(n>1?'s':'')+' reviewed. ':''}${wait?wait+' more wait for tomorrow, so the drill stays short.':nx?'Next card is due '+(nx===ymd(addDays(new Date(),1))?'tomorrow':esc(nx))+'.':'New notes come back tomorrow.'}</div>`;fillQuestions();return}
  const q=qText(qCard),keep=qEdit&&$('qOwn')?{v:$('qOwn').value,f:document.activeElement===$('qOwn')}:null;
- $('fc').innerHTML=`<div class="msg">${due.length} due today · ${esc(qCard.title)} · ${esc(qCard.date)}</div><div class="q">${q?esc(q):`What did you note in your "${esc(qCard.title)}" session on ${esc(qCard.date)}? Explain it out loud.`}</div>${!q&&sample&&canWrite&&!qEdit&&Date.now()>=qGenWait?'<div class="msg">Claude is writing a sharper question for this card.</div>':''}
+ $('fc').innerHTML=`<div class="msg">${due.length} due today · ${esc(qCard.title)} · ${esc(qCard.date)}</div><div class="q">${q?esc(q):`What did you note in your "${esc(qCard.title)}" session on ${esc(qCard.date)}? Explain it out loud.`}</div>${!q&&ai&&canWrite&&!qEdit&&Date.now()>=qGenWait?'<div class="msg">'+AIN()+' is writing a sharper question for this card.</div>':''}
   ${qEdit?`<div><label for="qOwn">Your question for this card</label><input id="qOwn" maxlength="300" value="${esc(q)}" placeholder="A question your note answers"></div><div class="row"><button class="btn" data-qr="own" type="button">Save question</button><button class="btn ghost" data-qr="noedit" type="button">Cancel</button></div>`
   :qOpen?`<div class="a">${esc(qCard.learned)}</div><div class="row"><button class="btn" data-qr="ok" type="button">Nailed it</button><button class="btn ghost" data-qr="fuzzy" type="button">Fuzzy</button><button class="btn ghost" data-qr="miss" type="button">Forgot</button></div>`
-  :`<div class="row"><button class="btn" data-qr="show" type="button">Reveal</button><button class="btn ghost" data-qr="skip" type="button">Skip</button>${canWrite?'<button class="link" data-qr="edit" type="button">'+(q?'Edit':'Write')+' question</button>':''}${q&&sample&&canWrite&&Date.now()>=qGenWait?'<button class="link" data-qr="redo" type="button">New question</button>':''}</div>`}`;
+  :`<div class="row"><button class="btn" data-qr="show" type="button">Reveal</button><button class="btn ghost" data-qr="skip" type="button">Skip</button>${canWrite?'<button class="link" data-qr="edit" type="button">'+(q?'Edit':'Write')+' question</button>':''}${q&&ai&&canWrite&&Date.now()>=qGenWait?'<button class="link" data-qr="redo" type="button">New question</button>':''}</div>`}`;
  if(qEdit){if(keep)$('qOwn').value=keep.v;if(!keep||keep.f)$('qOwn').focus()}
  fillQuestions();
 }
 /* Claude turns each note into one specific question, stored on the card with the note text it came from */
 let qGenBusy=false,qGenWait=0;
 async function fillQuestions(){
- if(qGenBusy||!sample||!db||!canWrite||!loaded||!quizLoaded||Date.now()<qGenWait)return;
+ if(qGenBusy||!ai||!db||!canWrite||!loaded||!quizLoaded||Date.now()<qGenWait)return;
  const due=new Set(dueCards().map(e=>e.id)),e=entries.filter(x=>x.learned&&!qText(x)).sort((a,b)=>due.has(b.id)-due.has(a.id))[0];if(!e)return;
  qGenBusy=true;const note=e.learned;
- try{const r=await sample.json(`Turn this study note into ONE flashcard question for active recall. The learner wrote it after studying "${e.title}". Note: "${note}". The note must be the clear answer. Do not give the answer away. Name the topic so the question makes sense on its own months from now. Under 25 words. Reply with JSON only: {"question": string}`,{modelTier:'quick'});
+ try{const r=await ai.json(`Turn this study note into ONE flashcard question for active recall. The learner wrote it after studying "${e.title}". Note: "${note}". The note must be the clear answer. Do not give the answer away. Name the topic so the question makes sense on its own months from now. Under 25 words. Reply with JSON only: {"question": string}`,{modelTier:'quick'});
   const q=String(r&&r.question||'').trim().slice(0,300);
   if(q){quiz={...quiz,cards:{...(quiz.cards||{}),[e.id]:{...(quiz.cards?.[e.id]||{}),q,qn:note}}};saveQuiz()}else qGenWait=Date.now()+6e4}
  catch(err){qGenWait=Date.now()+(err?.code==='not_granted'?864e5:6e4)}
@@ -728,7 +737,7 @@ function renderPath(){
    <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/p.m.length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div>${examRow(p,pi)}</details>`}).join('');
 }
 function examRow(p,pi){const x=exams[p.id]||{},last=(x.attempts||[]).slice(-1)[0];
- return `<div class="row exam"><button class="btn ghost" type="button" data-exam="${pi}">${x.passed?'Retake the oral exam':'Take the oral exam'}</button><span class="msg" style="flex:1">${x.passed?'Passed on '+esc(x.passed)+'.':last?`Last try ${last.ok} of ${last.n}. Pass with 4 of 5.`:(sample?'Claude asks':'Answer')+' 5 questions on the exit test above. Pass with 4 of 5 answers at 3/5 or better.'}</span></div>`}
+ return `<div class="row exam"><button class="btn ghost" type="button" data-exam="${pi}">${x.passed?'Retake the oral exam':'Take the oral exam'}</button><span class="msg" style="flex:1">${x.passed?'Passed on '+esc(x.passed)+'.':last?`Last try ${last.ok} of ${last.n}. Pass with 4 of 5.`:(ai?AIN()+' asks':'Answer')+' 5 questions on the exit test above. Pass with 4 of 5 answers at 3/5 or better.'}</span></div>`}
 function renderJobs(){
  $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id),c=roleClaimed(r.id),gap=roleSk(r.id).filter(k=>career[k[0]]&&!skProven(k[0])).length;return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px;display:flex"><i style="width:${p}%"></i><i class="claim" style="width:${c-p}%"></i></div><div class="msg" style="margin-top:6px;font-size:13px">${gap?gap+' ticked skill'+(gap>1?'s need':' needs')+' proof to count':'Counts skills with proof'}</div></div>`}).join('');
  $('skills').innerHTML=SKILLS.map(([id,l,r])=>{const on=!!career[id],from=skFrom(id);return `<label class="ms${on?' done':''}"><input type="checkbox" data-sk="${id}" ${on?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${esc(l)}${on?pfLine('sk',id,cproof,{need:1,rm:1}):from?`<span class="pf"><span class="need">Suggested:</span> you finished "${esc(from.label)}". Tick it and add proof.</span>`:''}</span><small>${r.length===3?'all roles':r.map(x=>x.toUpperCase()).join(' · ')}</small></label>`}).join('');
@@ -867,9 +876,9 @@ function localHard(n){$('aiMsg').textContent='From your note on '+n.title;
   <details><summary class="link">Show your note</summary><div class="a" style="margin-top:8px">${esc(n.learned)}</div>${aiDoneBtn()}</details></div>`}
 $('aiQ').addEventListener('click',async()=>{
  const notes=entries.filter(e=>e.learned);if(!notes.length){$('aiMsg').textContent='Log a "learned" note first.';return}
- const n=notes[Math.floor(Math.random()*notes.length)];if(!sample){localHard(n);return}
+ const n=notes[Math.floor(Math.random()*notes.length)];if(!ai){localHard(n);return}
  $('aiQ').disabled=true;$('aiMsg').textContent='Thinking…';$('aiOut').innerHTML='';
- try{const r=await sample.json(`You coach a self-taught beginner working toward a first cybersecurity job, with penetration testing as the long-term goal. Their study note on "${n.title}": "${n.learned}". Write ONE question that checks real understanding and goes a step past the note, framed as a practical situation a junior ${ROLES[0].t} would face at work. Reply with JSON only: {"question": string, "hint": string (one short nudge, not the answer), "answer": string (under 70 words)}`,{modelTier:'quick'});
+ try{const r=await ai.json(`You coach a self-taught beginner working toward a first cybersecurity job, with penetration testing as the long-term goal. Their study note on "${n.title}": "${n.learned}". Write ONE question that checks real understanding and goes a step past the note, framed as a practical situation a junior ${ROLES[0].t} would face at work. Reply with JSON only: {"question": string, "hint": string (one short nudge, not the answer), "answer": string (under 70 words)}`,{modelTier:'quick'});
   const q=r&&typeof r==='object'?r:{};if(!q.question)throw 0;$('aiMsg').textContent='From your note on '+n.title+' · framed for: '+ROLES[0].t;
   $('aiOut').innerHTML=`<div class="fc" style="min-height:0"><div class="q">${esc(q.question)}</div>
    <details><summary class="link">One hint</summary><div class="a" style="margin-top:8px">${esc(q.hint||'')}</div></details>
@@ -978,7 +987,7 @@ function openWu(w,src){wuLast=document.activeElement;wuId=w?w.id:null;wuSrc=w?(w
  $('wMs').innerHTML='<option value="">Nothing, just a proof piece</option>'+WU_MS.map(id=>`<option value="${id}">${esc(msById(id).label)}</option>`).join('');
  const v=w||{title:S?(S.m?S.m.label:S.list[0]?.title||''):'',ms:wuDefMs(S),link:'',...wuLocal(S)};
  $('wTitle').value=v.title||'';$('wMs').value=v.ms||'';$('wLink').value=v.link||'';for(const [k,id] of WU_F)$(id).value=v[k]||'';
- $('wuAiRow').classList.toggle('hide',!sample);wuSync();wuDirty=false;$('wuOv').classList.add('on');setTimeout(()=>$('wTitle').focus(),60)}
+ $('wuAiRow').classList.toggle('hide',!ai);$('wuDraft').textContent='Draft with '+AIN();wuSync();wuDirty=false;$('wuOv').classList.add('on');setTimeout(()=>$('wTitle').focus(),60)}
 const wuSync=()=>{const pub=wuSt==='Published';$('wPub').textContent=pub?'Move back to draft':'Mark published';$('wSave').textContent=pub?'Save changes':'Save draft'};
 async function saveWu(status,quiet){if(!db||!canWrite)return false;const b=wuRead();if(!b.title){$('wMsg').textContent='Give it a title first.';$('wTitle').focus();return false}
  if(b.link&&!okUrl(b.link)){$('wMsg').textContent='The link must start with https://';$('wLink').focus();return false}
@@ -999,10 +1008,10 @@ $('wPub').addEventListener('click',async()=>{
 $('wCopy').addEventListener('click',()=>copy(wuMd({...wuRead(),src:wuSrc}),$('wMsg')));
 $('wDl').addEventListener('click',()=>{const b=wuRead();saveFile(slug(b.title)+'.md',wuMd({...b,src:wuSrc}),'text/markdown')});
 $('wuDraft').addEventListener('click',async()=>{
- if(!sample){$('wuAi').textContent='Claude isn\'t available in this view. The fields are filled from your notes instead.';return}
+ if(!ai){$('wuAi').textContent=noAi()+' The fields are filled from your notes instead.';return}
  const S=wuSource(wuSrc),cur=wuRead();$('wuDraft').disabled=true;$('wuAi').textContent='Drafting…';
  const notes=S?.list.length?S.list.map(e=>'- '+noteLine(e)).join('\n'):'(no session notes)';
- try{const r=await sample.json(`You help a self-taught beginner in cybersecurity write a short public writeup for their GitHub portfolio. Hiring managers will read it and ask about it in interviews, so it must be honest and specific.
+ try{const r=await ai.json(`You help a self-taught beginner in cybersecurity write a short public writeup for their GitHub portfolio. Hiring managers will read it and ask about it in interviews, so it must be honest and specific.
 Rules: use ONLY facts from the notes and draft below. Never invent commands, tools, ports, findings, versions or results. Where a useful detail is missing, write a short placeholder in square brackets for them to fill, like [which service was exposed]. First person, plain and short sentences, no hype, no emojis. Each section 2 to 5 sentences. "What I'd improve" is what they would do differently or study next.
 ${S?S.label:'No source given'}.
 Session notes:
@@ -1014,7 +1023,7 @@ Reply with JSON only: {"title": string, "did": string, "found": string, "learned
   if(typeof o.title==='string'&&o.title.trim()){$('wTitle').value=o.title.trim();n++}
   for(const [k,id] of WU_F)if(typeof o[k]==='string'&&o[k].trim()){$(id).value=o[k].trim();n++}
   wuDirty=wuDirty||n>0;$('wuAi').textContent=n?'Draft ready. Fill the [brackets] and check every line.':'No draft came back. Try again.'}
- catch(e){$('wuAi').textContent=e?.code==='rate_limited'?'Too many asks. Try again in a minute.':e?.code==='not_granted'?'Claude access was declined.':'Could not draft it. Try again.'}
+ catch(e){$('wuAi').textContent=aiErr(e,'Could not draft it. Try again.')}
  $('wuDraft').disabled=false});
 function renderWu(){
  if(document.activeElement!==$('wuSrc')){const keep=$('wuSrc').dataset.touched?$('wuSrc').value:'';
@@ -1041,7 +1050,6 @@ let ivBusy=Promise.resolve(),exBusy=Promise.resolve(),ivCur=null,ivSkip=new Set(
 const saveIv=()=>{const snap=JSON.parse(JSON.stringify(iv));ivBusy=ivBusy.then(()=>db&&db.doc('progress/interview').set(snap)).catch(()=>toast('Could not save'))};
 const saveEx=()=>{const snap=JSON.parse(JSON.stringify(exams));exBusy=exBusy.then(()=>db&&db.doc('progress/exams').set(snap)).catch(()=>toast('Could not save'))};
 const ivDay=()=>{const tk=ymd(new Date());iv={...iv,days:{...iv.days,[tk]:(+iv.days?.[tk]||0)+1}}};
-const aiErr=e=>e?.code==='rate_limited'?'Too many asks. Try again in a minute.':e?.code==='not_granted'?'Claude access was declined.':'Claude did not answer. Try again.';
 const noteLines=list=>list.filter(e=>e.learned).slice(0,15).map(e=>`- ${e.date} · ${e.title}: ${e.learned}`).join('\n')||'(no notes yet)';
 const WHO='The candidate is a career changer from healthcare (Medicare) operations who is studying cybersecurity on their own, aiming at a first security job and later penetration testing.';
 const fbHtml=g=>`<div class="fb"><div><span class="score">${g.score}/5</span></div>${g.good?`<p><b>What worked:</b> ${esc(g.good)}</p>`:''}${g.missing?`<p><b>Add or fix:</b> ${esc(g.missing)}</p>`:''}${g.better?`<details><summary class="link">A stronger answer</summary><div class="a" style="margin-top:8px">${esc(g.better)}</div></details>`:''}</div>`;
@@ -1050,14 +1058,14 @@ function timer(sec,el,label){clearInterval(tmr);const end=Date.now()+sec*1e3,box
 const stopTimer=()=>{clearInterval(tmr);$('ivTB').classList.add('hide');$('exT').textContent=''};
 async function grade(kind,ctx,q,listen,ans){
  const who=kind==='exam'?`You are examining a self-taught beginner at the end of the "${ctx.t}" phase of their cybersecurity roadmap. The phase exit test is: "${ctx.exit}".`:`You are a friendly but honest interviewer hiring for an entry-level ${ctx.role} role. ${WHO}`;
- const r=await sample.json(`${who}\nQuestion: "${q}"\n${listen?'A good answer covers: '+listen+'\n':''}The candidate said their answer out loud, then typed these key points:\n"""${ans}"""\nGrade it the way a fair senior colleague would. Judge the substance, not the typing or spelling. Reply with JSON only: {"score": integer 1-5 (3 means acceptable for an entry-level candidate), "good": string (what worked, one or two sentences), "missing": string (the single most important thing to add or fix), "better": string (an outline of a stronger answer, under 90 words)}`,{modelTier:'default',cache:false});
+ const r=await ai.json(`${who}\nQuestion: "${q}"\n${listen?'A good answer covers: '+listen+'\n':''}The candidate said their answer out loud, then typed these key points:\n"""${ans}"""\nGrade it the way a fair senior colleague would. Judge the substance, not the typing or spelling. Reply with JSON only: {"score": integer 1-5 (3 means acceptable for an entry-level candidate), "good": string (what worked, one or two sentences), "missing": string (the single most important thing to add or fix), "better": string (an outline of a stronger answer, under 90 words)}`,{modelTier:'default',cache:false});
  const o=r&&typeof r==='object'?r:{};return {score:Math.max(1,Math.min(5,Math.round(+o.score)||1)),good:String(o.good||''),missing:String(o.missing||''),better:String(o.better||'')}}
 function ivPick(){const Q=iv.qs||{};let c=IQ.filter(q=>!ivSkip.has(q[0]));if(!c.length){ivSkip.clear();c=IQ}
  ivCur=[...c].sort((a,b)=>(+Q[a[0]]?.n||0)-(+Q[b[0]]?.n||0)||String(Q[a[0]]?.last||'').localeCompare(String(Q[b[0]]?.last||'')))[0][0];ivFb=null}
 const ivCounts=()=>{const said=IQ.filter(q=>+iv.qs?.[q[0]]?.n>0).length,mock=(iv.mocks||[]).reduce((s,m)=>s+(+m.n||0),0);
  return {said,q:said+mock,ready:(iv.stories||[]).filter(s=>String(s.short||'').trim()&&String(s.long||'').trim()).length}};
 function renderInterview(){
- $('ivMockTxt').textContent=sample?'Claude plays the interviewer for the role you pick: 5 questions built from your projects, stories and notes, with feedback after each answer. Say each answer out loud, then type the key points.':'5 questions for the role you pick. Say each answer out loud, then compare it with what interviewers listen for and grade yourself.';
+ $('ivMockTxt').textContent=ai?AIN()+' plays the interviewer for the role you pick: 5 questions built from your projects, stories and notes, with feedback after each answer. Say each answer out loud, then type the key points.':'5 questions for the role you pick. Say each answer out loud, then compare it with what interviewers listen for and grade yourself.';
  if(!$('ivRole').options.length)$('ivRole').innerHTML=IV_ROLES.map(r=>`<option value="${r[0]}">${esc(r[1])}</option>`).join('');
  const C=ivCounts(),h4=MS.find(m=>m.id==='h4');
  $('ivProg').innerHTML=`Roadmap milestone "Interview prep": <b class="num">${Math.min(C.q,20)}/20</b> questions answered out loud, <b class="num">${Math.min(C.ready,3)}/3</b> stories ready in both lengths.${h4&&msDone(h4)?' Done.':C.q>=20&&C.ready>=3&&canWrite?' <button class="link" type="button" id="ivTick">Tick the milestone</button>':''}`;
@@ -1067,15 +1075,15 @@ function renderInterview(){
   $('ivQ').innerHTML=`<div class="msg">${st?.n?'Answered '+st.n+'× · last '+esc(st.last):'New question'} · ${C.said} of ${IQ.length} common questions done</div>
    <div class="fc" style="min-height:0;margin:8px 0"><div class="q">${esc(q[1])}</div></div>
    <details><summary class="link">What they listen for</summary><div class="a" style="margin-top:8px">${esc(q[2])}</div></details>
-   ${sample&&!(ivFb&&ivFb.id===ivCur)?'<textarea id="ivA" style="margin-top:12px" placeholder="Optional: type the key points you said and Claude gives feedback"></textarea>':''}
+   ${ai&&!(ivFb&&ivFb.id===ivCur)?'<textarea id="ivA" style="margin-top:12px" placeholder="Optional: type the key points you said and '+AIN()+' gives feedback"></textarea>':''}
    ${ivFb&&ivFb.id===ivCur?ivFb.html:''}
-   <div class="row" style="margin-top:12px">${ivFb&&ivFb.id===ivCur?'':`<button class="btn" type="button" data-iq="said">I said it out loud</button>${sample?'<button class="btn ghost" type="button" data-iq="fb">Get feedback</button>':''}`}<button class="btn ghost" type="button" data-iq="next">Next question</button><button class="link" type="button" data-iq="t90">90-second timer</button></div><p class="msg" id="ivQMsg" style="margin:6px 0 0"></p>`}
+   <div class="row" style="margin-top:12px">${ivFb&&ivFb.id===ivCur?'':`<button class="btn" type="button" data-iq="said">I said it out loud</button>${ai?'<button class="btn ghost" type="button" data-iq="fb">Get feedback</button>':''}`}<button class="btn ghost" type="button" data-iq="next">Next question</button><button class="link" type="button" data-iq="t90">90-second timer</button></div><p class="msg" id="ivQMsg" style="margin:6px 0 0"></p>`}
  if(!(typing&&$('ivStories').contains(ae))){const open=new Set($$('#ivStories details[open]').map(d=>d.dataset.st));if(ivStories.open){open.add(ivStories.open);ivStories.open=null}
   $('ivStories').innerHTML=(iv.stories||[]).map(s=>{const id=esc(s.id),sh=String(s.short||'').trim(),lg=String(s.long||'').trim();
    return `<details class="story" data-st="${id}" ${open.has(s.id)?'open':''}><summary>${esc(s.title)} <span class="msg">· 90 s ${sh?'✓':'to write'} · 5 min ${lg?'✓':'to write'}${s.told?' · told '+s.told+'×':''}</span></summary>
    <div class="mini" style="margin-top:10px"><div><label for="s90-${id}">90-second version (about 200 words)</label><textarea id="s90-${id}" data-sv="short" rows="6" placeholder="Situation, what you did, the result, what you learned">${esc(s.short||'')}</textarea></div>
     <div><label for="s300-${id}">5-minute version (about 650 words)</label><textarea id="s300-${id}" data-sv="long" rows="12" placeholder="Add the technical detail, a decision or false lead, and what you would improve">${esc(s.long||'')}</textarea></div>
-    <div class="row"><button class="btn ghost" type="button" data-sa="save">Save</button>${sample?'<button class="btn ghost" type="button" data-sa="draft">Draft with Claude</button>':''}<button class="link" type="button" data-sa="t90">Tell it: 90 s</button><button class="link" type="button" data-sa="t300">Tell it: 5 min</button><button class="link del" type="button" data-sa="del">Delete</button></div><span class="msg" data-smsg></span></div></details>`}).join('')||'<div class="empty" style="padding:8px">No stories yet. Start with your best project.</div>';
+    <div class="row"><button class="btn ghost" type="button" data-sa="save">Save</button>${ai?'<button class="btn ghost" type="button" data-sa="draft">Draft with '+AIN()+'</button>':''}<button class="link" type="button" data-sa="t90">Tell it: 90 s</button><button class="link" type="button" data-sa="t300">Tell it: 5 min</button><button class="link del" type="button" data-sa="del">Delete</button></div><span class="msg" data-smsg></span></div></details>`}).join('')||'<div class="empty" style="padding:8px">No stories yet. Start with your best project.</div>';
   $('sSrcL').innerHTML=[...new Set([...projects.map(p=>p.title),...MS.filter(m=>m.proof&&msDone(m)).map(m=>m.label)])].map(t=>`<option value="${esc(t)}">`).join('')}
 }
 const ivStories={open:null};
@@ -1088,8 +1096,8 @@ $('ivPane').addEventListener('click',async ev=>{const b=ev.target.closest('butto
  if(iq==='t90'){timer(90,$('ivT'),'Answer out loud');return}
  if(iq==='next'){ivSkip.add(ivCur);ivPick();render();return}
  if(iq==='said'){if(!db)return;const c=iv.qs?.[ivCur]||{};iv={...iv,qs:{...iv.qs,[ivCur]:{n:(+c.n||0)+1,last:ymd(new Date())}}};ivDay();saveIv();ivSkip.add(ivCur);ivPick();toast('Counted. Next question.');render();return}
- if(iq==='fb'){const ans=$('ivA')?.value.trim(),q=IQ.find(x=>x[0]===ivCur);if(!ans){$('ivQMsg').textContent='Type the key points you said first.';return}if(!sample||!db)return;
-  b.disabled=true;$('ivQMsg').textContent='Claude is reading your answer…';const id=ivCur;
+ if(iq==='fb'){const ans=$('ivA')?.value.trim(),q=IQ.find(x=>x[0]===ivCur);if(!ans){$('ivQMsg').textContent='Type the key points you said first.';return}if(!ai||!db)return;
+  b.disabled=true;$('ivQMsg').textContent=AIN()+' is reading your answer…';const id=ivCur;
   try{const g=await grade('mock',{role:'cybersecurity'},q[1],q[2],ans);const c=iv.qs?.[id]||{};iv={...iv,qs:{...iv.qs,[id]:{n:(+c.n||0)+1,last:ymd(new Date())}}};ivDay();saveIv();
    if(ivCur===id){ivFb={id,html:`<div class="a" style="margin-top:12px">${esc(ans)}</div>`+fbHtml(g)};b.focus()}render()}
   catch(e){if($('ivQMsg'))$('ivQMsg').textContent=aiErr(e);b.disabled=false}return}
@@ -1100,9 +1108,9 @@ $('ivPane').addEventListener('click',async ev=>{const b=ev.target.closest('butto
  if(sa==='t90'||sa==='t300'){put({...read(),told:(+s.told||0)+1});ivDay();saveIv();timer(sa==='t90'?90:300,$('ivT'),'Telling: '+s.title);render();return}
  if(sa==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete'},3000);return}
   iv={...iv,stories:iv.stories.filter(x=>x.id!==s.id)};saveIv();render();return}
- if(sa==='draft'){const cur=read();if((cur.short||cur.long)&&b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to replace your text';setTimeout(()=>{b.dataset.arm='';b.textContent='Draft with Claude'},3000);return}
-  b.disabled=true;msg.textContent='Claude is drafting from your notes…';
-  try{const r=await sample.json(`You help a candidate prepare interview stories. ${WHO}\nStory: "${s.title}"\nTheir own study notes and sessions that may relate:\n${noteLines(related(s.title))}\nTheir projects: ${projects.map(p=>p.title+' ('+p.status+')').join('; ')||'none yet'}\nUse ONLY facts from the title, notes and projects above. Where a detail is missing, write a placeholder in square brackets such as [add: which tool you used] instead of inventing it. Write in the first person, in plain spoken English, two versions: "short" is about 90 seconds spoken (about 200 words): the situation, what I did, the result, what I learned. "long" is about 5 minutes spoken (about 650 words): add the technical detail, a decision or false lead, and what I would improve. Reply with JSON only: {"short": string, "long": string}`,{modelTier:'default',cache:false});
+ if(sa==='draft'){const cur=read();if((cur.short||cur.long)&&b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to replace your text';setTimeout(()=>{b.dataset.arm='';b.textContent='Draft with '+AIN()},3000);return}
+  b.disabled=true;msg.textContent=AIN()+' is drafting from your notes…';
+  try{const r=await ai.json(`You help a candidate prepare interview stories. ${WHO}\nStory: "${s.title}"\nTheir own study notes and sessions that may relate:\n${noteLines(related(s.title))}\nTheir projects: ${projects.map(p=>p.title+' ('+p.status+')').join('; ')||'none yet'}\nUse ONLY facts from the title, notes and projects above. Where a detail is missing, write a placeholder in square brackets such as [add: which tool you used] instead of inventing it. Write in the first person, in plain spoken English, two versions: "short" is about 90 seconds spoken (about 200 words): the situation, what I did, the result, what I learned. "long" is about 5 minutes spoken (about 650 words): add the technical detail, a decision or false lead, and what I would improve. Reply with JSON only: {"short": string, "long": string}`,{modelTier:'default',cache:false});
    if(!r?.short&&!r?.long)throw 0;put({short:String(r.short||''),long:String(r.long||'')});b.focus();render();toast('Draft saved. Edit it until every line is true and you can explain it.')}
   catch(e){msg.textContent=aiErr(e);b.disabled=false}}});
 $('sf').addEventListener('submit',ev=>{ev.preventDefault();const t=$('sTitle').value.trim();if(!t||!db)return;const id=Math.random().toString(36).slice(2,10);
@@ -1112,11 +1120,11 @@ document.addEventListener('click',ev=>{const g=ev.target.closest('[data-seg-go]'
 /* oral sessions: a mock interview or a phase exam, 5 questions, feedback after each */
 async function startOral(o){if(!db)return;exFocus=document.activeElement;const me={...o,qs:null,i:0,res:[],err:'',busy:true,draft:'',self:!!o.bank,reveal:false};oral=me;
  $('exH').textContent=o.title;$('exOv').classList.add('on');if(o.bank){me.qs=o.bank;me.busy=false;renderOral();return}renderOral();
- try{const r=await sample.json(o.ask,{modelTier:'default',cache:false});const qs=(Array.isArray(r?.questions)?r.questions:[]).filter(q=>q&&q.q).slice(0,5).map(q=>({q:String(q.q),kind:String(q.kind||''),listen:String(q.listen||'')}));
+ try{const r=await ai.json(o.ask,{modelTier:'default',cache:false});const qs=(Array.isArray(r?.questions)?r.questions:[]).filter(q=>q&&q.q).slice(0,5).map(q=>({q:String(q.q),kind:String(q.kind||''),listen:String(q.listen||'')}));
   if(!qs.length)throw {code:'empty'};me.qs=qs}catch(e){me.err=aiErr(e)}
  if(oral===me){me.busy=false;me.err=me.qs?'':me.err;renderOral()}}
 function renderOral(){const o=oral,B=$('exBody');if(!o)return;
- if(!o.qs){B.innerHTML=o.busy?'<p class="msg">Claude is writing your questions…</p>':`<p class="msg">${esc(o.err)}</p><button class="btn ghost" type="button" data-ex="close">Close</button>`;return}
+ if(!o.qs){B.innerHTML=o.busy?'<p class="msg">'+AIN()+' is writing your questions…</p>':`<p class="msg">${esc(o.err)}</p><button class="btn ghost" type="button" data-ex="close">Close</button>`;return}
  const n=o.qs.length;
  if(o.i>=n){const sc=o.res.map(r=>r.score),ok=sc.filter(x=>x>=3).length,need=Math.ceil(n*.8),pass=ok>=need,ans=o.res.filter(r=>!r.skip),avg=ans.length?ans.reduce((a,r)=>a+r.score,0)/ans.length:0;
   B.innerHTML=`<div class="win" style="padding:0 0 10px"><div class="xp" style="font-size:44px">${o.kind==='exam'?(pass?'Passed':'Not yet'):avg.toFixed(1)+'/5'}</div><p class="msg">${o.kind==='exam'?`${ok} of ${n} answers at 3/5 or better. ${pass?'Phase exit confirmed.':`You need ${need}. Review the weak answers and retake it any time.`}`:`Average ${avg.toFixed(1)}/5 across ${ans.length} answer${ans.length===1?'':'s'}. Turn the weakest one into a story or a quiz note.`}</p></div>
@@ -1128,12 +1136,12 @@ function renderOral(){const o=oral,B=$('exBody');if(!o)return;
    ${o.reveal?`<p class="msg" style="margin:12px 0 6px"><b>A good answer covers:</b> ${esc(q.listen)}</p><p class="msg" style="margin:0 0 6px">How did yours compare?</p><div class="row">${[[1,'1 · Missed it'],[2,'2'],[3,'3 · Good enough'],[4,'4'],[5,'5 · Strong']].map(g=>`<button class="btn ghost" type="button" data-ex="g${g[0]}" style="min-height:40px;padding:0 12px">${g[1]}</button>`).join('')}</div>`
     :`<div class="row" style="margin-top:12px"><button class="btn" type="button" data-ex="reveal">Compare and grade myself</button><button class="btn ghost" type="button" data-ex="skip">Skip</button><button class="link" type="button" data-ex="t120">2-minute timer</button></div>`}`
   :`<label for="exA" style="margin-top:12px">Your answer</label><textarea id="exA" rows="5" placeholder="Say it out loud first, then type the key points you said">${esc(o.draft)}</textarea>
-   <div class="row" style="margin-top:12px"><button class="btn" type="button" data-ex="send" ${o.busy?'disabled':''}>${o.busy?'Claude is reading…':'Submit answer'}</button><button class="btn ghost" type="button" data-ex="skip" ${o.busy?'disabled':''}>Skip</button><button class="link" type="button" data-ex="t120">2-minute timer</button></div><p class="msg" id="exMsg" style="margin:6px 0 0">${esc(o.err)}</p>`}`;
+   <div class="row" style="margin-top:12px"><button class="btn" type="button" data-ex="send" ${o.busy?'disabled':''}>${o.busy?AIN()+' is reading…':'Submit answer'}</button><button class="btn ghost" type="button" data-ex="skip" ${o.busy?'disabled':''}>Skip</button><button class="link" type="button" data-ex="t120">2-minute timer</button></div><p class="msg" id="exMsg" style="margin:6px 0 0">${esc(o.err)}</p>`}`;
  if(!r&&!o.busy&&!o.reveal)setTimeout(()=>$('exA')?.focus(),30)}
 function finishOral(o){const tk=ymd(new Date()),n=o.qs.length,ans=o.res.filter(r=>r&&!r.skip);
  if(o.kind==='mock'){if(!ans.length)return;iv={...iv,mocks:[...(iv.mocks||[]),{date:tk,role:o.ctx.role,n:ans.length,avg:+(ans.reduce((a,r)=>a+r.score,0)/ans.length).toFixed(2)}].slice(-30)};saveIv()}
  else{const ok=o.res.filter(r=>r.score>=3).length,pass=ok>=Math.ceil(n*.8),x=exams[o.ctx.pid]||{};
-  exams={...exams,[o.ctx.pid]:{passed:x.passed||(pass?tk:''),how:x.passed?x.how||'':pass?(o.self?'self':'claude'):'',best:Math.max(+x.best||0,ok),attempts:[...(x.attempts||[]),{date:tk,ok,n,pass,self:o.self?1:0}].slice(-10)}};saveEx();if(pass)toast('Oral exam passed: '+o.ctx.t)}
+  exams={...exams,[o.ctx.pid]:{passed:x.passed||(pass?tk:''),how:x.passed?x.how||'':pass?(o.self?'self':aiSrc==='byo'?'ai':'claude'):'',best:Math.max(+x.best||0,ok),attempts:[...(x.attempts||[]),{date:tk,ok,n,pass,self:o.self?1:0}].slice(-10)}};saveEx();if(pass)toast('Oral exam passed: '+o.ctx.t)}
  render()}
 function closeOral(){const o=oral;if(o?.kind==='mock'&&o.qs&&o.i<o.qs.length)finishOral(o);oral=null;stopTimer();$('exOv').classList.remove('on');exFocus?.focus?.()}
 $('exOv').addEventListener('click',async ev=>{const b=ev.target.closest('[data-ex]');if(!b||!oral)return;const o=oral,a=b.dataset.ex;
@@ -1149,11 +1157,11 @@ $('exOv').addEventListener('click',async ev=>{const b=ev.target.closest('[data-e
   if(oral===o){o.busy=false;renderOral()}}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('exOv').classList.contains('on'))closeOral()});
 $('ivMock').addEventListener('click',()=>{const role=IV_ROLES.find(r=>r[0]===$('ivRole').value)||IV_ROLES[0];
- if(!sample){startOral({kind:'mock',title:'Mock interview',ctx:{role:role[1]},bank:bankMock(role[0])});return}
+ if(!ai){startOral({kind:'mock',title:'Mock interview',ctx:{role:role[1]},bank:bankMock(role[0])});return}
  const stories=(iv.stories||[]).map(s=>`- ${s.title}: ${String(s.short||'').slice(0,300)}`).join('\n')||'(none yet)';
  startOral({kind:'mock',title:'Mock interview',ctx:{role:role[1]},ask:`You are interviewing a candidate for an entry-level ${role[1]} role. ${WHO}\nTheir projects:\n${projects.map(p=>`- ${p.title} (${p.status})`).join('\n')||'(none yet)'}\nTheir prepared stories:\n${stories}\nTheir recent study notes:\n${noteLines(entries)}\nWrite 5 questions for a 20-minute first-round interview, in this order: 1 opener about them and why security; 2 technical questions at entry level for this role, preferring topics from their notes; 1 probe into one of their projects or stories that checks they really did the work (if they have none, a hands-on scenario instead); 1 behavioral or "what would you do" question. Reply with JSON only: {"questions":[{"q": string, "kind": "opener"|"technical"|"project"|"behavioral"|"scenario", "listen": string (what a good answer covers, one sentence)}]}`})});
 $('phases').addEventListener('click',ev=>{const b=ev.target.closest('[data-exam]');if(!b)return;const p=PHASES[+b.dataset.exam];
- if(!sample){startOral({kind:'exam',title:'Oral exam · '+p.t,ctx:{pid:p.id,t:p.t,exit:p.exit},bank:(EXAM_Q[p.id]||[]).map(x=>({q:x[0],kind:'',listen:x[1]}))});return}
+ if(!ai){startOral({kind:'exam',title:'Oral exam · '+p.t,ctx:{pid:p.id,t:p.t,exit:p.exit},bank:(EXAM_Q[p.id]||[]).map(x=>({q:x[0],kind:'',listen:x[1]}))});return}
  startOral({kind:'exam',title:'Oral exam · '+p.t,ctx:{pid:p.id,t:p.t,exit:p.exit},ask:`You are the examiner at the end of the "${p.t}" phase (${p.d}) of a self-taught cybersecurity roadmap toward a first security job. ${WHO}\nExit test for this phase: "${p.exit}"\nMilestones in this phase:\n${p.m.map(m=>'- '+m.label).join('\n')}\nThe candidate's recent study notes:\n${noteLines(entries)}\nWrite 5 oral exam questions that check the exit test, the way a senior colleague would in a conversation: specific, answerable out loud in one or two minutes, no trivia and no multiple choice. At least one asks them to explain a process step by step, and one asks about their own work in this phase. Reply with JSON only: {"questions":[{"q": string, "listen": string (what a passing answer covers, one sentence)}]}`})});
 
 /* ---------- journey ---------- */
@@ -1168,7 +1176,7 @@ function journeyData(S){
  const ev=[];if(first){const fe=entries.filter(e=>e.date===first).pop();ev.push({d:first,t:'Started the journey',s:fe?fe.title:'',hot:1})}
  for(const e of labs)ev.push({d:e.date,t:'Completed '+e.title,s:[e.difficulty,e.help==='none'?'solo':e.help==='hint'?'one hint':'with writeup',e.platform].filter(Boolean).join(' · ')});
  for(const p of PHASES)for(const m of p.m)if(typeof done[m.id]==='string'&&msDone(m))ev.push({d:done[m.id],t:m.label,s:(m.proof?'Proof piece · ':'Milestone · ')+p.t,hot:m.proof?1:0});
- for(const p of PHASES)if(exams[p.id]?.passed)ev.push({d:exams[p.id].passed,t:'Passed the oral exam for '+p.t,s:exams[p.id].how==='self'?'Phase exit test, self-graded':'Phase exit test, graded by Claude',hot:1});
+ for(const p of PHASES)if(exams[p.id]?.passed)ev.push({d:exams[p.id].passed,t:'Passed the oral exam for '+p.t,s:exams[p.id].how==='self'?'Phase exit test, self-graded':exams[p.id].how==='ai'?'Phase exit test, graded by AI':'Phase exit test, graded by Claude',hot:1});
  for(const p of projects)if(p.status==='Done')ev.push({d:p.doneAt||String(p.createdAt).slice(0,10),t:'Shipped: '+p.title,s:'Portfolio project',hot:1});
  const wus=writeups.filter(wuPub);for(const w of wus)ev.push({d:w.publishedAt||'',t:'Published: '+w.title,s:'Writeup',hot:1});
  for(const g of goals)if(g.status==='Done')ev.push({d:g.doneAt||'',t:'Goal reached: '+g.title,s:g.kind||'',hot:1});
@@ -1358,6 +1366,95 @@ function studyIcs(){const days=[...plan()].sort(),[h,m]=String(settings.slot||''
 $('calBtn').addEventListener('click',async()=>{const ics=studyIcs();if(!ics){$('calMsg').textContent='Pick your study days and a study time first.';return}
  if(await saveFile('lab-log-study-days.ics',ics,'text/calendar'))$('calMsg').textContent='Saved. Open the file to add it to your calendar. If you change your days or time, add it again: it replaces the old event in most calendar apps.'});
 
+/* ---------- AI: the one adapter every AI feature calls ----------
+   Inside Claude, `ai` is the built-in Claude bridge. On the public web version it is the visitor's own
+   provider, set in Me → Settings, or null (features fall back to their manual versions).
+   The visitor's key stays in their browser (localStorage, or sessionStorage if not remembered) and is
+   never written to the db, backups or the journey page. */
+let aiSrc='';
+const AI_KEY='lablog.ai';
+const AI_PROV={
+ anthropic:{n:'Claude (Anthropic API)',base:'https://api.anthropic.com/v1',model:'claude-opus-5-5',key:1,
+  help:'Create a key in the Claude Console at platform.claude.com, under API keys. A Claude.ai chat subscription can\'t be used by other sites, so this needs an API key.'},
+ openai:{n:'OpenAI',base:'https://api.openai.com/v1',model:'',key:1,help:'Create a key at platform.openai.com, under API keys. Pick a model with Load models.'},
+ openrouter:{n:'OpenRouter (many models)',base:'https://openrouter.ai/api/v1',model:'',key:1,help:'Create a key at openrouter.ai, under Keys. One key reaches models from many providers. Pick a model with Load models.'},
+ local:{n:'A model on this computer',base:'http://localhost:11434/v1',model:'',key:0,
+  help:'Free and private. Ollama: run it with OLLAMA_ORIGINS set to this page\'s address (for example https://therealedo.github.io), then load models. LM Studio: use http://localhost:1234/v1 and turn on CORS in its server settings. Your browser may ask to allow access to local devices.'},
+ custom:{n:'Other (OpenAI-compatible)',base:'',model:'',key:1,help:'Any service with an OpenAI-style /chat/completions endpoint that allows requests from a web page (CORS). Leave the key empty if it needs none.'}};
+const aiFail=(code,msg,status)=>Object.assign(new Error(msg||code),{code,status});
+const AIN=()=>aiSrc==='claude'||(aiSrc==='byo'&&ai?.prov==='anthropic')?'Claude':'AI';
+const noAi=()=>localMode?'Connect your own AI in Me → Settings to use this.':'Claude isn\'t available in this view.';
+function aiErr(e,fallback){const c=e?.code;
+ return c==='rate_limited'?'Too many asks. Try again in a minute.':c==='not_granted'?'Claude access was declined.'
+  :c==='auth'?'Your AI key was refused. Check it in Me → Settings.':c==='billing'?'Your AI account is out of credit or over its limit.'
+  :c==='network'?'Could not reach your AI. Check the address in Me → Settings, or whether it allows requests from this page.'
+  :c==='timeout'?'Your AI took too long. Try again.':c==='refused'?'The AI declined this one. Try again.'
+  :c==='not_found'?'Your AI does not know that model. Pick another in Me → Settings.':fallback||AIN()+' did not answer. Try again.'}
+function aiLoad(){for(const k of ['localStorage','sessionStorage'])try{const c=JSON.parse(window[k].getItem(AI_KEY)||'null');if(c&&AI_PROV[c.prov]&&c.base&&c.model)return {...c,remember:k==='localStorage'}}catch(e){}return null}
+function aiStore(c){for(const k of ['localStorage','sessionStorage'])try{window[k].removeItem(AI_KEY)}catch(e){}
+ if(c)try{(c.remember?localStorage:sessionStorage).setItem(AI_KEY,JSON.stringify({prov:c.prov,base:c.base,model:c.model,key:c.key}))}catch(e){}}
+function aiJson(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+ try{return JSON.parse(t)}catch(e){}const a=t.indexOf('{'),b=t.lastIndexOf('}');
+ if(a>=0&&b>a)try{return JSON.parse(t.slice(a,b+1))}catch(e){}throw aiFail('bad_json')}
+function byoAI(c){const base=c.base.replace(/\/+$/,''),anth=c.prov==='anthropic';
+ const SYS='Reply with one valid JSON object only. No prose before or after it, no markdown, no code fences.';
+ const hdr=()=>anth?{'x-api-key':c.key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'}:c.key?{authorization:'Bearer '+c.key}:{};
+ async function call(path,init){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),120000);let r;
+  try{r=await fetch(base+path,{...init,headers:{...hdr(),...(init.headers||{})},signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'})}
+  catch(e){throw aiFail(e?.name==='AbortError'?'timeout':'network')}finally{clearTimeout(t)}
+  if(r.ok)return r.json();let m='';try{const j=await r.json();m=j?.error?.message||j?.message||(typeof j?.error==='string'?j.error:'')}catch(e){}
+  const st=r.status;throw aiFail(st===401||st===403?'auth':st===429?'rate_limited':st===402?'billing':st===404?'not_found':'http',m||'HTTP '+st,st)}
+ const post=(path,body)=>call(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ async function claude(prompt,o){
+  const plain={model:c.model,max_tokens:16000,system:SYS,messages:[{role:'user',content:prompt}]};
+  const fb=/^claude-(opus-5-5|opus-5|sonnet-5-5|fable-5-[12])$/.test(c.model);
+  /* lower effort for quick asks; server-side fallback keeps a refused answer from failing outright */
+  const full={...plain,output_config:{effort:o.modelTier==='quick'?'low':'medium'},...(fb?{fallbacks:'default'}:{})};
+  let r;try{r=await call('/messages',{method:'POST',headers:{'content-type':'application/json',...(fb?{'anthropic-beta':'server-side-fallback-2026-07-01'}:{})},body:JSON.stringify(full)})}
+  catch(e){if(e.code!=='http'||e.status!==400)throw e;r=await post('/messages',plain)} /* older models without effort or fallbacks */
+  if(r?.stop_reason==='refusal')throw aiFail('refused');
+  return (Array.isArray(r?.content)?r.content:[]).filter(b=>b.type==='text').map(b=>b.text).join('')}
+ async function chat(prompt){const r=await post('/chat/completions',{model:c.model,messages:[{role:'system',content:SYS},{role:'user',content:prompt}]});
+  const ch=r?.choices?.[0];if(ch?.finish_reason==='content_filter')throw aiFail('refused');
+  const t=ch?.message?.content;return Array.isArray(t)?t.map(x=>x?.text||'').join(''):String(t||'')}
+ return {byo:true,prov:c.prov,model:c.model,
+  async json(prompt,o={}){const t=anth?await claude(prompt,o):await chat(prompt);if(!t.trim())throw aiFail('empty');return aiJson(t)},
+  async models(){const r=await call('/models'+(anth?'?limit=100':''),{});return (Array.isArray(r?.data)?r.data:Array.isArray(r?.models)?r.models:[]).map(m=>m?.id||m?.name).filter(Boolean).sort()}}}
+function aiUse(c){ai=c?byoAI(c):null;aiSrc=c?'byo':'';qGenWait=0;render()}
+/* settings card, shown on the web version only */
+function setupAiCard(){const card=$('aiCard');if(aiSrc==='claude'||!localMode){card.classList.add('hide');return}card.classList.remove('hide');
+ const sel=$('aiProv');sel.innerHTML=Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+ const cur=aiLoad();let lastProv=cur?.prov||'anthropic';
+ const show=(fill)=>{const P=AI_PROV[sel.value];$('aiKeyRow').classList.toggle('hide',!P.key&&sel.value!=='custom');
+  $('aiBaseRow').classList.toggle('hide',sel.value!=='local'&&sel.value!=='custom');$('aiHelp').textContent=P.help;
+  $('aiKey').placeholder=sel.value==='custom'?'Optional':'Paste your key';$('aiModel').placeholder=P.model||'Type a name, or use Load models';
+  if(fill){$('aiBase').value=P.base;$('aiModel').value=P.model;$('aiKey').value='';$('aiModels').innerHTML=''}};
+ const status=()=>{const c=aiLoad();$('aiForget').classList.toggle('hide',!c);
+  if(c&&!$('aiMsg2').dataset.busy)$('aiMsg2').textContent=`Connected: ${AI_PROV[c.prov].n} · ${c.model}${c.remember?'':' · until you close this tab'}.`};
+ sel.value=lastProv;show(true);
+ if(cur){$('aiBase').value=cur.base;$('aiModel').value=cur.model;$('aiKey').value=cur.key||'';$('aiRemember').checked=cur.remember}
+ status();
+ sel.addEventListener('change',()=>{if(sel.value!==lastProv){lastProv=sel.value;show(true);$('aiMsg2').textContent=''}});
+ const read=()=>{const P=AI_PROV[sel.value],base=($('aiBase').value.trim()||P.base).replace(/\/+$/,'');
+  return {prov:sel.value,base,model:$('aiModel').value.trim(),key:$('aiKey').value.trim(),remember:$('aiRemember').checked}};
+ const check=(c,needModel)=>{let u;try{u=new URL(c.base)}catch(e){return 'Enter the address, starting with https://'}
+  const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname);
+  if(u.protocol!=='https:'&&!(u.protocol==='http:'&&local))return 'The address must start with https:// (http:// only for localhost).';
+  if(AI_PROV[c.prov].key&&c.prov!=='custom'&&!c.key)return 'Paste your API key.';
+  if(needModel&&!c.model)return 'Choose a model. Load models lists what your key can use.';return ''};
+ const busy=(on,t)=>{$('aiSave').disabled=$('aiList').disabled=on;$('aiMsg2').dataset.busy=on?'1':'';if(t!=null)$('aiMsg2').textContent=t};
+ $('aiList').addEventListener('click',async()=>{const c=read(),bad=check(c,false);if(bad){$('aiMsg2').textContent=bad;return}busy(true,'Loading models…');
+  try{const ms=await byoAI(c).models();$('aiModels').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');
+   busy(false,ms.length?`${ms.length} models found. Pick one in the Model box.`:'No models listed. Type the model name.');$('aiModel').focus()}
+  catch(e){busy(false,aiErr(e,'Could not list models.')+(e?.message&&e.code!=='network'?' ('+e.message+')':''))}});
+ $('aiSave').addEventListener('click',async()=>{const c=read(),bad=check(c,true);if(bad){$('aiMsg2').textContent=bad;return}busy(true,'Testing…');
+  try{const r=await byoAI(c).json('Connection test. Reply with exactly this JSON: {"ok": true}',{modelTier:'quick'});
+   if(!r||r.ok!==true)throw aiFail('bad_json');aiStore(c);aiUse(c);busy(false,'');status();toast('AI connected')}
+  catch(e){busy(false,(e?.code==='bad_json'||e?.code==='empty'?'It answered, but not in the JSON Lab Log needs. Try a stronger model.':aiErr(e,'The test failed.'))+(e?.message&&!['network','bad_json','empty','timeout'].includes(e.code)?' ('+e.message+')':''))}});
+ $('aiRemember').addEventListener('change',()=>{const c=aiLoad();if(c){aiStore({...c,remember:$('aiRemember').checked});status()}});
+ $('aiForget').addEventListener('click',()=>{aiStore(null);aiUse(null);$('aiKey').value='';$('aiMsg2').textContent='Disconnected. Your key was deleted from this browser.';$('aiForget').classList.add('hide')});
+}
+
 /* ---------- local storage fallback (web version outside Claude) ---------- */
 function localDb(){const KEY='lablog.localdb';let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  const subs=new Set(),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}setTimeout(()=>subs.forEach(f=>f()),0)},rid=()=>Math.random().toString(36).slice(2,12);
@@ -1371,12 +1468,15 @@ go();render();$('ver').textContent='v'+APP_VERSION;
 (async()=>{
  const st=$('status');const timer=setTimeout(()=>{if(!loaded)st.textContent='Can\'t reach your log yet.'},10000);
  setupDesktop();
- try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
+ try{ai=await window.claude?.use?.('sample')}catch(e){ai=null}
+ aiSrc=ai?'claude':'';
  try{db=await window.claude?.use?.('db')}catch(e){db=null}
  if(!db&&!window.claude&&!/[?&]app\b/.test(location.search)){clearTimeout(timer);let P=null;
   try{const r=await fetch('data/journey.json',{cache:'no-cache'});if(r.ok)P=await r.json()}catch(e){}
   addEventListener('keydown',ev=>ev.stopImmediatePropagation(),true);renderPublic(P);return}
  if(!db){db=localDb();localMode=true;canWrite=true;$('jShare').classList.add('hide');$('appTxt').textContent='This is the web version: your data is saved in this browser only. Download a backup regularly, or use the version inside Claude, which syncs to your account.'}
+ if(!ai&&localMode){const c=aiLoad();if(c){ai=byoAI(c);aiSrc='byo'}}
+ setupAiCard();
  if(!localMode)try{const user=await window.claude.use('user');const w=user&&user.can?await user.can('data.write'):null;if(w===false){canWrite=false;$('fSave').disabled=true}}catch(e){}
  db.collection('entries').orderBy('date','desc').onSnapshot(s=>{
   entries=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.date===b.date?String(b.createdAt).localeCompare(String(a.createdAt)):a.date<b.date?1:-1);
