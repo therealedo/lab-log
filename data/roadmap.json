@@ -451,26 +451,117 @@
   ],
   "skills_note": "The old 'cert' skill row is removed from readiness. Certs live in optional goals. If the user already ticked 'cert', keep the tick as a completed optional goal.",
   "skill_milestones": {
-    "linux": ["f1"],
-    "net": ["f2"],
-    "script": ["f4"],
-    "git": ["f6"],
-    "win": ["d3"],
-    "siem": ["d4"],
-    "ir": ["d5"],
-    "phish": ["d5"],
-    "hipaa": ["d1"],
-    "risk": ["d2"],
-    "vendor": ["h1"],
-    "web": ["w2", "w1"],
-    "scan": ["d6"],
-    "cloud": ["t3"],
-    "ai": ["d8"],
-    "report": ["d7", "w4"],
-    "talk": ["h1", "h4"],
-    "folio": ["h3"]
+    "linux": [
+      "f1",
+      "p1"
+    ],
+    "net": [
+      "f2",
+      "f5"
+    ],
+    "script": [
+      "f4"
+    ],
+    "git": [
+      "f6",
+      "f4"
+    ],
+    "win": [
+      "d3",
+      "p2",
+      "p3"
+    ],
+    "siem": [
+      "d4",
+      "d7"
+    ],
+    "ir": [
+      "d5",
+      "d7"
+    ],
+    "phish": [
+      "d5"
+    ],
+    "hipaa": [
+      "d1",
+      "d2"
+    ],
+    "risk": [
+      "d1",
+      "d2"
+    ],
+    "vendor": [
+      "h1"
+    ],
+    "web": [
+      "w2",
+      "w1",
+      "w4",
+      "o1"
+    ],
+    "scan": [
+      "d6",
+      "w3"
+    ],
+    "cloud": [],
+    "ai": [
+      "d8"
+    ],
+    "report": [
+      "f7",
+      "d2",
+      "d7",
+      "w4",
+      "o2",
+      "c2"
+    ],
+    "talk": [
+      "h1",
+      "h2",
+      "h4",
+      "h6"
+    ],
+    "folio": [
+      "f7",
+      "h3",
+      "o2"
+    ]
   },
-  "skill_milestones_note": "A skill is suggested once one of its milestones is finished. A skill only counts toward role readiness when it has proof: a logged session, a portfolio project or a link.",
+  "milestone_keywords": {
+    "p1": "linux priv",
+    "p2": "windows priv",
+    "p3": "active directory (enum|attack)|kerberoast|bloodhound|\\bad (enum|attack)",
+    "d7": "soc lab|home soc",
+    "d2": "risk assessment|risk register|\\bsra\\b",
+    "w4": "assuroflow",
+    "c2": "pentest report",
+    "o2": "(box|machine|lab) write-?up",
+    "f7": "write-?up|blog post",
+    "f4": "python|port scanner|log parser",
+    "w3": "methodology",
+    "d6": "nmap|nessus|openvas|vuln\\w* scan",
+    "o1": "ssrf|file upload|command injection|access control|web attack",
+    "w2": "owasp|sql ?injection|sqli|\\bxss\\b",
+    "w1": "burp|web proxy|\\bzap\\b",
+    "d4": "siem|splunk|wazuh|elastic|detection|log analysis|security monitoring",
+    "d5": "incident|phish|email analysis",
+    "d1": "hipaa|nist|\\bcsf\\b",
+    "d3": "windows|active directory",
+    "d8": "\\bai\\b|\\bllm|chatgpt",
+    "f2": "network|wireshark|tcp|\\bdns\\b|packet|subnet",
+    "f5": "web app|web request|\\bhttp|cookie|\\bapi\\b",
+    "f6": "\\bgit",
+    "f1": "linux|bandit|bash|shell|\\bssh\\b|permissions",
+    "f3": "lab vm|virtualbox|vmware|\\bkali\\b|parrot|obsidian|notes system",
+    "h1": "vendor review",
+    "h2": "\\bcv\\b|resume|linkedin",
+    "h3": "portfolio",
+    "h4": "interview",
+    "h5": "job application",
+    "h6": "meetup|coffee chat",
+    "t1": "pro ?lab|multi-machine",
+    "t2": "bug bounty|disclosure"
+  },
   "optional_goals": [
     {
       "id": "g_secplus",
