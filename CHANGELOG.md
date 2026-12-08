@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.9.1 · 2026-12-08
+- Security fix for "Connect your own AI": the key is no longer stored readable in the browser. By default it is held in the tab's memory only. "Remember on this device" now saves it encrypted with a passphrase (AES-256-GCM, PBKDF2 with 600,000 iterations), and you unlock it each visit. The plain-text copy saved by 3.9.0 is deleted on load.
+- The GitHub Pages copy now ships a strict Content Security Policy: only the app's own script can run.
+- Lab Log refuses to take or unlock a key when it is framed by, or opened from, another page, or controlled by a service worker.
+- README has a Security section, with the remaining shared-origin risk.
+
 ## 3.9.0 · 2026-12-08
 - Connect your own AI on the web version (Me → Settings): Claude with an Anthropic API key, OpenAI, OpenRouter, a local model (Ollama or LM Studio) or any OpenAI-compatible service. It turns on quiz questions, harder questions, writeup and story drafts, mock interviews and oral exams with feedback.
 - Every AI feature now goes through one adapter: the Claude bridge inside Claude, the visitor's own provider on the web, or the manual version when neither is there.
