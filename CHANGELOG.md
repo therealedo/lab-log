@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.9.0 · 2026-12-08
+- Connect your own AI on the web version (Me → Settings): Claude with an Anthropic API key, OpenAI, OpenRouter, a local model (Ollama or LM Studio) or any OpenAI-compatible service. It turns on quiz questions, harder questions, writeup and story drafts, mock interviews and oral exams with feedback.
+- Every AI feature now goes through one adapter: the Claude bridge inside Claude, the visitor's own provider on the web, or the manual version when neither is there.
+- The key stays in the visitor's browser only, never in the log, backups or journey page. "Remember on this device" can be turned off to keep it for the current tab only, and Disconnect deletes it.
+- Exams graded by a non-Claude AI are labelled "graded by AI" on the Career timeline.
+
 ## 3.8.0 · 2026-12-08
 - Interview prep in Jobs: mock interviews with feedback from Claude, built from your projects and notes, 20 common questions to answer out loud, and a story bank with 90-second and 5-minute versions and a timer. Progress counts toward the "Interview prep" milestone.
 - Oral exam at the end of each roadmap phase, on that phase's exit test. Passing adds a dated event to your Career timeline.
