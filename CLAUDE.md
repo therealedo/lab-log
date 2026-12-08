@@ -1,0 +1,17 @@
+# Lab Log: notes for Claude
+
+The whole app is `index.html`: one file with no build step. Roadmap data comes from `data/roadmap.json` and is copied into the `PHASES`, `ROLES`, `SKILLS`, `IDEAS`, `GOAL_SUGG` and `RANKS` constants in the page.
+
+## Every change ships to both places
+
+1. Edit `index.html`. Bump `APP_VERSION` and add a line to `CHANGELOG.md`.
+2. Commit and push to `main`. GitHub Actions deploys the public web version to GitHub Pages.
+3. Publish the same `index.html` to the owner's private Claude artifact "Lab Log" with `publish_files`. That copy syncs to the owner's Claude account.
+
+If a change adds a page capability (db, sample, downloads, desktop and so on), declare it on the artifact before publishing.
+
+## Data rules
+
+- Keep the db document shapes backward compatible: `entries/*`, `projects/*`, `apps/*`, `goals/*`, plus `progress/{settings,roadmap,career,quiz}`. Old session types are mapped through `TYPE_ALIAS`.
+- Keep milestone and skill ids stable, so ticked progress carries over.
+- Never commit the owner's real log data. Screenshots in `docs/` use sample data only.
