@@ -237,6 +237,14 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
 .how b{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-family:"JetBrains Mono",monospace}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-200px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;transition:transform .35s;max-width:90vw;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0)}
+
+/* study timer */
+.timer{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px}
+.timer.run{background:var(--zone);border-color:var(--co)}
+.timer .tm{font-size:22px;font-weight:700;color:var(--co)}
+.timer .tx{flex:1 1 180px}
+.timer .rec{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
 </style>
 </head>
 <body>
@@ -262,6 +270,7 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
  </aside>
  <main>
   <div class="top"><h1 id="vTitle">Today</h1><div class="pills"><span class="pill" title="Day streak"><svg style="color:var(--heat)"><use href="#i-fire"/></svg><span class="num" id="pStreak">0</span></span><span class="pill" title="Streak freezes banked"><svg style="color:var(--ice)"><use href="#i-ice"/></svg><span class="num" id="pFrz">0</span></span><span class="pill" title="Level"><svg style="color:var(--co)"><use href="#i-bolt"/></svg><span class="num" id="pLvl">Lv 1</span></span></div></div>
+  <div class="card timer hide" id="timer"></div>
 
   <section class="view" data-view="home">
    <div class="hero">
@@ -332,7 +341,8 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
    <div class="stack hide" data-pane2="settings">
     <div class="card"><h3>Study days</h3><p class="msg" style="margin:4px 0 10px">Rest days never break your streak.</p><div class="days" id="sDays"></div>
      <div class="two" style="margin-top:14px"><div><label for="slotIn">Study time</label><input id="slotIn" type="time"></div><div><label for="goalIn">Weekly goal (min)</label><input id="goalIn" type="number" min="30" step="15"></div></div>
-     <div style="margin-top:12px"><label for="focusIn">Current focus (pre-fills the log)</label><input id="focusIn" placeholder="Linux Fundamentals"></div></div>
+     <div style="margin-top:12px"><label for="focusIn">Current focus (pre-fills the log)</label><input id="focusIn" placeholder="Linux Fundamentals"></div>
+     <div class="row" style="margin-top:14px"><button class="btn ghost" id="calBtn" type="button">Add to calendar</button><span class="msg" id="calMsg">A repeating event on your study days at your study time, so the reminder works even when Lab Log is closed.</span></div></div>
     <div class="card"><h3>App</h3><p class="msg" style="margin:4px 0 12px" id="appTxt">Install Lab Log from the Claude desktop app for its own window and icon. Your data lives in your Claude account, so it never resets when you switch devices.</p><div class="row"><button class="btn hide" type="button" data-install>Install app</button><button class="btn ghost hide" id="notifBtn" type="button">Turn on study reminders</button><span class="msg" id="appMsg"></span></div></div>
     <div class="card"><h3>Back up your data</h3><p class="msg" style="margin:4px 0 12px">Download everything as one file. You can restore it here or in the web version of Lab Log.</p><div class="row"><button class="btn ghost" id="bkBtn" type="button">Download backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="rsIn" type="file" accept=".json,application/json" hidden></label><span class="msg" id="bkMsg"></span></div></div>
     <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, writeup, application and quiz score. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
@@ -353,7 +363,7 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
   <div><label for="fLearn">One thing you learned <span class="msg">(+15 XP, becomes a quiz card)</span></label><input id="fLearn" placeholder="Something you could explain tomorrow"></div>
   <details class="more" id="more"><summary>More: date, type, platform, lab details, next step</summary><div class="two">
    <div style="grid-column:1/-1"><label for="fMs">Milestone from any phase</label><select id="fMs"></select></div>
-   <div><label for="fDate">Date</label><input id="fDate" type="date" required></div><div><label for="fMin">Exact minutes</label><input id="fMin" type="number" min="5" step="5" required></div>
+   <div><label for="fDate">Date</label><input id="fDate" type="date" required></div><div><label for="fMin">Exact minutes</label><input id="fMin" type="number" min="1" step="1" required></div>
    <div><label for="fType">Type</label><select id="fType"></select></div><div><label for="fPlat">Platform</label><input id="fPlat" list="plats" placeholder="Any: HTB, TryHackMe, a book…"><datalist id="plats"></datalist></div>
    <div class="boxonly hide"><label for="fDiff">Difficulty</label><select id="fDiff"><option>Easy</option><option>Medium</option><option>Hard</option><option>Insane</option></select></div>
    <div class="boxonly hide"><label for="fHelp">Help used</label><select id="fHelp"><option value="none">None, solo</option><option value="hint">A hint</option><option value="writeup">Writeup</option></select></div>
@@ -406,7 +416,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.5.0';
+const APP_VERSION='3.6.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -655,7 +665,7 @@ const msChips=()=>{const v=$('fMs').value,p=curPhase(),list=p?p.m.filter(m=>!msD
 const chips=()=>{$('chips').innerHTML=MINS.map(m=>`<button type="button" class="chip" data-min="${m}" aria-pressed="${+$('fMin').value===m}">${m} min</button>`).join('')};
 const boxToggle=()=>$$('.boxonly').forEach(b=>b.classList.toggle('hide',$('fType').value!==LAB));
 let lastFocus=null;
-function openLog(e){lastFocus=document.activeElement;$('f').reset();editId=e?e.id:null;$('fMsg').textContent='';
+function openLog(e){timerLog=false;lastFocus=document.activeElement;$('f').reset();editId=e?e.id:null;$('fMsg').textContent='';
  $('fDate').value=e?e.date:ymd(new Date());$('fMin').value=e?e.minutes:selMin;$('fType').value=e?typeOf(e):(TYPES.includes(mem.type)?mem.type:TYPES[0]);$('fPlat').value=e?(e.platform||''):(mem.plat||'');
  $('plats').innerHTML=[...new Set([...entries.map(x=>x.platform),...PLATS].filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('');
  $('fTitle').value=e?e.title:(settings.focus||'');$('fLearn').value=e?.learned||'';$('fDiff').value=e?.difficulty||'Easy';$('fHelp').value=e?.help||'none';
@@ -688,6 +698,7 @@ $('f').addEventListener('submit',async ev=>{
  $('fSave').disabled=true;$('fMsg').textContent='Saving…';
  try{await (editId?db.doc('entries/'+editId):db.collection('entries').doc()).set(body);
   mem={min:selMin,type:body.type,plat:body.platform};try{localStorage.setItem('lablog.quick',JSON.stringify(mem))}catch(e){}
+  if(timerLog&&!editId){timerLog=false;setTimer({})}
   if(editId){closeLog();toast('Updated')}else showWin(body,before)}
  catch(e){$('fMsg').textContent=e?.code==='quota_exceeded'?'Log is full: delete old sessions.':'Could not save, try again.'}
  $('fSave').disabled=false;
@@ -1046,6 +1057,45 @@ async function setupDesktop(){
 }
 const badgeDock=()=>{if(desk?.app?.dock)desk.app.dock.setBadge(String(streakInfo(minsByDay()).cur||'')).catch(()=>{})};
 
+/* ---------- study timer ---------- */
+let studyT={start:null,stop:null},timerLog=false,tick=null;
+const setTimer=t=>{studyT={start:t.start||null,stop:t.stop||null};renderTimer();if(db)db.doc('progress/timer').set({...studyT,updatedAt:new Date().toISOString()}).catch(()=>{})};
+const elapsedMin=()=>studyT.start?Math.round((Date.parse(studyT.stop||new Date().toISOString())-Date.parse(studyT.start))/60000):0;
+const clock=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600);return (h?h+':'+pad(Math.floor(t/60)%60):Math.floor(t/60))+':'+pad(t%60)};
+function renderTimer(){const el=$('timer');clearInterval(tick);tick=null;
+ const run=!!studyT.start&&!studyT.stop,ready=!!studyT.start&&!!studyT.stop;
+ el.classList.toggle('hide',!canWrite||!(run||ready||view==='home'));el.classList.toggle('run',run);
+ if(run){const up=()=>{const c=el.querySelector('.tm');if(c)c.textContent=clock(Date.now()-Date.parse(studyT.start))};
+  el.innerHTML=`<span class="rec" aria-hidden="true"></span><span class="num tm"></span><div class="tx"><b>Studying</b><div class="msg">${esc(settings.focus||'Your session')} · started ${esc(new Date(studyT.start).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}</div></div><button class="btn" type="button" data-tstop>Stop and log</button><button class="link" type="button" data-tx>Discard</button>`;
+  up();tick=setInterval(up,1000)}
+ else if(ready){const m=elapsedMin();el.innerHTML=`<span class="num tm">${m} min</span><div class="tx"><b>Ready to log</b><div class="msg">From your timer. Log it so the minutes count.</div></div><button class="btn" type="button" data-tlog>Log it</button><button class="link" type="button" data-tx>Discard</button>`}
+ else el.innerHTML=`<div class="tx"><b>Starting now?</b><div class="msg">Tap Start, study, tap Stop. The log fills in the minutes.</div></div><button class="btn ghost" type="button" data-tstart>Start timer</button>`}
+function logFromTimer(){const m=Math.max(1,elapsedMin());openLog();timerLog=true;
+ $('fMin').value=m;$('fDate').value=ymd(new Date(studyT.start));chips();
+ if(m>240)$('fMsg').textContent='The timer ran '+(m/60).toFixed(1)+' hours. Check the minutes before you log.'}
+$('timer').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!canWrite)return;
+ if(b.hasAttribute('data-tstart')){setTimer({start:new Date().toISOString()});toast('Timer started. Tap Stop when you finish.')}
+ else if(b.hasAttribute('data-tstop')){const now=new Date().toISOString();if(Date.parse(now)-Date.parse(studyT.start)<60000){setTimer({});toast('Under a minute, so nothing to log.');return}setTimer({start:studyT.start,stop:now});logFromTimer()}
+ else if(b.hasAttribute('data-tlog'))logFromTimer();
+ else if(b.hasAttribute('data-tx')){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to discard';setTimeout(()=>{b.dataset.arm='';b.textContent='Discard'},3000);return}setTimer({});toast('Timer discarded.')}});
+addEventListener('hashchange',()=>{if(db)renderTimer()});
+
+/* ---------- calendar reminder (.ics) ---------- */
+const APP_URL='https://claude.ai/artifact/WPiCHPrcmkxNqAHbk1QLux';
+function studyIcs(){const days=[...plan()].sort(),[h,m]=String(settings.slot||'').split(':').map(Number);if(!days.length||isNaN(h))return null;
+ let d=day0(new Date());while(!days.includes(d.getDay()))d=addDays(d,1);
+ const stamp=x=>ymd(x).replace(/-/g,'')+'T'+pad(x.getHours())+pad(x.getMinutes())+'00',start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m||0);
+ const dur=Math.min(180,Math.max(10,Math.round(settings.weeklyGoal/days.length/5)*5)),url=localMode?location.href.split('#')[0]:APP_URL;
+ const tx=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,c=>'\\'+c).replace(/\r?\n/g,'\\n');
+ const fold=l=>{const out=[];let cur='',n=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(n+b>(out.length?74:75)){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')};
+ const desc='Open Lab Log and tap Start timer. 10 minutes counts.\nFocus: '+(settings.focus||'your current module')+'\n'+url;
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lab Log//Study reminder//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:lablog-study-days@lab-log',
+  'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART:'+stamp(start),'DURATION:PT'+dur+'M',
+  'RRULE:FREQ=WEEKLY;BYDAY='+days.map(x=>['SU','MO','TU','WE','TH','FR','SA'][x]).join(','),'SUMMARY:'+tx('Study session · Lab Log'),'DESCRIPTION:'+tx(desc),'URL:'+url,
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx('Study time. 10 minutes counts.'),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+$('calBtn').addEventListener('click',async()=>{const ics=studyIcs();if(!ics){$('calMsg').textContent='Pick your study days and a study time first.';return}
+ if(await saveFile('lab-log-study-days.ics',ics,'text/calendar'))$('calMsg').textContent='Saved. Open the file to add it to your calendar. If you change your days or time, add it again: it replaces the old event in most calendar apps.'});
+
 /* ---------- local storage fallback (web version outside Claude) ---------- */
 function localDb(){const KEY='lablog.localdb';let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  const subs=new Set(),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}setTimeout(()=>subs.forEach(f=>f()),0)},rid=()=>Math.random().toString(36).slice(2,12);
@@ -1075,6 +1125,7 @@ go();render();$('ver').textContent='v'+APP_VERSION;
  sub('progress/settings',d=>{settings={...DEF,...d};if(!(+settings.weeklyGoal>=30))settings.weeklyGoal=300;if(!Array.isArray(settings.planDays))settings.planDays=DEF.planDays;setLoaded=true;maybeOnboard()});
  sub('progress/career',d=>{career={...(d.skills||{})};cproof={...(d.proof||{})}});
  sub('progress/quiz',d=>{quiz={...d,cards:{...(d.cards||{})},days:{...(d.days||{})}};quizLoaded=true});
+ sub('progress/timer',d=>{studyT={start:d.start||null,stop:d.stop||null};renderTimer()});
  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('goals').onSnapshot(s=>{goals=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('writeups').onSnapshot(s=>{writeups=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
