@@ -159,6 +159,13 @@ details.more .two{margin-top:10px}
 .item{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 .item small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .item select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
+.item details{grid-column:1/-1}.item details .two{margin:8px 0}.due{color:var(--red);font-weight:600}
+.qtag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--heat);margin-left:8px}
+.score{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:14px;padding:2px 10px;border-radius:99px;background:var(--zone);color:var(--co);white-space:nowrap}
+.fb{display:grid;gap:8px;margin-top:12px}.fb p{margin:0}
+.story{border-top:1px solid var(--line);padding:10px 0}.story summary{cursor:pointer;font-weight:600}
+.tmr{position:sticky;top:8px;z-index:5;display:flex;gap:12px;align-items:center;padding:10px 16px}.tmr .num{font-size:22px}
+.exam{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .ideas{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .ideas button{border:1px dashed var(--line);background:none;border-radius:99px;padding:4px 12px;min-height:36px;font-size:13px;cursor:pointer;color:var(--mute)}
 .pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:12px;text-align:center;font-size:12px;color:var(--mute)}
@@ -291,6 +298,7 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
    </div>
    <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>This week</h2><span class="num" id="wkMin"></span></div><div class="bar" style="margin-top:12px;height:14px"><i id="wkBar"></i></div><p class="msg" id="wkTxt" style="margin:8px 0 0"></p></div>
    <div class="card lvmini" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="row" style="gap:10px"><span class="lvbig" id="hLvl">Level 1</span><span class="msg" id="hRank"></span></div><span class="msg num" id="hXp"></span></div><div class="bar" style="margin-top:8px"><i id="hBar"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><span class="msg" id="hToGo"></span><div class="next" id="hNext"></div></div></div>
+   <div class="card hide" id="fuCard" style="margin-top:16px"></div>
    <div class="card hide" id="installCard" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h3>Put Lab Log on your desktop</h3><p class="msg" style="margin:4px 0 0">Its own window and icon, same data, study reminders.</p></div><button class="btn" type="button" data-install>Install app</button></div></div>
   </section>
 
@@ -313,12 +321,21 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
   <section class="view" data-view="jobs">
    <p class="msg" style="margin:-8px 0 14px">Pentest roles come later. These three are the realistic first doors, ordered by how fast you can get in. Your Medicare and HIPAA background is a real edge. A role says "apply now" when 70% of its skills have proof.</p>
    <div class="roles" id="roles"></div>
-   <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Skills</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="writeups" aria-pressed="false">Writeups</button><button type="button" data-seg="apps" aria-pressed="false">Applications</button><button type="button" data-seg="career" aria-pressed="false">Career</button></div>
+   <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Skills</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="writeups" aria-pressed="false">Writeups</button><button type="button" data-seg="apps" aria-pressed="false">Applications</button><button type="button" data-seg="career" aria-pressed="false">Career</button><button type="button" data-seg="interview" aria-pressed="false">Interview</button></div>
    <div class="card" data-pane="skills"><p class="msg" style="margin:0 0 6px">Tick a skill and attach proof: a logged session, a writeup, a project or a link. Only skills with proof count toward readiness. +30 XP each.</p><div id="skills"></div></div>
    <div class="card hide" data-pane="folio"><form class="mini" id="pf"><input id="pTitle" placeholder="Project or writeup title" aria-label="Project title" required><input id="pLink" placeholder="https://github.com/… (optional)" aria-label="Project link"><button class="btn ghost" type="submit">Add project</button></form><div class="ideas" id="ideas"></div><div id="projects"></div></div>
    <div class="card hide" data-pane="apps"><div class="pipe" id="pipe"></div><form class="mini" id="af"><input id="aCo" placeholder="Company" aria-label="Company" required><input id="aRole" placeholder="Role, e.g. SOC Analyst I" aria-label="Role" required><input id="aLink" placeholder="Job link (optional)" aria-label="Job link"><button class="btn ghost" type="submit">Add application</button></form><div id="apps"></div></div>
    <div class="card hide" data-pane="writeups"><p class="msg" style="margin:0 0 12px">Turn a session or milestone into a short writeup: what you did, what you found, what you learned, what you'd improve. It starts filled from your notes (inside Claude, Claude can also draft it). Edit every line, publish it on GitHub, then paste the link here.</p>
     <form class="row" id="wuNew"><select id="wuSrc" aria-label="Write up from" style="flex:1 1 16em"></select><button class="btn" type="submit">Start a writeup</button></form><div id="wuList" style="margin-top:12px"></div></div>
+   <div class="stack hide" data-pane="interview" id="ivPane">
+    <div class="card tmr hide" id="ivTB"><span class="num" id="ivT"></span><span class="msg" id="ivTL" style="flex:1"></span><button class="link" type="button" id="ivTX">Stop</button></div>
+    <div class="card"><h3>Mock interview</h3><p class="msg" style="margin:6px 0 12px" id="ivMockTxt">5 questions for the role you pick. Say each answer out loud, then compare it with what interviewers listen for and grade yourself.</p>
+     <div class="row"><select id="ivRole" aria-label="Role to interview for" style="flex:1 1 15em"></select><button class="btn" type="button" id="ivMock">Start mock interview</button></div><p class="msg" id="ivMsg" style="margin:8px 0 0"></p><div id="ivHist"></div></div>
+    <div class="card"><h3>Practice question</h3><div id="ivQ" style="margin-top:8px"></div></div>
+    <div class="card"><h3>Your stories</h3><p class="msg" style="margin:6px 0 10px">Interviewers ask you to walk through your projects. Keep each story in a 90-second version and a 5-minute version, and tell it out loud against the timer.</p>
+     <div id="ivStories"></div><form class="row" id="sf" style="margin-top:12px"><input id="sTitle" list="sSrcL" placeholder="Story title, e.g. Python port scanner" aria-label="Story title" required style="flex:1"><datalist id="sSrcL"></datalist><button class="btn ghost" type="submit">Add story</button></form></div>
+    <p class="msg" id="ivProg" style="margin:0"></p>
+   </div>
    <div class="stack hide" data-pane="career">
     <div class="card jhero" id="jHero"></div>
     <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>Proof</h2><span class="msg">What a hiring manager can open</span></div><div id="jProof"></div><p class="msg" id="jSupport" style="margin:12px 0 0"></p></div>
@@ -353,7 +370,7 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
      <div id="pzOn" class="hide"><p id="pzTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="pzEnd" type="button">End pause now</button></div><span class="msg" id="pzMsg"></span></div>
     <div class="card"><h3>App</h3><p class="msg" style="margin:4px 0 12px" id="appTxt">Install Lab Log from the Claude desktop app for its own window and icon. Your data lives in your Claude account, so it never resets when you switch devices.</p><div class="row"><button class="btn hide" type="button" data-install>Install app</button><button class="btn ghost hide" id="notifBtn" type="button">Turn on study reminders</button><span class="msg" id="appMsg"></span></div></div>
     <div class="card"><h3>Back up your data</h3><p class="msg" style="margin:4px 0 12px">Download everything as one file. You can restore it here or in the web version of Lab Log.</p><div class="row"><button class="btn ghost" id="bkBtn" type="button">Download backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="rsIn" type="file" accept=".json,application/json" hidden></label><span class="msg" id="bkMsg"></span></div></div>
-    <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, writeup, application and quiz score. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
+    <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, writeup, application, quiz score and interview story. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
    </div>
   </section>
  </main>
@@ -362,6 +379,7 @@ body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <button class="fab" type="button" data-open="log" aria-label="Log a session"><svg><use href="#i-plus"/></svg></button>
 
+<div class="ov" id="exOv" role="dialog" aria-modal="true" aria-labelledby="exH"><div class="sheet"><header><h2 id="exH">Oral exam</h2><span class="row" style="gap:12px"><span class="num msg" id="exT"></span><button class="x" type="button" data-ex="close" aria-label="Close">×</button></span></header><div id="exBody"></div></div></div>
 <div class="ov" id="logOv" role="dialog" aria-modal="true" aria-labelledby="logH"><div class="sheet">
  <div id="logBody"><header><h2 id="logH">Log a session</h2><button class="x" type="button" data-close aria-label="Close">×</button></header>
  <form class="qf" id="f" autocomplete="off">
@@ -424,7 +442,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.7.0';
+const APP_VERSION='3.8.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -441,9 +459,65 @@ const MS_KW={"p1":"linux priv","p2":"windows priv","p3":"active directory (enum|
 const IDEAS=["Lab Log study platform (this app, public repo)", "Python port scanner or log parser", "HIPAA security risk assessment with risk register", "Home SOC lab investigation (Wazuh)", "AI-assisted investigations: where the AI was wrong", "AssuroFlow security review", "5 box or lab writeups", "Full practice pentest report"];
 const GOAL_SUGG=[{"t": "CompTIA Security+", "why": "The one cert that works as an HR filter: listed in roughly 70% of entry-level SOC postings. Worth it if SOC is the target; the two healthcare GRC postings checked listed no cert.", "when": "Phase 3"}, {"t": "A hands-on blue team cert (HTB CDSA, BTL1, THM SAL1 or Microsoft SC-200)", "why": "Practical proof for SOC roles. Pick one at most.", "when": "Phase 3"}, {"t": "A hands-on pentest cert (HTB CPTS or OSCP)", "why": "CPTS fits the HTB subscription; OSCP is the one hiring leads name most. Only after phase 4.", "when": "Phase 5"}];
 const PST=['Idea','In progress','Done'],AST=['Saved','Applied','Interview','Offer','Rejected'];
+const appliedOf=a=>a.applied||(a.status!=='Saved'?a.date:'');
+const fuDue=a=>!!a.followUp&&a.followUp<=ymd(new Date())&&a.status!=='Offer'&&a.status!=='Rejected';
+const IQ=[['about','Tell me about yourself and why you want to work in security.','60 to 90 seconds: your healthcare background, why security, what you are building and studying now, and the role you want next. End on why this job.'],
+ ['url','Walk me through what happens when you type a URL into a browser and press Enter.','DNS lookup, TCP (and TLS) handshake, the HTTP request and response, rendering. Bonus: where an attacker could interfere.'],
+ ['tcp','Explain the TCP three-way handshake. What does a SYN scan do with it?','SYN, SYN-ACK, ACK. A SYN scan sends SYN and reads the reply: SYN-ACK open, RST closed, nothing filtered. It never completes the handshake.'],
+ ['udp','What is the difference between TCP and UDP? Name a protocol that uses each.','Connection and delivery guarantees versus speed. TCP: HTTP, SSH. UDP: DNS, DHCP. Why that is harder to scan.'],
+ ['dns','How does DNS work, and how can attackers abuse it?','Resolver, root, TLD, authoritative server, caching. Abuse: spoofing or poisoning, tunnelling data out, lookalike domains for phishing.'],
+ ['authz','What is the difference between authentication and authorization?','Who you are versus what you may do. One example of each going wrong, such as a broken access control bug.'],
+ ['cia','Explain the CIA triad with a healthcare example.','Confidentiality, integrity, availability, each tied to patient data or a hospital system. Your Medicare background makes this concrete.'],
+ ['risk','What is the difference between a vulnerability, a threat and a risk?','Weakness, something that could exploit it, and likelihood times impact. A quick example shows you can prioritise.'],
+ ['phish','A user reports a suspicious email. Walk me through how you investigate it.','Headers and sender, links and attachments in a safe way, who else got it, block and remove, tell the user, document it.'],
+ ['logins','You see 500 failed logins on one account in five minutes. What do you do?','Brute force or spraying? Source IPs, any success after the failures, lock or reset, check other accounts, escalate, write it up.'],
+ ['linux','Which Linux commands would you use to see who is logged in and what is running?','who or w, last, ps aux, top, ss -tulpn, plus where the logs live. Explain why each one matters.'],
+ ['lp','What is least privilege, and where have you applied it?','Only the access needed, for only as long as needed. A real example from your job, your lab or a project.'],
+ ['owasp','Pick one OWASP Top 10 category and explain how you would test for it.','A clear definition, one concrete test, what a finding looks like, and the fix. Depth on one beats a list of ten.'],
+ ['hipaa','What does the HIPAA Security Rule require, in plain words?','Administrative, physical and technical safeguards for electronic patient data, based on a risk analysis. Name a few safeguards.'],
+ ['explain','How would you explain a critical finding to a non-technical manager?','Business impact first, likelihood, what to do and by when, no jargon. Show that you can translate.'],
+ ['stuck','Tell me about a time you got stuck on a technical problem. What did you do?','A real example: what you tried, how you narrowed it down, when you asked for help, and what you do differently now.'],
+ ['mistake','Tell me about a mistake you made and what you changed afterwards.','Own it plainly, the impact, the fix, and the habit you built. Interviewers want honesty and learning.'],
+ ['news','How do you keep up with security news and new techniques?','Name specific sources and one recent thing you learned from them, and how you tried it in a lab.'],
+ ['ai','An AI assistant says an alert is benign. How do you check its work?','Look at the raw evidence yourself, check what it may have missed, and document the decision. Trust but verify.'],
+ ['project','Walk me through a project you built. What would you do differently?','Problem, your decisions, one thing that went wrong, the result, and a specific improvement. Use one of your stories.']];
+const IV_ROLES=[...ROLES.map(r=>[r.id,r.t]),['pentest','Junior penetration tester']];
+/* Without Claude (the public web version) mocks draw from IQ and exams from EXAM_Q, and you grade yourself. */
+const IV_TECH={grc:['hipaa','risk','cia','lp'],soc:['phish','logins','ai','dns'],vuln:['owasp','risk','tcp','url'],pentest:['tcp','linux','owasp','url']};
+const EXAM_Q={ph1:[['Without notes: how would you find every file under /etc changed in the last day, and hide the permission errors?','find with -mtime -1, redirecting stderr with 2>/dev/null, and piping to less or wc. Explain each part.'],
+  ['Read the permissions "-rwxr-x---" out loud. How would you change them so only the owner can read and write?','Owner, group and others; r, w and x; chmod 600 or u=rw,go=; chown for ownership.'],
+  ['Walk me through what happens when you load a URL, step by step.','DNS, the TCP and TLS handshakes, the HTTP request and response with status codes, cookies, then rendering.'],
+  ['What is the difference between a cookie and a session, and why do attackers want session cookies?','The server keeps the session state, the cookie carries its id. A stolen session cookie skips the login. HttpOnly and Secure flags.'],
+  ['Show me one of your two public repos. What does it do, and what would you improve?','A clear README, why you built it, one design decision, and a specific improvement.']],
+ ph2:[['Walk me through your HIPAA risk assessment: the scope, how you scored the risks, and the top finding.','Assets with patient data, threats and vulnerabilities, likelihood times impact, a risk register, and a recommendation for the top risk.'],
+  ['How does a risk analysis work under the HIPAA Security Rule, and where does NIST CSF 2.0 fit?','Required and ongoing; administrative, physical and technical safeguards; CSF functions (Govern, Identify, Protect, Detect, Respond, Recover) as the structure.'],
+  ['Walk me through your home SOC lab investigation: the attack, how it showed up in the SIEM, and your conclusion.','Timeline, the log sources and queries, false leads, the decision, and what detection you would add.'],
+  ['An alert fires for an encoded PowerShell command on a workstation. How do you triage it?','Decode it, check the parent process and user, network connections, other hosts, contain if malicious, and document.'],
+  ['Your scanner reports 40 findings. How do you decide what to fix first, and how do you explain it?','Severity plus exploitability and exposure, asset value, false positives checked, quick wins, in business language.']],
+ ph3:[['Pick one OWASP Top 10 issue, explain it, and tell me how you found it in a lab.','Root cause, how you tested it, the impact, and the fix. Specific beats general.'],
+  ['How do you use Burp Suite to intercept and change a request? What did you find with it?','Proxy setup, intercept, Repeater, and a concrete result from your own testing.'],
+  ['Walk me through your AssuroFlow security review: your top finding and the fix.','Scope, method, the finding with evidence, its risk, and the fix you recommended.'],
+  ['Tell me about yourself in 90 seconds, for the role you are applying to now.','Background, why security, proof pieces, why this role. Under two minutes.'],
+  ['How do you tailor an application to a specific job posting?','Match their keywords to real proof, pick the right project, a short note on why them.']],
+ ph4:[['Walk me through your enumeration methodology from the first scan.','Full port scan, service versions, per-service checks, web content discovery, notes as you go, and when you change direction.'],
+  ['You have a low-privilege shell on Linux. What do you check for privilege escalation, in order?','sudo -l, SUID files, cron jobs, writable paths, credentials in files, kernel version, running services.'],
+  ['Same question on Windows: what do you check first?','whoami /priv and token privileges, services and unquoted paths, scheduled tasks, stored credentials, patch level.'],
+  ['Explain one Active Directory attack, such as Kerberoasting, and what it needs to work.','The prerequisite (any domain user), how it works, the offline cracking, the impact, and the defence.'],
+  ['Walk me through a box you rooted solo: the foothold, the privilege escalation, and what you would do differently.','A clear sequence, why each step, a dead end you hit, and the lesson.']],
+ ph5:[['What sections go into a pentest report, and who reads each one?','Executive summary for leaders, scope and method, findings with evidence and risk, remediation, appendices for the technical team.'],
+  ['How do you rate the severity of a finding and write the remediation?','CVSS or a risk matrix adjusted to context, clear reproduction steps, and a specific, prioritised fix.'],
+  ['What do you agree with a client before a test starts?','Scope, rules of engagement, testing windows, contacts, written authorisation, and how to handle critical findings.'],
+  ['Walk me through a multi-machine lab end to end. How did you pivot?','Initial access, enumeration from inside, the pivot technique, credential reuse, and the path to the goal.'],
+  ['Tell me about your real-world finding: how you found it, confirmed it and disclosed it.','Authorisation, a careful proof without harm, clear disclosure, and what you learned.']]};
+const pickN=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
+function bankMock(roleId){const iq=id=>{const q=IQ.find(x=>x[0]===id);return {q:q[1],kind:'',listen:q[2]}},st=(iv.stories||[]).filter(s=>s.title);
+ return [{...iq('about'),kind:'opener'},...pickN(IV_TECH[roleId]||IV_TECH.soc,2).map(id=>({...iq(id),kind:'technical'})),
+  st.length?{q:`Walk me through "${pickN(st,1)[0].title}". What did you do yourself, and what would you change?`,kind:'project',listen:'Your own decisions, one concrete technical detail, a problem you hit, and the result.'}:{...iq('project'),kind:'project'},
+  {...iq(pickN(['stuck','mistake','explain','news'],1)[0]),kind:'behavioral'}]}
 const DEF={weeklyGoal:300,planDays:[2,3,4,5,6],focus:'Linux Fundamentals',slot:'06:15',onboarded:false,cue:'',backup:'',pauses:[]};
 const BACKDATE_FROM='2026-12-09';// sessions created from this day on get streak credit only if dated at most 2 days back; older entries keep theirs
 let db=null,entries=[],done={},counts={},settings={...DEF},career={},cproof={},rproof={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],writeups=[],desk=null,sample=null,localMode=false;
+let iv={qs:{},days:{},stories:[],mocks:[]},exams={};
 let canWrite=true,loaded=false,setLoaded=false,selMin=45,editId=null,prevL=0,prevB=null,view='home';
 let mem={};try{mem=JSON.parse(localStorage.getItem('lablog.quick')||'{}')}catch(e){}
 if(MINS.includes(+mem.min))selMin=+mem.min;
@@ -491,7 +565,14 @@ const msShort=m=>{const x=m.label.replace(/^Project: /,'').split(/[:.,(]/)[0].tr
 const hrs=m=>{const h=m/60;return (h<10?String(+h.toFixed(1)):Math.round(h))+' h'};
 const msCount=m=>m.source==='log'?autoCount(m.id):m.source==='applications'?apps.filter(a=>a.status!=='Saved').length:(+counts[m.id]||0)+wuCount(m.id);
 const msDone=m=>m.target?msCount(m)>=m.target:!!done[m.id];
-const questsFor=k=>[entries.some(e=>e.date===k),entries.some(e=>e.date===k&&e.learned),(+quiz.days?.[k]||0)>0];
+/* The third daily quest changes every Monday. Weeks before ROT0 always used the quiz, so past quest clears keep their XP. */
+const ROT0='2026-12-07',QROT=['quiz','interview','quiz','lab','quiz','next'];
+const QPOOL={quiz:{t:'Do your recall',get d(){const n=dueCards().length;return n?n+' card'+(n>1?'s':'')+' due. A few minutes in the Quiz tab.':'Nothing due. Answer a harder question.'},go:'#quiz',ok:k=>(+quiz.days?.[k]||0)>0},
+ interview:{t:'Answer one interview question out loud',d:'Jobs → Interview. Two minutes.',go:'#jobs',seg:'interview',ok:k=>(+iv.days?.[k]||0)>0},
+ lab:{t:'Get hands-on: a lab, box or CTF',d:'Log it with the type "Lab / box / CTF". Any progress counts.',go:'log',ok:k=>entries.some(e=>e.date===k&&isLab(e)),body:isLab},
+ next:{t:'Write down your next step',d:'After you log, answer "First thing next session?" so the next one starts fast.',go:'log',ok:k=>entries.some(e=>e.date===k&&e.stuck),body:e=>!!e.stuck}};
+const weekQuest=k=>{const w=Math.round((monday(parse(k))-parse(ROT0))/6048e5);return QPOOL[w<0?'quiz':QROT[w%QROT.length]]};
+const questsFor=k=>[entries.some(e=>e.date===k),entries.some(e=>e.date===k&&e.learned),weekQuest(k).ok(k)];
 function totalXP(){let clears=0;for(const k of new Set(entries.map(e=>e.date)))if(questsFor(k).every(Boolean))clears++;
  return entries.reduce((s,e)=>s+xpOf(e),0)+MS.filter(msDone).length*100+Object.values(quiz.cards||{}).reduce((s,c)=>s+5*(+c.ok||0),0)
   +projects.filter(p=>p.status==='Done').length*150+apps.filter(a=>a.status!=='Saved').length*25+Object.values(career).filter(Boolean).length*30+clears*25+goals.filter(g=>g.status==='Done').length*200}
@@ -568,8 +649,8 @@ function render(){
  for(let i=0;i<7;i++){const d=addDays(wk,i),kk=ymd(d),m=bd[kk]||0,pl=P.has(d.getDay()),frz=st.frzDays.has(kk);
   const pzd=paused(kk);ds+=`<button type="button" class="dot${pl&&!pzd?' plan':''}${m?' hit':''}${frz?' frz':''}${pzd&&!m?' pz':''}${st.repDays.has(kk)?' rep':''}${pl&&!m&&!frz&&!pzd&&kk<tk&&kk>startK?' miss':''}${kk===tk?' now':''}" data-go="me" title="${DN[d.getDay()]}: ${m} min${pzd?' (paused)':st.repDays.has(kk)?' (streak repaired)':pl?'':' (rest day)'}"><i></i>${DN[d.getDay()]}</button>`}
  $('dots').innerHTML=ds;
- const qs=questsFor(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],['Do your recall',(()=>{const n=dueCards().length;return n?n+' card'+(n>1?'s':'')+' due. A few minutes in the Quiz tab.':'Nothing due. Answer a harder question.'})(),'quiz']];
- $('quests').innerHTML=QN.map((q,i)=>`<div class="quest${qs[i]?' ok':''}"><span class="ck">${qs[i]?'✓':''}</span><div><b>${q[0]}</b><small>${q[1]}</small></div>${qs[i]?'':q[2]==='quiz'?'<a class="link" href="#quiz">Go</a>':'<button class="link" type="button" data-open="log">Go</button>'}</div>`).join('');
+ const qs=questsFor(tk),wq=weekQuest(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],[wq.t,wq.d,wq.go,wq.seg]];
+ $('quests').innerHTML=QN.map((q,i)=>`<div class="quest${qs[i]?' ok':''}"><span class="ck">${qs[i]?'✓':''}</span><div><b>${esc(q[0])}</b>${i===2?'<span class="qtag">This week</span>':''}<small>${esc(q[1])}</small></div>${qs[i]?'':q[2]==='log'?'<button class="link" type="button" data-open="log">Go</button>':`<a class="link" href="${q[2]}"${q[3]?` data-seg-go="${q[3]}"`:''}>Go</a>`}</div>`).join('');
  $('qBonus').textContent=qs.every(Boolean)?'All clear: +25 XP':qs.filter(Boolean).length+'/3 · all 3 = +25 XP';
  const mm=msMins(),cm=nowMs(),cp=cm&&phaseOf(cm.id);
  $('nowMs').innerHTML=!cm?'<div class="k">Roadmap</div><h2>Every phase is complete.</h2><p class="msg">Pick a specialism and keep going.</p>':(()=>{const n=cp.m.filter(msDone).length;
@@ -582,6 +663,8 @@ function render(){
  const got=BADGES.map(b=>!!b[2](S)),ni=got.indexOf(false);
  $('hNext').innerHTML=ni<0?'<span class="msg">Every badge unlocked.</span>':`${shield(false)}<div><b>Next badge: ${esc(BADGES[ni][0])}</b><div class="msg">${esc(BADGES[ni][1])}</div></div>`;
  const pct=Math.min(100,Math.round(week/goal*100));$('wkMin').textContent=week+' / '+goal+' min';$('wkBar').style.width=pct+'%';
+ const fu=apps.filter(fuDue);$('fuCard').classList.toggle('hide',!fu.length);
+ $('fuCard').innerHTML=fu.length?`<div class="row" style="justify-content:space-between"><div><h3>Follow up today</h3><p class="msg" style="margin:4px 0 0">${esc(fu.map(a=>a.company+' ('+a.role+')').join(', '))}</p></div><a class="btn ghost" href="#jobs" data-seg-go="apps">Open applications</a></div>`:'';
  $('wkTxt').textContent=week>=goal?'Weekly goal met. Anything more is bonus.':'About '+Math.ceil((goal-week)/45)+' more 45-minute sessions to hit your goal.';
  renderQuiz();renderPath();renderJobs();renderWu();renderMe(S,got);renderJourney(S,got);
  if(loaded&&prevB)got.forEach((g,i)=>{if(g&&!prevB[i])toast('Badge unlocked: '+BADGES[i][0])});if(loaded)prevB=got;
@@ -642,8 +725,10 @@ function renderPath(){
   return `<label class="ms${ok?' done':''}"><input type="checkbox" data-ms="${m.id}" ${ok?'checked':''} ${canWrite?'':'disabled'}>${body}</label>`}).join('');
   const fin=n===p.m.length,cur=!fin&&!curSet;if(cur)curSet=true;const isOpen=first?cur:open.has(String(pi))||cur;
   return `<details class="card phase${cur?' cur':''}${fin?' fin':''}" data-i="${pi}" ${isOpen?'open':''}><summary><span class="no">${fin?'✓':pi+1}</span><div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}${cur?' · you are here':''}</div><div class="msg num" style="font-size:12px">Weeks ${esc(p.weeks)}${p.hours?' · ~'+p.hours+' h':''}</div></div><span class="num msg">${n}/${p.m.length}</span></summary>
-   <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/p.m.length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div></details>`}).join('');
+   <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/p.m.length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div>${examRow(p,pi)}</details>`}).join('');
 }
+function examRow(p,pi){const x=exams[p.id]||{},last=(x.attempts||[]).slice(-1)[0];
+ return `<div class="row exam"><button class="btn ghost" type="button" data-exam="${pi}">${x.passed?'Retake the oral exam':'Take the oral exam'}</button><span class="msg" style="flex:1">${x.passed?'Passed on '+esc(x.passed)+'.':last?`Last try ${last.ok} of ${last.n}. Pass with 4 of 5.`:(sample?'Claude asks':'Answer')+' 5 questions on the exit test above. Pass with 4 of 5 answers at 3/5 or better.'}</span></div>`}
 function renderJobs(){
  $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id),c=roleClaimed(r.id),gap=roleSk(r.id).filter(k=>career[k[0]]&&!skProven(k[0])).length;return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px;display:flex"><i style="width:${p}%"></i><i class="claim" style="width:${c-p}%"></i></div><div class="msg" style="margin-top:6px;font-size:13px">${gap?gap+' ticked skill'+(gap>1?'s need':' needs')+' proof to count':'Counts skills with proof'}</div></div>`}).join('');
  $('skills').innerHTML=SKILLS.map(([id,l,r])=>{const on=!!career[id],from=skFrom(id);return `<label class="ms${on?' done':''}"><input type="checkbox" data-sk="${id}" ${on?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${esc(l)}${on?pfLine('sk',id,cproof,{need:1,rm:1}):from?`<span class="pf"><span class="need">Suggested:</span> you finished "${esc(from.label)}". Tick it and add proof.</span>`:''}</span><small>${r.length===3?'all roles':r.map(x=>x.toUpperCase()).join(' · ')}</small></label>`}).join('');
@@ -653,7 +738,13 @@ function renderJobs(){
  const lk=(u,t)=>u&&/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
  $('projects').innerHTML=projects.length?projects.map(p=>`<div class="item"><b>${lk(p.link,p.title)}</b>${sel(PST,p.status,'data-ps',p.id)}<small>${p.status==='Done'?'Shipped · put it on your resume':'Ship it for +150 XP'} · <button class="link del" data-pd="${esc(p.id)}" type="button">Remove</button></small></div>`).join(''):'<div class="empty">No projects yet. Tap an idea above.</div>';
  $('pipe').innerHTML=AST.map(s=>`<div><b>${apps.filter(a=>a.status===s).length}</b>${s}</div>`).join('');
- $('apps').innerHTML=apps.length?apps.map(a=>`<div class="item"><b>${lk(a.link,a.company)}</b>${sel(AST,a.status,'data-as',a.id)}<small>${esc(a.role)} · ${esc(a.date)} · <button class="link del" data-ad="${esc(a.id)}" type="button">Remove</button></small></div>`).join(''):'<div class="empty">Nothing yet. Save roles you want, even before you are ready.</div>';
+ const ae=document.activeElement;if(!(ae&&$('apps').contains(ae)&&ae.matches('input,textarea'))){const aOpen=new Set($$('#apps details[open]').map(d=>d.dataset.a));
+ $('apps').innerHTML=apps.length?apps.map(a=>{const ap=appliedOf(a),due=fuDue(a),id=esc(a.id),fu=a.followUp&&a.status!=='Offer'&&a.status!=='Rejected';
+  return `<div class="item"><b>${lk(a.link,a.company)}</b>${sel(AST,a.status,'data-as',a.id)}<small>${esc(a.role)} · ${ap?'applied '+esc(ap):'saved '+esc(String(a.createdAt||a.date).slice(0,10))}${fu?` · <span class="${due?'due':''}">follow up ${esc(a.followUp)}${due?' (due)':''}</span>`:''}${a.notes?' · has notes':''} · <button class="link del" data-ad="${id}" type="button">Remove</button></small>
+  <details data-a="${id}" ${aOpen.has(a.id)?'open':''}><summary class="link">Dates and notes</summary><div class="two"><div><label for="aAp-${id}">Applied on</label><input id="aAp-${id}" type="date" data-af="applied" value="${esc(ap)}"></div><div><label for="aFu-${id}">Follow up on</label><input id="aFu-${id}" type="date" data-af="followUp" value="${esc(a.followUp||'')}"></div>
+   <div style="grid-column:1/-1"><label for="aN-${id}">Notes</label><textarea id="aN-${id}" data-af="notes" placeholder="Contact, salary range, what they asked, next step">${esc(a.notes||'')}</textarea></div></div>
+   <div class="row"><button class="btn ghost" type="button" data-asave="${id}">Save</button>${fu?`<button class="link" type="button" data-afu="${id}">Followed up: remind me in a week</button>`:''}</div></details></div>`}).join(''):'<div class="empty">Nothing yet. Save roles you want, even before you are ready.</div>'}
+ renderInterview();
 }
 function renderMe(S,got){
  $('bdgSub').textContent=got.filter(Boolean).length+' of '+BADGES.length+' unlocked';
@@ -732,11 +823,11 @@ $('f').addEventListener('submit',async ev=>{
 });
 function showWin(body,before,ref){winRef=ref;winDoc=body;
  const tk=ymd(new Date()),isToday=body.date===tk,newStreak=isToday&&!before.bd[tk]?before.st.cur+1:before.st.cur,fixed=isToday&&before.st.crack&&!before.bd[tk];
- const q=questsFor(tk);q[0]=q[0]||isToday;q[1]=q[1]||(isToday&&!!body.learned);const left=q.filter(x=>!x).length;
+ const q=questsFor(tk),wq=weekQuest(tk);q[0]=q[0]||isToday;q[1]=q[1]||(isToday&&!!body.learned);if(wq.body)q[2]=q[2]||(isToday&&wq.body(body));const left=q.filter(x=>!x).length;
  const line=body.minutes<=15?'Never zero. A short day still counts.':body.minutes>=90?'Big session. That is how levels happen.':'Solid work. Same time next study day.';
  $('winBody').innerHTML=`<div class="xp">+${xpOf(body)} XP</div><h2>${esc(line)}</h2><p class="msg">${isToday?`${fixed?'Streak repaired':'Streak'}: <b>${newStreak}</b> day${newStreak===1?'':'s'}`:'Logged for '+esc(body.date)+(credited(body)?'':'. Sessions dated more than 2 days back don\'t count toward the streak')}${left?` · ${left} daily quest${left>1?'s':''} left`:' · All daily quests cleared, +25 XP'}</p>
   <div class="nextq"><label for="wNext">First thing next session? <span class="msg">Optional</span></label><div class="row"><input id="wNext" value="${esc(body.stuck)}" placeholder="e.g. Finish the permissions section" autocomplete="off"><button class="btn ghost" type="button" id="wNextBtn">Save</button></div><div class="msg" id="wNextMsg" aria-live="polite"></div></div>
-  <div class="row" style="justify-content:center;margin-top:16px">${!q[2]?'<a class="btn" href="#quiz" data-close>Do a quiz card</a>':''}<button class="btn ghost" type="button" data-close>Done</button></div>`;
+  <div class="row" style="justify-content:center;margin-top:16px">${!q[2]&&wq.go!=='log'?`<a class="btn" href="${wq.go}" data-close${wq.seg?` data-seg-go="${wq.seg}"`:''}>${esc(wq.t)}</a>`:''}<button class="btn ghost" type="button" data-close>Done</button></div>`;
  $('logBody').classList.add('hide');$('winBody').classList.remove('hide');
 }
 let winRef=null,winDoc=null;
@@ -852,7 +943,13 @@ $('projects').addEventListener('change',ev=>{const id=ev.target.dataset?.ps,p=pr
 $('projects').addEventListener('click',ev=>{const b=ev.target.closest('[data-pd]');if(b&&db)db.doc('projects/'+b.dataset.pd).delete().catch(()=>{})});
 $('af').addEventListener('submit',ev=>{ev.preventDefault();if(!db)return;const c=$('aCo').value.trim(),r=$('aRole').value.trim();if(!c||!r)return;
  db.collection('apps').doc().set({company:c,role:r,link:$('aLink').value.trim(),status:'Saved',date:ymd(new Date()),createdAt:new Date().toISOString()}).catch(()=>toast('Could not save'));$('af').reset()});
-$('apps').addEventListener('change',ev=>{const id=ev.target.dataset?.as,a=apps.find(x=>x.id===id);if(a&&db){db.doc('apps/'+id).set({...strip(a),status:ev.target.value,date:ymd(new Date())}).catch(()=>{});if(ev.target.value==='Applied')toast('Shot taken. +25 XP')}});
+$('apps').addEventListener('change',ev=>{const id=ev.target.dataset?.as,a=apps.find(x=>x.id===id);if(a&&db){const st=ev.target.value,tk=ymd(new Date()),nx={...strip(a),status:st,date:tk};
+ if(st!=='Saved'&&!nx.applied)nx.applied=appliedOf(a)||tk;if(st==='Applied'&&!nx.followUp)nx.followUp=ymd(addDays(new Date(),7));
+ db.doc('apps/'+id).set(nx).catch(()=>{});if(st==='Applied')toast('Shot taken. +25 XP · follow-up set for '+nx.followUp)}});
+$('apps').addEventListener('click',ev=>{const sv=ev.target.closest('[data-asave]'),fb=ev.target.closest('[data-afu]'),b=sv||fb;if(!b||!db)return;const id=b.dataset.asave||b.dataset.afu,a=apps.find(x=>x.id===id);if(!a)return;
+ const box=b.closest('details'),v=f=>box.querySelector(`[data-af="${f}"]`).value.trim(),tk=ymd(new Date()),nx={...strip(a),applied:v('applied'),followUp:v('followUp'),notes:v('notes')};
+ if(fb){nx.followUp=ymd(addDays(new Date(),7));nx.notes=(nx.notes?nx.notes+'\n':'')+'Followed up '+tk}
+ b.focus();db.doc('apps/'+id).set(nx).then(()=>toast(fb?'Next follow-up: '+nx.followUp:'Saved')).catch(()=>toast('Could not save'))});
 $('apps').addEventListener('click',ev=>{const b=ev.target.closest('[data-ad]');if(b&&db)db.doc('apps/'+b.dataset.ad).delete().catch(()=>{})});
 
 $('gf').addEventListener('submit',ev=>{ev.preventDefault();if(!db)return;const t=$('gTitle').value.trim();if(!t)return;
@@ -939,6 +1036,126 @@ document.addEventListener('click',ev=>{const t=ev.target;let b;
  if((b=t.closest('[data-wu-x]'))&&db){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete'},3000);return}
   db.doc('writeups/'+b.dataset.wuX).delete().catch(()=>toast('Could not delete'))}});
 
+/* ---------- interview prep, oral exams ---------- */
+let ivBusy=Promise.resolve(),exBusy=Promise.resolve(),ivCur=null,ivSkip=new Set(),ivFb=null,oral=null,exFocus=null,tmr=null;
+const saveIv=()=>{const snap=JSON.parse(JSON.stringify(iv));ivBusy=ivBusy.then(()=>db&&db.doc('progress/interview').set(snap)).catch(()=>toast('Could not save'))};
+const saveEx=()=>{const snap=JSON.parse(JSON.stringify(exams));exBusy=exBusy.then(()=>db&&db.doc('progress/exams').set(snap)).catch(()=>toast('Could not save'))};
+const ivDay=()=>{const tk=ymd(new Date());iv={...iv,days:{...iv.days,[tk]:(+iv.days?.[tk]||0)+1}}};
+const aiErr=e=>e?.code==='rate_limited'?'Too many asks. Try again in a minute.':e?.code==='not_granted'?'Claude access was declined.':'Claude did not answer. Try again.';
+const noteLines=list=>list.filter(e=>e.learned).slice(0,15).map(e=>`- ${e.date} · ${e.title}: ${e.learned}`).join('\n')||'(no notes yet)';
+const WHO='The candidate is a career changer from healthcare (Medicare) operations who is studying cybersecurity on their own, aiming at a first security job and later penetration testing.';
+const fbHtml=g=>`<div class="fb"><div><span class="score">${g.score}/5</span></div>${g.good?`<p><b>What worked:</b> ${esc(g.good)}</p>`:''}${g.missing?`<p><b>Add or fix:</b> ${esc(g.missing)}</p>`:''}${g.better?`<details><summary class="link">A stronger answer</summary><div class="a" style="margin-top:8px">${esc(g.better)}</div></details>`:''}</div>`;
+function timer(sec,el,label){clearInterval(tmr);const end=Date.now()+sec*1e3,box=el.closest('.tmr');if(box)box.classList.remove('hide');if(label&&$('ivTL'))$('ivTL').textContent=label;
+ const f=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1e3));el.textContent=Math.floor(s/60)+':'+pad(s%60);if(!s){clearInterval(tmr);el.textContent='Time';toast('Time is up')}};f();tmr=setInterval(f,250)}
+const stopTimer=()=>{clearInterval(tmr);$('ivTB').classList.add('hide');$('exT').textContent=''};
+async function grade(kind,ctx,q,listen,ans){
+ const who=kind==='exam'?`You are examining a self-taught beginner at the end of the "${ctx.t}" phase of their cybersecurity roadmap. The phase exit test is: "${ctx.exit}".`:`You are a friendly but honest interviewer hiring for an entry-level ${ctx.role} role. ${WHO}`;
+ const r=await sample.json(`${who}\nQuestion: "${q}"\n${listen?'A good answer covers: '+listen+'\n':''}The candidate said their answer out loud, then typed these key points:\n"""${ans}"""\nGrade it the way a fair senior colleague would. Judge the substance, not the typing or spelling. Reply with JSON only: {"score": integer 1-5 (3 means acceptable for an entry-level candidate), "good": string (what worked, one or two sentences), "missing": string (the single most important thing to add or fix), "better": string (an outline of a stronger answer, under 90 words)}`,{modelTier:'default',cache:false});
+ const o=r&&typeof r==='object'?r:{};return {score:Math.max(1,Math.min(5,Math.round(+o.score)||1)),good:String(o.good||''),missing:String(o.missing||''),better:String(o.better||'')}}
+function ivPick(){const Q=iv.qs||{};let c=IQ.filter(q=>!ivSkip.has(q[0]));if(!c.length){ivSkip.clear();c=IQ}
+ ivCur=[...c].sort((a,b)=>(+Q[a[0]]?.n||0)-(+Q[b[0]]?.n||0)||String(Q[a[0]]?.last||'').localeCompare(String(Q[b[0]]?.last||'')))[0][0];ivFb=null}
+const ivCounts=()=>{const said=IQ.filter(q=>+iv.qs?.[q[0]]?.n>0).length,mock=(iv.mocks||[]).reduce((s,m)=>s+(+m.n||0),0);
+ return {said,q:said+mock,ready:(iv.stories||[]).filter(s=>String(s.short||'').trim()&&String(s.long||'').trim()).length}};
+function renderInterview(){
+ $('ivMockTxt').textContent=sample?'Claude plays the interviewer for the role you pick: 5 questions built from your projects, stories and notes, with feedback after each answer. Say each answer out loud, then type the key points.':'5 questions for the role you pick. Say each answer out loud, then compare it with what interviewers listen for and grade yourself.';
+ if(!$('ivRole').options.length)$('ivRole').innerHTML=IV_ROLES.map(r=>`<option value="${r[0]}">${esc(r[1])}</option>`).join('');
+ const C=ivCounts(),h4=MS.find(m=>m.id==='h4');
+ $('ivProg').innerHTML=`Roadmap milestone "Interview prep": <b class="num">${Math.min(C.q,20)}/20</b> questions answered out loud, <b class="num">${Math.min(C.ready,3)}/3</b> stories ready in both lengths.${h4&&msDone(h4)?' Done.':C.q>=20&&C.ready>=3&&canWrite?' <button class="link" type="button" id="ivTick">Tick the milestone</button>':''}`;
+ const M=(iv.mocks||[]).slice(-3).reverse();$('ivHist').innerHTML=M.length?`<p class="msg" style="margin:10px 0 0">Recent: ${M.map(m=>`${esc(m.date)} · ${esc(m.role)} · <span class="num">${(+m.avg).toFixed(1)}/5</span>`).join(' &nbsp;|&nbsp; ')}</p>`:'';
+ const ae=document.activeElement,typing=ae&&ae.matches('input,textarea');
+ if(!(typing&&$('ivQ').contains(ae))){if(!ivCur)ivPick();const q=IQ.find(x=>x[0]===ivCur),st=iv.qs?.[ivCur];
+  $('ivQ').innerHTML=`<div class="msg">${st?.n?'Answered '+st.n+'× · last '+esc(st.last):'New question'} · ${C.said} of ${IQ.length} common questions done</div>
+   <div class="fc" style="min-height:0;margin:8px 0"><div class="q">${esc(q[1])}</div></div>
+   <details><summary class="link">What they listen for</summary><div class="a" style="margin-top:8px">${esc(q[2])}</div></details>
+   ${sample&&!(ivFb&&ivFb.id===ivCur)?'<textarea id="ivA" style="margin-top:12px" placeholder="Optional: type the key points you said and Claude gives feedback"></textarea>':''}
+   ${ivFb&&ivFb.id===ivCur?ivFb.html:''}
+   <div class="row" style="margin-top:12px">${ivFb&&ivFb.id===ivCur?'':`<button class="btn" type="button" data-iq="said">I said it out loud</button>${sample?'<button class="btn ghost" type="button" data-iq="fb">Get feedback</button>':''}`}<button class="btn ghost" type="button" data-iq="next">Next question</button><button class="link" type="button" data-iq="t90">90-second timer</button></div><p class="msg" id="ivQMsg" style="margin:6px 0 0"></p>`}
+ if(!(typing&&$('ivStories').contains(ae))){const open=new Set($$('#ivStories details[open]').map(d=>d.dataset.st));if(ivStories.open){open.add(ivStories.open);ivStories.open=null}
+  $('ivStories').innerHTML=(iv.stories||[]).map(s=>{const id=esc(s.id),sh=String(s.short||'').trim(),lg=String(s.long||'').trim();
+   return `<details class="story" data-st="${id}" ${open.has(s.id)?'open':''}><summary>${esc(s.title)} <span class="msg">· 90 s ${sh?'✓':'to write'} · 5 min ${lg?'✓':'to write'}${s.told?' · told '+s.told+'×':''}</span></summary>
+   <div class="mini" style="margin-top:10px"><div><label for="s90-${id}">90-second version (about 200 words)</label><textarea id="s90-${id}" data-sv="short" rows="6" placeholder="Situation, what you did, the result, what you learned">${esc(s.short||'')}</textarea></div>
+    <div><label for="s300-${id}">5-minute version (about 650 words)</label><textarea id="s300-${id}" data-sv="long" rows="12" placeholder="Add the technical detail, a decision or false lead, and what you would improve">${esc(s.long||'')}</textarea></div>
+    <div class="row"><button class="btn ghost" type="button" data-sa="save">Save</button>${sample?'<button class="btn ghost" type="button" data-sa="draft">Draft with Claude</button>':''}<button class="link" type="button" data-sa="t90">Tell it: 90 s</button><button class="link" type="button" data-sa="t300">Tell it: 5 min</button><button class="link del" type="button" data-sa="del">Delete</button></div><span class="msg" data-smsg></span></div></details>`}).join('')||'<div class="empty" style="padding:8px">No stories yet. Start with your best project.</div>';
+  $('sSrcL').innerHTML=[...new Set([...projects.map(p=>p.title),...MS.filter(m=>m.proof&&msDone(m)).map(m=>m.label)])].map(t=>`<option value="${esc(t)}">`).join('')}
+}
+const ivStories={open:null};
+const related=t=>{const w=new Set(String(t).toLowerCase().match(/[a-z0-9]{4,}/g)||[]),words=e=>String(e.title+' '+(e.tags||'')+' '+e.learned).toLowerCase().match(/[a-z0-9]{4,}/g)||[];
+ const hit=entries.filter(e=>e.learned&&words(e).some(x=>w.has(x)));return hit.length?hit:entries};
+$('ivPane').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='ivTX'){stopTimer();return}
+ if(b.id==='ivTick'){if(!db)return;done={...done,h4:ymd(new Date())};saveRoad();toast('+100 XP · milestone done');render();return}
+ const iq=b.dataset.iq;
+ if(iq==='t90'){timer(90,$('ivT'),'Answer out loud');return}
+ if(iq==='next'){ivSkip.add(ivCur);ivPick();render();return}
+ if(iq==='said'){if(!db)return;const c=iv.qs?.[ivCur]||{};iv={...iv,qs:{...iv.qs,[ivCur]:{n:(+c.n||0)+1,last:ymd(new Date())}}};ivDay();saveIv();ivSkip.add(ivCur);ivPick();toast('Counted. Next question.');render();return}
+ if(iq==='fb'){const ans=$('ivA')?.value.trim(),q=IQ.find(x=>x[0]===ivCur);if(!ans){$('ivQMsg').textContent='Type the key points you said first.';return}if(!sample||!db)return;
+  b.disabled=true;$('ivQMsg').textContent='Claude is reading your answer…';const id=ivCur;
+  try{const g=await grade('mock',{role:'cybersecurity'},q[1],q[2],ans);const c=iv.qs?.[id]||{};iv={...iv,qs:{...iv.qs,[id]:{n:(+c.n||0)+1,last:ymd(new Date())}}};ivDay();saveIv();
+   if(ivCur===id){ivFb={id,html:`<div class="a" style="margin-top:12px">${esc(ans)}</div>`+fbHtml(g)};b.focus()}render()}
+  catch(e){if($('ivQMsg'))$('ivQMsg').textContent=aiErr(e);b.disabled=false}return}
+ const sa=b.dataset.sa,el=b.closest('[data-st]');if(!sa||!el||!db)return;const s=(iv.stories||[]).find(x=>x.id===el.dataset.st);if(!s)return;
+ const msg=el.querySelector('[data-smsg]'),put=p=>{iv={...iv,stories:iv.stories.map(x=>x.id===s.id?{...x,...p,updatedAt:new Date().toISOString()}:x)};saveIv()};
+ const read=()=>({short:el.querySelector('[data-sv=short]').value.trim(),long:el.querySelector('[data-sv=long]').value.trim()});
+ if(sa==='save'){put(read());b.focus();render();toast('Story saved');return}
+ if(sa==='t90'||sa==='t300'){put({...read(),told:(+s.told||0)+1});ivDay();saveIv();timer(sa==='t90'?90:300,$('ivT'),'Telling: '+s.title);render();return}
+ if(sa==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete'},3000);return}
+  iv={...iv,stories:iv.stories.filter(x=>x.id!==s.id)};saveIv();render();return}
+ if(sa==='draft'){const cur=read();if((cur.short||cur.long)&&b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to replace your text';setTimeout(()=>{b.dataset.arm='';b.textContent='Draft with Claude'},3000);return}
+  b.disabled=true;msg.textContent='Claude is drafting from your notes…';
+  try{const r=await sample.json(`You help a candidate prepare interview stories. ${WHO}\nStory: "${s.title}"\nTheir own study notes and sessions that may relate:\n${noteLines(related(s.title))}\nTheir projects: ${projects.map(p=>p.title+' ('+p.status+')').join('; ')||'none yet'}\nUse ONLY facts from the title, notes and projects above. Where a detail is missing, write a placeholder in square brackets such as [add: which tool you used] instead of inventing it. Write in the first person, in plain spoken English, two versions: "short" is about 90 seconds spoken (about 200 words): the situation, what I did, the result, what I learned. "long" is about 5 minutes spoken (about 650 words): add the technical detail, a decision or false lead, and what I would improve. Reply with JSON only: {"short": string, "long": string}`,{modelTier:'default',cache:false});
+   if(!r?.short&&!r?.long)throw 0;put({short:String(r.short||''),long:String(r.long||'')});b.focus();render();toast('Draft saved. Edit it until every line is true and you can explain it.')}
+  catch(e){msg.textContent=aiErr(e);b.disabled=false}}});
+$('sf').addEventListener('submit',ev=>{ev.preventDefault();const t=$('sTitle').value.trim();if(!t||!db)return;const id=Math.random().toString(36).slice(2,10);
+ iv={...iv,stories:[...(iv.stories||[]),{id,title:t,short:'',long:'',told:0,updatedAt:new Date().toISOString()}]};ivStories.open=id;saveIv();$('sf').reset();render()});
+document.addEventListener('click',ev=>{const g=ev.target.closest('[data-seg-go]');if(g)setTimeout(()=>setSeg(g.dataset.segGo),0)});
+
+/* oral sessions: a mock interview or a phase exam, 5 questions, feedback after each */
+async function startOral(o){if(!db)return;exFocus=document.activeElement;const me={...o,qs:null,i:0,res:[],err:'',busy:true,draft:'',self:!!o.bank,reveal:false};oral=me;
+ $('exH').textContent=o.title;$('exOv').classList.add('on');if(o.bank){me.qs=o.bank;me.busy=false;renderOral();return}renderOral();
+ try{const r=await sample.json(o.ask,{modelTier:'default',cache:false});const qs=(Array.isArray(r?.questions)?r.questions:[]).filter(q=>q&&q.q).slice(0,5).map(q=>({q:String(q.q),kind:String(q.kind||''),listen:String(q.listen||'')}));
+  if(!qs.length)throw {code:'empty'};me.qs=qs}catch(e){me.err=aiErr(e)}
+ if(oral===me){me.busy=false;me.err=me.qs?'':me.err;renderOral()}}
+function renderOral(){const o=oral,B=$('exBody');if(!o)return;
+ if(!o.qs){B.innerHTML=o.busy?'<p class="msg">Claude is writing your questions…</p>':`<p class="msg">${esc(o.err)}</p><button class="btn ghost" type="button" data-ex="close">Close</button>`;return}
+ const n=o.qs.length;
+ if(o.i>=n){const sc=o.res.map(r=>r.score),ok=sc.filter(x=>x>=3).length,need=Math.ceil(n*.8),pass=ok>=need,ans=o.res.filter(r=>!r.skip),avg=ans.length?ans.reduce((a,r)=>a+r.score,0)/ans.length:0;
+  B.innerHTML=`<div class="win" style="padding:0 0 10px"><div class="xp" style="font-size:44px">${o.kind==='exam'?(pass?'Passed':'Not yet'):avg.toFixed(1)+'/5'}</div><p class="msg">${o.kind==='exam'?`${ok} of ${n} answers at 3/5 or better. ${pass?'Phase exit confirmed.':`You need ${need}. Review the weak answers and retake it any time.`}`:`Average ${avg.toFixed(1)}/5 across ${ans.length} answer${ans.length===1?'':'s'}. Turn the weakest one into a story or a quiz note.`}</p></div>
+   ${o.qs.map((q,i)=>`<div class="item"><span>${esc(q.q)}</span><span class="score">${o.res[i].skip?'skipped':o.res[i].score+'/5'}</span></div>`).join('')}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-ex="close">Done</button></div>`;return}
+ const q=o.qs[o.i],r=o.res[o.i];
+ B.innerHTML=`<div class="msg">Question ${o.i+1} of ${n}${q.kind?' · '+esc(q.kind):''}</div><div class="fc" style="min-height:0;margin:8px 0"><div class="q">${esc(q.q)}</div></div>
+  ${r?`${r.skip?'<p class="msg">Skipped.</p>':(o.draft?`<div class="a">${esc(o.draft)}</div>`:'')+(r.self?`<div class="fb"><div><span class="score">${r.score}/5</span> <span class="msg">your grade</span></div></div>`:fbHtml(r))}${q.listen?`<p class="msg" style="margin:10px 0 0"><b>A good answer covers:</b> ${esc(q.listen)}</p>`:''}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-ex="next">${o.i+1<n?'Next question':'See results'}</button></div>`
+  :o.self?`<label for="exA" style="margin-top:12px">Your answer <span class="msg">(optional notes)</span></label><textarea id="exA" rows="4" placeholder="Say it out loud first. Jot the key points if it helps">${esc(o.draft)}</textarea>
+   ${o.reveal?`<p class="msg" style="margin:12px 0 6px"><b>A good answer covers:</b> ${esc(q.listen)}</p><p class="msg" style="margin:0 0 6px">How did yours compare?</p><div class="row">${[[1,'1 · Missed it'],[2,'2'],[3,'3 · Good enough'],[4,'4'],[5,'5 · Strong']].map(g=>`<button class="btn ghost" type="button" data-ex="g${g[0]}" style="min-height:40px;padding:0 12px">${g[1]}</button>`).join('')}</div>`
+    :`<div class="row" style="margin-top:12px"><button class="btn" type="button" data-ex="reveal">Compare and grade myself</button><button class="btn ghost" type="button" data-ex="skip">Skip</button><button class="link" type="button" data-ex="t120">2-minute timer</button></div>`}`
+  :`<label for="exA" style="margin-top:12px">Your answer</label><textarea id="exA" rows="5" placeholder="Say it out loud first, then type the key points you said">${esc(o.draft)}</textarea>
+   <div class="row" style="margin-top:12px"><button class="btn" type="button" data-ex="send" ${o.busy?'disabled':''}>${o.busy?'Claude is reading…':'Submit answer'}</button><button class="btn ghost" type="button" data-ex="skip" ${o.busy?'disabled':''}>Skip</button><button class="link" type="button" data-ex="t120">2-minute timer</button></div><p class="msg" id="exMsg" style="margin:6px 0 0">${esc(o.err)}</p>`}`;
+ if(!r&&!o.busy&&!o.reveal)setTimeout(()=>$('exA')?.focus(),30)}
+function finishOral(o){const tk=ymd(new Date()),n=o.qs.length,ans=o.res.filter(r=>r&&!r.skip);
+ if(o.kind==='mock'){if(!ans.length)return;iv={...iv,mocks:[...(iv.mocks||[]),{date:tk,role:o.ctx.role,n:ans.length,avg:+(ans.reduce((a,r)=>a+r.score,0)/ans.length).toFixed(2)}].slice(-30)};saveIv()}
+ else{const ok=o.res.filter(r=>r.score>=3).length,pass=ok>=Math.ceil(n*.8),x=exams[o.ctx.pid]||{};
+  exams={...exams,[o.ctx.pid]:{passed:x.passed||(pass?tk:''),how:x.passed?x.how||'':pass?(o.self?'self':'claude'):'',best:Math.max(+x.best||0,ok),attempts:[...(x.attempts||[]),{date:tk,ok,n,pass,self:o.self?1:0}].slice(-10)}};saveEx();if(pass)toast('Oral exam passed: '+o.ctx.t)}
+ render()}
+function closeOral(){const o=oral;if(o?.kind==='mock'&&o.qs&&o.i<o.qs.length)finishOral(o);oral=null;stopTimer();$('exOv').classList.remove('on');exFocus?.focus?.()}
+$('exOv').addEventListener('click',async ev=>{const b=ev.target.closest('[data-ex]');if(!b||!oral)return;const o=oral,a=b.dataset.ex;
+ if(a==='close'){closeOral();return}
+ if(a==='t120'){timer(120,$('exT'));return}
+ if(a==='skip'){o.res[o.i]={skip:1,score:0};o.draft='';stopTimer();renderOral();return}
+ if(a==='reveal'){o.draft=$('exA').value.trim();o.reveal=true;stopTimer();renderOral();return}
+ if(/^g[1-5]$/.test(a)){o.res[o.i]={score:+a[1],self:1};if(o.kind==='mock'){ivDay();saveIv()}renderOral();return}
+ if(a==='next'){o.i++;o.draft='';o.err='';o.reveal=false;stopTimer();if(o.i>=o.qs.length)finishOral(o);renderOral();return}
+ if(a==='send'){const ans=$('exA').value.trim();if(!ans){$('exMsg').textContent='Type the key points you said first.';return}
+  o.draft=ans;o.busy=true;o.err='';renderOral();const q=o.qs[o.i];
+  try{const g=await grade(o.kind,o.ctx,q.q,q.listen,ans);if(oral===o){o.res[o.i]=g;stopTimer();if(o.kind==='mock'){ivDay();saveIv()}}}catch(e){o.err=aiErr(e)}
+  if(oral===o){o.busy=false;renderOral()}}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('exOv').classList.contains('on'))closeOral()});
+$('ivMock').addEventListener('click',()=>{const role=IV_ROLES.find(r=>r[0]===$('ivRole').value)||IV_ROLES[0];
+ if(!sample){startOral({kind:'mock',title:'Mock interview',ctx:{role:role[1]},bank:bankMock(role[0])});return}
+ const stories=(iv.stories||[]).map(s=>`- ${s.title}: ${String(s.short||'').slice(0,300)}`).join('\n')||'(none yet)';
+ startOral({kind:'mock',title:'Mock interview',ctx:{role:role[1]},ask:`You are interviewing a candidate for an entry-level ${role[1]} role. ${WHO}\nTheir projects:\n${projects.map(p=>`- ${p.title} (${p.status})`).join('\n')||'(none yet)'}\nTheir prepared stories:\n${stories}\nTheir recent study notes:\n${noteLines(entries)}\nWrite 5 questions for a 20-minute first-round interview, in this order: 1 opener about them and why security; 2 technical questions at entry level for this role, preferring topics from their notes; 1 probe into one of their projects or stories that checks they really did the work (if they have none, a hands-on scenario instead); 1 behavioral or "what would you do" question. Reply with JSON only: {"questions":[{"q": string, "kind": "opener"|"technical"|"project"|"behavioral"|"scenario", "listen": string (what a good answer covers, one sentence)}]}`})});
+$('phases').addEventListener('click',ev=>{const b=ev.target.closest('[data-exam]');if(!b)return;const p=PHASES[+b.dataset.exam];
+ if(!sample){startOral({kind:'exam',title:'Oral exam · '+p.t,ctx:{pid:p.id,t:p.t,exit:p.exit},bank:(EXAM_Q[p.id]||[]).map(x=>({q:x[0],kind:'',listen:x[1]}))});return}
+ startOral({kind:'exam',title:'Oral exam · '+p.t,ctx:{pid:p.id,t:p.t,exit:p.exit},ask:`You are the examiner at the end of the "${p.t}" phase (${p.d}) of a self-taught cybersecurity roadmap toward a first security job. ${WHO}\nExit test for this phase: "${p.exit}"\nMilestones in this phase:\n${p.m.map(m=>'- '+m.label).join('\n')}\nThe candidate's recent study notes:\n${noteLines(entries)}\nWrite 5 oral exam questions that check the exit test, the way a senior colleague would in a conversation: specific, answerable out loud in one or two minutes, no trivia and no multiple choice. At least one asks them to explain a process step by step, and one asks about their own work in this phase. Reply with JSON only: {"questions":[{"q": string, "listen": string (what a passing answer covers, one sentence)}]}`})});
+
 /* ---------- journey ---------- */
 const fmtMonth=k=>parse(k+'-01').toLocaleString('en',{month:'long',year:'numeric'});
 function journeyData(S){
@@ -951,6 +1168,7 @@ function journeyData(S){
  const ev=[];if(first){const fe=entries.filter(e=>e.date===first).pop();ev.push({d:first,t:'Started the journey',s:fe?fe.title:'',hot:1})}
  for(const e of labs)ev.push({d:e.date,t:'Completed '+e.title,s:[e.difficulty,e.help==='none'?'solo':e.help==='hint'?'one hint':'with writeup',e.platform].filter(Boolean).join(' · ')});
  for(const p of PHASES)for(const m of p.m)if(typeof done[m.id]==='string'&&msDone(m))ev.push({d:done[m.id],t:m.label,s:(m.proof?'Proof piece · ':'Milestone · ')+p.t,hot:m.proof?1:0});
+ for(const p of PHASES)if(exams[p.id]?.passed)ev.push({d:exams[p.id].passed,t:'Passed the oral exam for '+p.t,s:exams[p.id].how==='self'?'Phase exit test, self-graded':'Phase exit test, graded by Claude',hot:1});
  for(const p of projects)if(p.status==='Done')ev.push({d:p.doneAt||String(p.createdAt).slice(0,10),t:'Shipped: '+p.title,s:'Portfolio project',hot:1});
  const wus=writeups.filter(wuPub);for(const w of wus)ev.push({d:w.publishedAt||'',t:'Published: '+w.title,s:'Writeup',hot:1});
  for(const g of goals)if(g.status==='Done')ev.push({d:g.doneAt||'',t:'Goal reached: '+g.title,s:g.kind||'',hot:1});
@@ -1023,12 +1241,12 @@ function renderPublic(P){const el=$('pub'),n=v=>+v||0,arr=v=>Array.isArray(v)?v:
    ${proof.length?`<p class="msg" style="margin:12px 0 0">Skills with proof: ${esc(proof.join(', '))}</p>`:''}${plats.length?`<p class="msg" style="margin:8px 0 0">Platforms: ${esc(plats.join(', '))}</p>`:''}</div>
    <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl">${tl||'<div class="msg">Milestones land here.</div>'}</div></div></div>`+foot(String(P.exportedAt||'').slice(0,10))}
 $('bkBtn').addEventListener('click',()=>{const data={app:'lab-log',version:APP_VERSION,exportedAt:new Date().toISOString(),entries:entries.map(strip),projects:projects.map(strip),apps:apps.map(strip),goals:goals.map(strip),writeups:writeups.map(strip),
- ids:{entries:entries.map(e=>e.id),projects:projects.map(e=>e.id),apps:apps.map(e=>e.id),goals:goals.map(e=>e.id),writeups:writeups.map(e=>e.id)},progress:{roadmap:{done,counts,proof:rproof},settings,career:{skills:career,proof:cproof},quiz}};
+ ids:{entries:entries.map(e=>e.id),projects:projects.map(e=>e.id),apps:apps.map(e=>e.id),goals:goals.map(e=>e.id),writeups:writeups.map(e=>e.id)},progress:{roadmap:{done,counts,proof:rproof},settings,career:{skills:career,proof:cproof},quiz,interview:iv,exams}};
  saveFile('lab-log-backup-'+ymd(new Date())+'.json',JSON.stringify(data,null,1),'application/json')});
 $('rsIn').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f||!db)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='lab-log')throw 0;$('bkMsg').textContent='Restoring…';
   for(const c of ['entries','projects','apps','goals','writeups'])for(let i=0;i<(d[c]||[]).length;i++)await db.doc(c+'/'+(d.ids?.[c]?.[i]||Math.random().toString(36).slice(2,12))).set(d[c][i]);
-  for(const k of ['roadmap','settings','career','quiz'])if(d.progress?.[k])await db.doc('progress/'+k).set(d.progress[k]);$('bkMsg').textContent='Restored.'}
+  for(const k of ['roadmap','settings','career','quiz','interview','exams'])if(d.progress?.[k])await db.doc('progress/'+k).set(d.progress[k]);$('bkMsg').textContent='Restored.'}
  catch(e){$('bkMsg').textContent='That file is not a Lab Log backup.'}});
 
 /* ---------- settings, reset, report ---------- */
@@ -1051,7 +1269,7 @@ $('resetBtn').addEventListener('click',async()=>{const b=$('resetBtn');if(!db)re
  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again: delete everything';setTimeout(()=>{if(!b.disabled){b.dataset.arm='';b.textContent='Reset everything'}},4000);return}
  b.disabled=true;b.textContent='Resetting…';
  try{for(const e of [...entries])await db.doc('entries/'+e.id).delete();for(const p of [...projects])await db.doc('projects/'+p.id).delete();for(const a of [...apps])await db.doc('apps/'+a.id).delete();for(const g of [...goals])await db.doc('goals/'+g.id).delete();for(const w of [...writeups])await db.doc('writeups/'+w.id).delete();
-  await db.doc('progress/roadmap').set({done:{},counts:{}});await db.doc('progress/career').set({skills:{}});await db.doc('progress/quiz').set({cards:{},days:{}});toast('Fresh start.')}
+  await db.doc('progress/roadmap').set({done:{},counts:{}});await db.doc('progress/career').set({skills:{}});await db.doc('progress/quiz').set({cards:{},days:{}});await db.doc('progress/interview').set({qs:{},days:{},stories:[],mocks:[]});await db.doc('progress/exams').set({});toast('Fresh start.')}
  catch(e){toast('Reset stopped partway. Try again.')}b.disabled=false;b.dataset.arm='';b.textContent='Reset everything'});
 
 /* ---------- onboarding ---------- */
@@ -1170,6 +1388,8 @@ go();render();$('ver').textContent='v'+APP_VERSION;
  sub('progress/career',d=>{career={...(d.skills||{})};cproof={...(d.proof||{})}});
  sub('progress/quiz',d=>{quiz={...d,cards:{...(d.cards||{})},days:{...(d.days||{})}};quizLoaded=true});
  sub('progress/timer',d=>{studyT={start:d.start||null,stop:d.stop||null};renderTimer()});
+ sub('progress/interview',d=>{iv={qs:{...(d.qs||{})},days:{...(d.days||{})},stories:Array.isArray(d.stories)?d.stories:[],mocks:Array.isArray(d.mocks)?d.mocks:[]}});
+ sub('progress/exams',d=>{exams={...d}});
  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('goals').onSnapshot(s=>{goals=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('writeups').onSnapshot(s=>{writeups=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});

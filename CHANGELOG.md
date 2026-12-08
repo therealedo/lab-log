@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.8.0 · 2026-12-08
+- Interview prep in Jobs: mock interviews with feedback from Claude, built from your projects and notes, 20 common questions to answer out loud, and a story bank with 90-second and 5-minute versions and a timer. Progress counts toward the "Interview prep" milestone.
+- Oral exam at the end of each roadmap phase, on that phase's exit test. Passing adds a dated event to your Career timeline.
+- Works without Claude: mock interviews draw from the built-in question bank and each phase has 5 stored exam questions. You compare your answer with what a good one covers and grade yourself, and self-graded passes are labelled as such.
+- Applications keep the date you applied, get a follow-up date (a week after applying by default) and notes. Due follow-ups show on Today.
+- The third daily quest now rotates every Monday: recall every other week, and in between an interview question, a hands-on lab or writing your next step. Past quest clears keep their XP.
+
 ## 3.7.0 · 2026-12-08
 - Forgiving streaks: a missed study day cracks the streak and your next session repairs it; two misses in a row reset it. Sessions logged more than 2 days after their date no longer count toward the streak (older entries keep their credit).
 - Weekly streak: weeks in a row that hit your weekly goal, shown under the day streak and in the weekly report.
