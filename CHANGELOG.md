@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.10.0 · 2026-12-08
+- Smoother everywhere: switching tabs slides toward the tab you picked and the cards settle in one after another, and the Jobs and Me sections fade in when you switch.
+- Tabs have an animated highlight: a pill that slides along the left rail on desktop and pops in behind the icon on the phone tab bar. Tap the current tab again to jump back to the top.
+- Sheets (log, proof, writeup, exams) slide up like a native phone sheet and slide away when closed. On a phone, drag the handle down to close one. The page behind no longer scrolls while a sheet is open.
+- Logging a session is more rewarding: the XP counts up, a short confetti burst plays and a phone vibrates briefly. The streak, freezes, level, XP and weekly minutes count to their new values.
+- A slim bar with the page title and your streak appears when you scroll down. Tap it to go back up.
+- Buttons, chips and cards respond to presses and hover. New focus rings on inputs, softer shadows, a frosted phone tab bar, chevrons on roadmap phases, and phases open smoothly in browsers that support it.
+- While your log loads, Today shows a shimmer instead of an empty "first session" screen.
+- Fix: opening the app no longer shows a "Level up!" or "Badge unlocked" toast for progress you already had.
+- Respects "reduce motion": with it on, every animation, the confetti and the count-ups are off.
+
 ## 3.9.2 · 2026-12-08
 - Web version: two open tabs no longer overwrite each other's sessions, and a full browser storage now says so instead of showing the reward screen for a session it never saved.
 - Restoring a backup can't write outside its own collections, and numbers read from a backup can't inject markup.
