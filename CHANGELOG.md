@@ -1,12 +1,43 @@
 # Changelog
 
-## 3.1.0 · 2026-12-08
+## 3.7.0 · 2026-12-08
 - Forgiving streaks: a missed study day cracks the streak and your next session repairs it; two misses in a row reset it. Sessions logged more than 2 days after their date no longer count toward the streak (older entries keep their credit).
 - Weekly streak: weeks in a row that hit your weekly goal, shown under the day streak and in the weekly report.
 - If-then plan: a cue and a backup ("After coffee at 6:15 I open Linux Fundamentals. If I miss it: 10 minutes at lunch") in setup and Settings, shown on the mission card. An hour past your study time the card switches to the backup.
 - Reward screen asks for the first thing next session; it shows as "Next:" on the mission card.
 - Planned pause: pause streaks, freezes and reminders for up to 14 days with a set return date.
 - Calmer study-day card ("Today's session: 6:15 AM"); red is kept for a cracked streak or missed days.
+
+## 3.6.0 · 2026-12-08
+- Study timer: tap Start timer, study, tap Stop and log. The log opens with the exact minutes filled in. A running timer syncs across devices and survives a reload, and stopped minutes wait to be logged instead of being lost.
+- Add to calendar (Me → Settings → Study days): downloads a repeating `.ics` event on your study days at your study time, with an alert and a link to Lab Log, so the reminder works when the app is closed.
+- The log's exact-minutes field accepts any whole number of minutes.
+
+## 3.5.0 · 2026-12-08
+- Public journey page: the GitHub Pages address now shows a read-only Journey for recruiters instead of an empty tracker. It is built only from `data/journey.json`, which you export from the Career page in the Claude version and upload to the repo. Notes, next steps, quiz cards and job applications are never exported. The browser-only tracker moved to `?app`.
+
+## 3.4.0 · 2026-12-08
+- Ranks follow the roadmap, not minutes: six ranks from Newbie to Junior Pentester, each unlocked by finishing a phase. The XP level stays a plain number.
+- Readiness needs proof: ticking a skill or a CV proof milestone asks for a logged session, a writeup, a portfolio project or a link. Only skills with proof count toward a role's score and "Apply now".
+- Finishing a milestone suggests the skills it covers. Earlier ticks are kept and marked "No proof yet" until you add some.
+
+## 3.3.0 · 2026-12-08
+- Writeup builder: start from a session or milestone, let Claude draft "what I did, found, learned, would improve" from your notes, edit it, copy or download the Markdown, then paste the published link. Published writeups count toward the writeup milestones.
+- Career page, proof first: Journey moves into Jobs as "Career". Writeups, shipped projects and proof milestones with links come first, hours are one supporting line, and streak and level are gone from the bullets and `journey.md`. The Lab Log bullet now says it was built with AI assistance.
+- New phase 3 milestone: walk through the Lab Log code until you can explain it.
+- Five tabs on the phone instead of six, with larger labels. Styled "CV proof" label. Keyboard focus stays inside the log sheet and other dialogs.
+
+## 3.2.0 · 2026-12-08
+- Real quiz questions: Claude turns each "learned" note into one specific question, stored with the card. Editing the note writes a new one, and "New question" asks for another.
+- Real spacing: each card is due 1, 3, 7, 16, then 35 days after each nail, and a miss starts it over. The quiz shows how many are due today, stops at "Done for today" (10 cards at most), and gives XP only for due cards. Existing cards get a due date from their old scores.
+- The daily recall quest counts any due card you review, or Claude's harder question.
+- Claude's harder question is set in your first target role.
+- Works without Claude: "Write question" lets you set any card's question yourself, and the harder question falls back to role-based prompts from your notes instead of an error.
+
+## 3.1.0 · 2026-12-08
+- Link each session to a roadmap milestone: the log sheet shows the current phase's milestones as one-tap chips and remembers the last one. Older sessions are matched to a milestone from their title and tags until you edit them.
+- Hours roll up per milestone, per phase ("6.5 of about 50 hours", week and pace) and per skill in the Journey view.
+- Today shows the milestone you are working toward and the phase progress. The level card is smaller.
 
 ## 3.0.0 · 2026-12-08
 - Platform-agnostic logging: any platform as free text with suggestions, neutral session types, old types mapped automatically.

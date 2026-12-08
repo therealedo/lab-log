@@ -60,8 +60,8 @@ main{padding:22px clamp(16px,4vw,44px) 40px;max-width:1120px;width:100%;margin:0
 @media(max-width:860px){
  .shell{grid-template-columns:1fr}.rail{display:none}
  main{padding:14px 14px 110px}
- .bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .bnav .tab{flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;color:var(--mute);text-align:center;align-items:center;min-height:52px}
+ .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav .tab{flex-direction:column;gap:2px;padding:6px 2px;font-size:12px;color:var(--mute);text-align:center;align-items:center;min-height:52px}
  .bnav .tab[aria-current=page]{background:none;color:var(--co)}
  .fab{position:fixed;right:16px;bottom:84px;z-index:21;width:64px;height:64px;border-radius:50%;border:0;background:var(--co);color:#fff;box-shadow:0 8px 24px rgba(18,64,224,.4);cursor:pointer;display:grid;place-items:center}
  .fab svg{width:30px;height:30px}
@@ -98,6 +98,8 @@ main{padding:22px clamp(16px,4vw,44px) 40px;max-width:1120px;width:100%;margin:0
 .lvbig{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700}
 .next{display:flex;gap:12px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .next svg{width:40px;height:40px;flex:none}
+.nowc{display:flex;flex-direction:column;gap:6px}.nowc .k{font-size:13px;color:var(--co);font-weight:600}.nowc h2{font-size:19px}.nowc p{margin:0}
+.lvmini .lvbig{font-size:18px}.lvmini .next{margin:0;padding:0;border:0;gap:8px}.lvmini .next svg{width:24px;height:24px}.lvmini .next .msg{display:none}
 @media(max-width:860px){.hero,.grid2{grid-template-columns:1fr}}
 
 /* sheet / modal */
@@ -111,6 +113,7 @@ main{padding:22px clamp(16px,4vw,44px) 40px;max-width:1120px;width:100%;margin:0
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:15px}
 .chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.chip.mchip{min-height:40px;padding:0 12px;font-family:inherit;font-size:13px;text-align:left}
 .qf{display:grid;gap:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 details.more summary{cursor:pointer;color:var(--co);font-weight:600;font-size:14px;padding:6px 0}
@@ -139,12 +142,20 @@ details.more .two{margin-top:10px}
 .ms.done>span:first-of-type{color:var(--mute);text-decoration:line-through}
 .ms small{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
 .phase .body{margin-top:12px}
+.pf{display:inline-block;width:100%;margin-top:4px;font-size:13px;color:var(--mute)}
+.pf a,.pf .link{font-size:13px;padding:0}.pf .link{margin-left:6px}
+.pf .need{color:var(--heat);font-weight:600}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.5;vertical-align:1px;white-space:nowrap;background:color-mix(in srgb,var(--heat) 22%,transparent);color:light-dark(#8a4b00,#ffcf8a)}
 
 /* jobs */
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .role p{font-size:14px;color:var(--mute);margin:6px 0 12px}
 .role .big{font-family:"JetBrains Mono",monospace;font-size:28px}
 .role.ready{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co)}
+.bar i.claim{opacity:.3}
+.pfk{display:flex;gap:6px;flex-wrap:wrap}
+.pfk button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:40px;font-weight:600;cursor:pointer;color:var(--mute)}
+.pfk button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .item{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 .item small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .item select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
@@ -200,10 +211,17 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
 .tl h4{margin:14px 0 6px;font-size:14px;color:var(--mute);font-weight:600}.tl h4:first-child{margin-top:0}
 .ev{position:relative;padding:4px 0 8px;font-size:15px}.ev::before{content:"";position:absolute;left:-25px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--co)}
 .ev.hot::before{background:var(--heat)}.ev small{display:block;color:var(--mute);font-size:13px}
+/* public read-only journey (web version) */
+body.pub .shell,body.pub .bnav,body.pub .fab{display:none!important}
+#pub{max-width:1120px;margin:0 auto;padding:28px clamp(16px,4vw,44px) 48px;display:grid;gap:16px}
+.pubproof{margin:0;padding-left:20px;display:grid;gap:6px}.pubproof .link{font-size:inherit}#pub .grid2{margin:0}.pubfoot{text-align:center;margin:4px 0 0}
 .goal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .goal input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--co)}
 .goal.done b{text-decoration:line-through;color:var(--mute)}.goal small{display:block;color:var(--mute);font-size:13px}
 .gform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.proof:first-child{border-top:0}
+.proof small{grid-column:1/-1;color:var(--mute);font-size:13px}.proof .k{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.wsec textarea{min-height:96px}.wsec label{display:flex;justify-content:space-between;gap:8px}
 @media(max-width:700px){.jstats{grid-template-columns:repeat(2,minmax(0,1fr))}.gform{grid-template-columns:1fr 1fr}.gform input:first-child{grid-column:1/-1}}
 
 /* onboarding + toast */
@@ -222,6 +240,14 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
 .how b{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-family:"JetBrains Mono",monospace}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-200px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;transition:transform .35s;max-width:90vw;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0)}
+
+/* study timer */
+.timer{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px}
+.timer.run{background:var(--zone);border-color:var(--co)}
+.timer .tm{font-size:22px;font-weight:700;color:var(--co)}
+.timer .tx{flex:1 1 180px}
+.timer .rec{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
 </style>
 </head>
 <body>
@@ -247,6 +273,7 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
  </aside>
  <main>
   <div class="top"><h1 id="vTitle">Today</h1><div class="pills"><span class="pill" title="Day streak"><svg style="color:var(--heat)"><use href="#i-fire"/></svg><span class="num" id="pStreak">0</span></span><span class="pill" title="Streak freezes banked"><svg style="color:var(--ice)"><use href="#i-ice"/></svg><span class="num" id="pFrz">0</span></span><span class="pill" title="Level"><svg style="color:var(--co)"><use href="#i-bolt"/></svg><span class="num" id="pLvl">Lv 1</span></span></div></div>
+  <div class="card timer hide" id="timer"></div>
 
   <section class="view" data-view="home">
    <div class="hero">
@@ -260,17 +287,17 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
    </div>
    <div class="grid2">
     <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>Daily quests</h2><span class="msg" id="qBonus"></span></div><div id="quests"></div></div>
-    <div class="card"><div class="row" style="justify-content:space-between"><span class="lvbig" id="hLvl">Level 1</span><span class="msg num" id="hXp"></span></div><div class="msg" id="hRank" style="margin:2px 0 10px"></div><div class="bar" style="height:14px"><i id="hBar"></i></div><div class="msg" id="hToGo" style="margin-top:6px"></div>
-     <div class="next" id="hNext"></div></div>
+    <div class="card nowc" id="nowMs"></div>
    </div>
    <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>This week</h2><span class="num" id="wkMin"></span></div><div class="bar" style="margin-top:12px;height:14px"><i id="wkBar"></i></div><p class="msg" id="wkTxt" style="margin:8px 0 0"></p></div>
+   <div class="card lvmini" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="row" style="gap:10px"><span class="lvbig" id="hLvl">Level 1</span><span class="msg" id="hRank"></span></div><span class="msg num" id="hXp"></span></div><div class="bar" style="margin-top:8px"><i id="hBar"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><span class="msg" id="hToGo"></span><div class="next" id="hNext"></div></div></div>
    <div class="card hide" id="installCard" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h3>Put Lab Log on your desktop</h3><p class="msg" style="margin:4px 0 0">Its own window and icon, same data, study reminders.</p></div><button class="btn" type="button" data-install>Install app</button></div></div>
   </section>
 
   <section class="view" data-view="quiz">
-   <p class="msg" style="margin:-8px 0 14px">Your own "learned" notes come back as questions. Say it out loud, then reveal. Misses come back sooner. +5 XP per card you nail.</p>
+   <p class="msg" style="margin:-8px 0 14px">Each "learned" note becomes a question that comes back after 1, 3, 7, 16, then 35 days. A miss starts the card over. Say the answer out loud, then reveal. +5 XP for each due card you nail.</p>
    <div class="card fc" id="fc"></div>
-   <div class="card" style="margin-top:16px"><h3>Harder question from Claude</h3><p class="msg" style="margin:6px 0 12px">Claude reads one of your notes and asks something that goes past what you wrote, with one hint before the answer.</p>
+   <div class="card" style="margin-top:16px"><h3>Harder question</h3><p class="msg" style="margin:6px 0 12px">Takes one of your notes a step further, set in the job you are aiming for first. Inside Claude, Claude writes it with a hint and an answer. Answering it counts toward the daily quiz quest.</p>
     <div class="row"><button class="btn ghost" id="aiQ" type="button">Ask me something harder</button><span class="msg" id="aiMsg"></span></div><div id="aiOut" style="margin-top:12px"></div></div>
    <p class="msg" id="qStats" style="margin-top:14px"></p>
   </section>
@@ -279,28 +306,32 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
    <div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h2>Goals</h2><span class="msg">Optional. Certs, a job, a skill. +200 XP when done.</span></div>
     <div id="goals"></div><div class="ideas" id="gSugg"></div>
     <form class="gform" id="gf"><input id="gTitle" placeholder="e.g. Pass Security+, land a SOC role" aria-label="Goal" required><select id="gKind" aria-label="Kind"><option>Certification</option><option>Job</option><option>Skill</option><option>Project</option><option>Other</option></select><input id="gDue" type="date" aria-label="Target date"><button class="btn ghost" type="submit">Add goal</button></form></div>
-   <p class="msg" style="margin:0 0 14px">Five phases: foundations, the first job, then on to pentesting. Any platform counts, and the "Try" lists are only suggestions. +100 XP per milestone. CV proof milestones feed your Journey.</p>
+   <p class="msg" style="margin:0 0 14px">Five phases: foundations, the first job, then on to pentesting. Any platform counts, and the "Try" lists are only suggestions. +100 XP per milestone. CV proof milestones ask for proof (a link, a session, a writeup or a project) and feed your Career page in Jobs. Your rank goes up each time you finish a phase.</p>
    <div id="phases"></div>
   </section>
 
   <section class="view" data-view="jobs">
-   <p class="msg" style="margin:-8px 0 14px">Pentest roles come later. These three are the realistic first doors, ordered by how fast you can get in. Your Medicare and HIPAA background is a real edge. A role says "apply now" at 70%.</p>
+   <p class="msg" style="margin:-8px 0 14px">Pentest roles come later. These three are the realistic first doors, ordered by how fast you can get in. Your Medicare and HIPAA background is a real edge. A role says "apply now" when 70% of its skills have proof.</p>
    <div class="roles" id="roles"></div>
-   <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Skills</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="apps" aria-pressed="false">Applications</button></div>
-   <div class="card" data-pane="skills"><p class="msg" style="margin:0 0 6px">Check a skill only when you can show proof: a log entry, writeup or project. +30 XP each.</p><div id="skills"></div></div>
+   <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Skills</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="writeups" aria-pressed="false">Writeups</button><button type="button" data-seg="apps" aria-pressed="false">Applications</button><button type="button" data-seg="career" aria-pressed="false">Career</button></div>
+   <div class="card" data-pane="skills"><p class="msg" style="margin:0 0 6px">Tick a skill and attach proof: a logged session, a writeup, a project or a link. Only skills with proof count toward readiness. +30 XP each.</p><div id="skills"></div></div>
    <div class="card hide" data-pane="folio"><form class="mini" id="pf"><input id="pTitle" placeholder="Project or writeup title" aria-label="Project title" required><input id="pLink" placeholder="https://github.com/… (optional)" aria-label="Project link"><button class="btn ghost" type="submit">Add project</button></form><div class="ideas" id="ideas"></div><div id="projects"></div></div>
    <div class="card hide" data-pane="apps"><div class="pipe" id="pipe"></div><form class="mini" id="af"><input id="aCo" placeholder="Company" aria-label="Company" required><input id="aRole" placeholder="Role, e.g. SOC Analyst I" aria-label="Role" required><input id="aLink" placeholder="Job link (optional)" aria-label="Job link"><button class="btn ghost" type="submit">Add application</button></form><div id="apps"></div></div>
-  </section>
-
-  <section class="view" data-view="journey">
-   <div class="card jhero" id="jHero"></div>
-   <div class="grid2">
-    <div class="card"><h2 style="margin-bottom:10px">What I practiced</h2><div id="jSkills"></div></div>
-    <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl" id="jTl"></div></div>
+   <div class="card hide" data-pane="writeups"><p class="msg" style="margin:0 0 12px">Turn a session or milestone into a short writeup: what you did, what you found, what you learned, what you'd improve. It starts filled from your notes (inside Claude, Claude can also draft it). Edit every line, publish it on GitHub, then paste the link here.</p>
+    <form class="row" id="wuNew"><select id="wuSrc" aria-label="Write up from" style="flex:1 1 16em"></select><button class="btn" type="submit">Start a writeup</button></form><div id="wuList" style="margin-top:12px"></div></div>
+   <div class="stack hide" data-pane="career">
+    <div class="card jhero" id="jHero"></div>
+    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>Proof</h2><span class="msg">What a hiring manager can open</span></div><div id="jProof"></div><p class="msg" id="jSupport" style="margin:12px 0 0"></p></div>
+    <div class="card"><h2>Use it on your CV</h2><p class="msg" style="margin:6px 0 12px">Built from your log, proof first. Copy the bullets into your resume or LinkedIn, or download the full story as Markdown for your GitHub.</p>
+     <pre id="jBullets"></pre>
+     <div class="row" style="margin-top:12px"><button class="btn" type="button" id="jCopyB">Copy resume bullets</button><button class="btn ghost" type="button" id="jCopyM">Copy as Markdown</button><button class="btn ghost" type="button" id="jDl">Download journey.md</button><span class="msg" id="jMsg"></span></div></div>
+    <div class="card" id="jShare"><h2>Public journey page</h2><p class="msg" style="margin:6px 0 12px">The public web address shows a read-only copy of this page, built only from the file you export here. It has your proof (projects, published writeups and proof milestones, with their links), hours, sessions, labs, skills practiced and timeline. It never has your notes, next steps, quiz cards or job applications. Export the file, then upload it to the repo's <code>data</code> folder. The page updates a minute later.</p>
+     <div class="row"><button class="btn ghost" type="button" id="jPubBtn">Export journey.json</button><a class="btn ghost" href="https://github.com/therealedo/lab-log/upload/main/data" target="_blank" rel="noopener">Upload to GitHub</a><span class="msg" id="jPubMsg"></span></div></div>
+    <div class="grid2" style="margin-top:0">
+     <div class="card"><h2 style="margin-bottom:10px">What I practiced</h2><div id="jSkills"></div></div>
+     <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl" id="jTl"></div></div>
+    </div>
    </div>
-   <div class="card" style="margin-top:16px"><h2>Use it on your CV</h2><p class="msg" style="margin:6px 0 12px">Everything here is built from your log automatically. Copy the bullets into your resume or LinkedIn, or download the full story as Markdown for your GitHub.</p>
-    <pre id="jBullets"></pre>
-    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="jCopyB">Copy resume bullets</button><button class="btn ghost" type="button" id="jCopyM">Copy as Markdown</button><button class="btn ghost" type="button" id="jDl">Download journey.md</button><span class="msg" id="jMsg"></span></div></div>
   </section>
 
   <section class="view" data-view="me">
@@ -315,17 +346,19 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
      <div class="two" style="margin-top:14px"><div><label for="slotIn">Study time</label><input id="slotIn" type="time"></div><div><label for="goalIn">Weekly goal (min)</label><input id="goalIn" type="number" min="30" step="15"></div></div>
      <div style="margin-top:12px"><label for="focusIn">Current focus (pre-fills the log)</label><input id="focusIn" placeholder="Linux Fundamentals"></div>
      <div class="two" style="margin-top:12px"><div><label for="cueIn">If-then plan: after…</label><input id="cueIn" placeholder="coffee"></div><div><label for="backIn">If I miss it…</label><input id="backIn" placeholder="10 minutes at lunch"></div></div>
-     <p class="msg" id="planPrev" style="margin:8px 0 0"></p></div>
+     <p class="msg" id="planPrev" style="margin:8px 0 0"></p>
+     <div class="row" style="margin-top:14px"><button class="btn ghost" id="calBtn" type="button">Add to calendar</button><span class="msg" id="calMsg">A repeating event on your study days at your study time, so the reminder works even when Lab Log is closed.</span></div></div>
     <div class="card"><h3>Planned pause</h3><p class="msg" style="margin:4px 0 12px">A crunch week? Pause for up to 14 days with a set return date. Your streaks, freezes and reminders wait for you.</p>
      <div id="pzOff"><label for="pzTo">Back on</label><div class="row"><input id="pzTo" type="date" style="flex:1;min-width:0"><button class="btn ghost" id="pzBtn" type="button">Start pause</button></div></div>
      <div id="pzOn" class="hide"><p id="pzTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="pzEnd" type="button">End pause now</button></div><span class="msg" id="pzMsg"></span></div>
     <div class="card"><h3>App</h3><p class="msg" style="margin:4px 0 12px" id="appTxt">Install Lab Log from the Claude desktop app for its own window and icon. Your data lives in your Claude account, so it never resets when you switch devices.</p><div class="row"><button class="btn hide" type="button" data-install>Install app</button><button class="btn ghost hide" id="notifBtn" type="button">Turn on study reminders</button><span class="msg" id="appMsg"></span></div></div>
     <div class="card"><h3>Back up your data</h3><p class="msg" style="margin:4px 0 12px">Download everything as one file. You can restore it here or in the web version of Lab Log.</p><div class="row"><button class="btn ghost" id="bkBtn" type="button">Download backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="rsIn" type="file" accept=".json,application/json" hidden></label><span class="msg" id="bkMsg"></span></div></div>
-    <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, application and quiz score. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
+    <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, writeup, application and quiz score. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
    </div>
   </section>
  </main>
 </div>
+<main id="pub" class="hide" aria-label="My journey"></main>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <button class="fab" type="button" data-open="log" aria-label="Log a session"><svg><use href="#i-plus"/></svg></button>
 
@@ -334,9 +367,11 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
  <form class="qf" id="f" autocomplete="off">
   <div><label id="minLbl">How long?</label><div class="chips" id="chips" role="group" aria-labelledby="minLbl"></div></div>
   <div><label for="fTitle">What did you work on?</label><input id="fTitle" list="recent" required><datalist id="recent"></datalist></div>
+  <div><label id="msLbl">Roadmap milestone <span class="msg">(the hours count toward it)</span></label><div class="chips" id="msChips" role="group" aria-labelledby="msLbl"></div></div>
   <div><label for="fLearn">One thing you learned <span class="msg">(+15 XP, becomes a quiz card)</span></label><input id="fLearn" placeholder="Something you could explain tomorrow"></div>
   <details class="more" id="more"><summary>More: date, type, platform, lab details, next step</summary><div class="two">
-   <div><label for="fDate">Date</label><input id="fDate" type="date" required></div><div><label for="fMin">Exact minutes</label><input id="fMin" type="number" min="5" step="5" required></div>
+   <div style="grid-column:1/-1"><label for="fMs">Milestone from any phase</label><select id="fMs"></select></div>
+   <div><label for="fDate">Date</label><input id="fDate" type="date" required></div><div><label for="fMin">Exact minutes</label><input id="fMin" type="number" min="1" step="1" required></div>
    <div><label for="fType">Type</label><select id="fType"></select></div><div><label for="fPlat">Platform</label><input id="fPlat" list="plats" placeholder="Any: HTB, TryHackMe, a book…"><datalist id="plats"></datalist></div>
    <div class="boxonly hide"><label for="fDiff">Difficulty</label><select id="fDiff"><option>Easy</option><option>Medium</option><option>Hard</option><option>Insane</option></select></div>
    <div class="boxonly hide"><label for="fHelp">Help used</label><select id="fHelp"><option value="none">None, solo</option><option value="hint">A hint</option><option value="writeup">Writeup</option></select></div>
@@ -345,6 +380,35 @@ pre{margin:0;background:var(--zone);border-radius:12px;padding:14px;font:13px/1.
   <button class="btn big" id="fSave" type="submit">Log it</button><span class="msg" id="fMsg"></span>
  </form></div>
  <div id="winBody" class="win hide"></div>
+</div></div>
+
+<div class="ov" id="pfOv" role="dialog" aria-modal="true" aria-labelledby="pfH"><div class="sheet">
+ <header><h2 id="pfH">Add proof</h2><button class="x" type="button" data-pfclose aria-label="Close">×</button></header>
+ <p class="msg" id="pfFor" style="margin:-6px 0 14px"></p>
+ <form class="qf" id="pfF" autocomplete="off" novalidate>
+  <div class="pfk" role="group" aria-label="Kind of proof"><button type="button" data-pk="entry">A session</button><button type="button" data-pk="writeup">A writeup</button><button type="button" data-pk="project">A project</button><button type="button" data-pk="link">A link</button></div>
+  <div data-pkp="entry"><label for="pfE">Session that shows it</label><select id="pfE"></select></div>
+  <div data-pkp="writeup"><label for="pfW">Writeup</label><select id="pfW"></select></div>
+  <div data-pkp="project"><label for="pfP">Portfolio project</label><select id="pfP"></select></div>
+  <div data-pkp="link"><label for="pfL">Link to the work</label><input id="pfL" type="url" inputmode="url" placeholder="https://github.com/…"></div>
+  <button class="btn big" id="pfSave" type="submit">Save proof</button><span class="msg" id="pfMsg" role="status"></span>
+ </form>
+</div></div>
+<div class="ov" id="wuOv" role="dialog" aria-modal="true" aria-labelledby="wuH"><div class="sheet">
+ <header><h2 id="wuH">Writeup</h2><button class="x" type="button" data-wu-close aria-label="Close">×</button></header>
+ <form class="qf" id="wf" autocomplete="off">
+  <p class="msg" id="wuFrom" style="margin:-6px 0 0"></p>
+  <div class="row hide" id="wuAiRow"><button class="btn ghost" type="button" id="wuDraft">Draft with Claude</button><span class="msg" id="wuAi"></span></div>
+  <div><label for="wTitle">Title</label><input id="wTitle" required></div>
+  <div class="wsec"><label for="wDid">What I did</label><textarea id="wDid" placeholder="The lab, course or project, what you set out to do, and the steps you took."></textarea></div>
+  <div class="wsec"><label for="wFound">What I found</label><textarea id="wFound" placeholder="What you discovered: open services, a weakness, a log entry that gave it away, the answer."></textarea></div>
+  <div class="wsec"><label for="wLearned">What I learned</label><textarea id="wLearned" placeholder="The idea you could now explain to someone else, in your own words."></textarea></div>
+  <div class="wsec"><label for="wImprove">What I'd improve</label><textarea id="wImprove" placeholder="What you would do differently, automate, or study next."></textarea></div>
+  <div class="two"><div><label for="wMs">Counts toward</label><select id="wMs"></select></div><div><label for="wLink">Published at</label><input id="wLink" type="url" placeholder="https://github.com/…"></div></div>
+  <p class="msg" style="margin:0">Read every line before you publish. If you can't explain a sentence in an interview, rewrite it.</p>
+  <div class="row"><button class="btn" type="submit" id="wSave">Save draft</button><button class="btn ghost" type="button" id="wPub">Mark published</button></div>
+  <div class="row"><button class="link" type="button" id="wCopy">Copy Markdown</button><button class="link" type="button" id="wDl">Download .md</button><span class="msg" id="wMsg"></span></div>
+ </form>
 </div></div>
 
 <div class="ov ob" id="obOv" role="dialog" aria-modal="true" aria-labelledby="obH"><div class="sheet" id="ob"></div></div>
@@ -360,24 +424,26 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.1.0';
+const APP_VERSION='3.7.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
 const typeOf=e=>TYPE_ALIAS[e.type]||e.type||'Course / module';
 const PLATS=['HTB Academy','Hack The Box','TryHackMe','PortSwigger Academy','OverTheWire','picoCTF','LetsDefend','Blue Team Labs','Hack4u','Coursera','YouTube','Book','Home lab','Own project'];
 const MINS=[10,25,45,90],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const VIEWS=[['home','Today','i-home'],['quiz','Quiz','i-quiz'],['path','Path','i-path'],['jobs','Jobs','i-jobs'],['journey','Journey','i-star'],['me','Me','i-me']];
-const PHASES=[{"id": "ph1", "t": "Foundations", "d": "Linux, networking, the web, Python, Git", "weeks": "1-10", "hours": 50, "exit": "You can move around Linux without notes, explain what happens when you load a URL, and have two public repos.", "m": [{"id": "f1", "label": "Linux command line: files, permissions, processes, pipes, SSH", "res": ["HTB Academy: Linux Fundamentals", "OverTheWire Bandit (free)", "s4vitar Linux videos"]}, {"id": "f2", "label": "Networking: TCP/IP, DNS, HTTP, read a packet capture in Wireshark", "res": ["HTB Academy: Introduction to Networking", "Wireshark sample captures (free)"]}, {"id": "f3", "label": "Lab VM and a notes system set up"}, {"id": "f5", "label": "How web apps work: requests, cookies, sessions, APIs", "res": ["HTB Academy: Introduction to Web Applications, Web Requests"]}, {"id": "f6", "label": "Git and GitHub basics: commit, branch, README", "res": ["The Lab Log repo itself is the practice"]}, {"id": "f4", "label": "Ship a small Python tool on GitHub (port scanner or log parser)", "proof": true}, {"id": "f7", "label": "Publish 2 short 'what I learned' writeups", "proof": true, "target": 2}]}, {"id": "ph2", "t": "Defend and assess", "d": "The skills the three entry roles share, plus your healthcare edge", "weeks": "11-28", "hours": 90, "exit": "You have a HIPAA risk assessment and a home SOC lab investigation published, and you can talk through both in an interview.", "m": [{"id": "d1", "label": "HIPAA Security Rule and NIST CSF 2.0: know the safeguards and how a risk analysis works", "res": ["HHS Security Risk Assessment (SRA) Tool (free)", "NIST CSF 2.0 quick start guides (free)"]}, {"id": "d2", "label": "Project: HIPAA security risk assessment with a risk register (AssuroFlow or a fictional Medicare agency)", "proof": true}, {"id": "d3", "label": "Windows and Active Directory basics: users, groups, event logs", "res": ["HTB Academy: Windows Fundamentals, Introduction to Active Directory"]}, {"id": "d4", "label": "Logs and SIEM: search, build a detection, triage an alert", "res": ["HTB Academy: Security Monitoring & SIEM Fundamentals", "Wazuh or Splunk free tier", "TryHackMe SOC rooms"]}, {"id": "d5", "label": "Incident response process and phishing email analysis", "res": ["HTB Academy: Incident Handling Process"]}, {"id": "d6", "label": "Vulnerability scanning: Nmap and one scanner, then rank and explain the findings", "res": ["HTB Academy: Network Enumeration with Nmap", "Nessus Essentials (free)"]}, {"id": "d7", "label": "Project: home SOC lab. Attack your own VM, detect it in the SIEM, write up the investigation", "proof": true}, {"id": "d8", "label": "AI as a co-worker: run 3 investigations with an AI assistant and document where it was wrong", "proof": true, "target": 3}]}, {"id": "ph3", "t": "Get hired", "d": "Web security proof piece, CV, applications. Overlaps with the end of phase 2", "weeks": "24-44", "hours": 80, "exit": "A role is at 70% readiness, your portfolio is public, and you are sending tailored applications every week.", "m": [{"id": "w2", "label": "OWASP Top 10: explain each one and find it in a lab", "res": ["PortSwigger Web Security Academy (free)", "HTB Academy: Web Attacks"]}, {"id": "w1", "label": "Comfortable with a web proxy (Burp Suite)", "res": ["HTB Academy: Using Web Proxies"]}, {"id": "w4", "label": "Project: security review of AssuroFlow with written findings and fixes", "proof": true}, {"id": "h1", "label": "Take on a security task at your current job (HIPAA risk analysis, vendor review, phishing awareness)", "proof": true}, {"id": "h2", "label": "CV and LinkedIn rewritten around projects and the Medicare background", "proof": true}, {"id": "h3", "label": "Portfolio page live with at least 3 proof pieces", "proof": true}, {"id": "h4", "label": "Interview prep: 20 common questions answered out loud, 3 project stories ready"}, {"id": "h5", "label": "25 tailored applications sent", "target": 25, "source": "applications"}, {"id": "h6", "label": "Talk to 5 people who work in security (meetups, LinkedIn, healthcare security groups)", "target": 5}]}, {"id": "ph4", "t": "Offensive core", "d": "Keep studying after the job lands: enumeration, web attacks, privilege escalation, AD", "weeks": "45-90", "hours": 230, "exit": "You can take an easy box from scan to root alone, with your own methodology notes.", "m": [{"id": "w3", "label": "Personal enumeration methodology note"}, {"id": "a_easy", "label": "10 easy boxes solo, any platform", "target": 10, "source": "log"}, {"id": "o1", "label": "Web attacks in depth: injection, auth, access control, file upload, SSRF"}, {"id": "p1", "label": "Linux privilege escalation"}, {"id": "p2", "label": "Windows privilege escalation"}, {"id": "p3", "label": "Active Directory enumeration and attacks"}, {"id": "a_med", "label": "5 medium boxes, one hint at most", "target": 5, "source": "log"}, {"id": "o2", "label": "Publish 5 box or lab writeups", "proof": true, "target": 5}]}, {"id": "ph5", "t": "Pentester transition", "d": "Reports, specialisation and the move into an offensive role", "weeks": "90+", "hours": null, "exit": "You can run a full test and write the report, which is what pentest leads hire on.", "m": [{"id": "c2", "label": "Write a full practice pentest report", "proof": true}, {"id": "t1", "label": "Finish a multi-machine lab or network end to end"}, {"id": "t2", "label": "One real-world finding: bug bounty, responsible disclosure, or an authorised test at work", "proof": true}, {"id": "t3", "label": "Pick a specialism and go deep: web/API, cloud, AD, or AI/LLM application testing"}, {"id": "t4", "label": "Ask for offensive work in your job (vuln validation, purple team, internal test)"}, {"id": "t5", "label": "Apply to junior pentest or offensive security roles"}]}];
-const RANKS=["Newbie", "Terminal Tourist", "Packet Sniffer", "Script Smith", "Log Reader", "Risk Spotter", "Alert Triager", "Lab Builder", "Bug Spotter", "Junior Analyst", "Analyst", "Enum Grinder", "Privesc Hopper", "AD Wanderer", "Junior Pentester"];
+const VIEWS=[['home','Today','i-home'],['quiz','Quiz','i-quiz'],['path','Path','i-path'],['jobs','Jobs','i-jobs'],['me','Me','i-me']];
+const PHASES=[{"id": "ph1", "t": "Foundations", "d": "Linux, networking, the web, Python, Git", "weeks": "1-10", "hours": 50, "exit": "You can move around Linux without notes, explain what happens when you load a URL, and have two public repos.", "m": [{"id": "f1", "label": "Linux command line: files, permissions, processes, pipes, SSH", "res": ["HTB Academy: Linux Fundamentals", "OverTheWire Bandit (free)", "s4vitar Linux videos"]}, {"id": "f2", "label": "Networking: TCP/IP, DNS, HTTP, read a packet capture in Wireshark", "res": ["HTB Academy: Introduction to Networking", "Wireshark sample captures (free)"]}, {"id": "f3", "label": "Lab VM and a notes system set up"}, {"id": "f5", "label": "How web apps work: requests, cookies, sessions, APIs", "res": ["HTB Academy: Introduction to Web Applications, Web Requests"]}, {"id": "f6", "label": "Git and GitHub basics: commit, branch, README", "res": ["The Lab Log repo itself is the practice"]}, {"id": "f4", "label": "Ship a small Python tool on GitHub (port scanner or log parser)", "proof": true}, {"id": "f7", "label": "Publish 2 short 'what I learned' writeups", "proof": true, "target": 2}]}, {"id": "ph2", "t": "Defend and assess", "d": "The skills the three entry roles share, plus your healthcare edge", "weeks": "11-28", "hours": 90, "exit": "You have a HIPAA risk assessment and a home SOC lab investigation published, and you can talk through both in an interview.", "m": [{"id": "d1", "label": "HIPAA Security Rule and NIST CSF 2.0: know the safeguards and how a risk analysis works", "res": ["HHS Security Risk Assessment (SRA) Tool (free)", "NIST CSF 2.0 quick start guides (free)"]}, {"id": "d2", "label": "Project: HIPAA security risk assessment with a risk register (AssuroFlow or a fictional Medicare agency)", "proof": true}, {"id": "d3", "label": "Windows and Active Directory basics: users, groups, event logs", "res": ["HTB Academy: Windows Fundamentals, Introduction to Active Directory"]}, {"id": "d4", "label": "Logs and SIEM: search, build a detection, triage an alert", "res": ["HTB Academy: Security Monitoring & SIEM Fundamentals", "Wazuh or Splunk free tier", "TryHackMe SOC rooms"]}, {"id": "d5", "label": "Incident response process and phishing email analysis", "res": ["HTB Academy: Incident Handling Process"]}, {"id": "d6", "label": "Vulnerability scanning: Nmap and one scanner, then rank and explain the findings", "res": ["HTB Academy: Network Enumeration with Nmap", "Nessus Essentials (free)"]}, {"id": "d7", "label": "Project: home SOC lab. Attack your own VM, detect it in the SIEM, write up the investigation", "proof": true}, {"id": "d8", "label": "AI as a co-worker: run 3 investigations with an AI assistant and document where it was wrong", "proof": true, "target": 3}]}, {"id": "ph3", "t": "Get hired", "d": "Web security proof piece, CV, applications. Overlaps with the end of phase 2", "weeks": "24-44", "hours": 80, "exit": "A role is at 70% readiness, your portfolio is public, and you are sending tailored applications every week.", "m": [{"id": "w2", "label": "OWASP Top 10: explain each one and find it in a lab", "res": ["PortSwigger Web Security Academy (free)", "HTB Academy: Web Attacks"]}, {"id": "w1", "label": "Comfortable with a web proxy (Burp Suite)", "res": ["HTB Academy: Using Web Proxies"]}, {"id": "w4", "label": "Project: security review of AssuroFlow with written findings and fixes", "proof": true}, {"id": "h1", "label": "Take on a security task at your current job (HIPAA risk analysis, vendor review, phishing awareness)", "proof": true}, {"id": "h2", "label": "CV and LinkedIn rewritten around projects and the Medicare background", "proof": true}, {"id": "h3", "label": "Portfolio page live with at least 3 proof pieces", "proof": true}, {"id": "h4", "label": "Interview prep: 20 common questions answered out loud, 3 project stories ready"}, {"id": "h7", "label": "Walk through the Lab Log code until you can explain every part of it, because interviewers probe your projects"}, {"id": "h5", "label": "25 tailored applications sent", "target": 25, "source": "applications"}, {"id": "h6", "label": "Talk to 5 people who work in security (meetups, LinkedIn, healthcare security groups)", "target": 5}]}, {"id": "ph4", "t": "Offensive core", "d": "Keep studying after the job lands: enumeration, web attacks, privilege escalation, AD", "weeks": "45-90", "hours": 230, "exit": "You can take an easy box from scan to root alone, with your own methodology notes.", "m": [{"id": "w3", "label": "Personal enumeration methodology note"}, {"id": "a_easy", "label": "10 easy boxes solo, any platform", "target": 10, "source": "log"}, {"id": "o1", "label": "Web attacks in depth: injection, auth, access control, file upload, SSRF"}, {"id": "p1", "label": "Linux privilege escalation"}, {"id": "p2", "label": "Windows privilege escalation"}, {"id": "p3", "label": "Active Directory enumeration and attacks"}, {"id": "a_med", "label": "5 medium boxes, one hint at most", "target": 5, "source": "log"}, {"id": "o2", "label": "Publish 5 box or lab writeups", "proof": true, "target": 5}]}, {"id": "ph5", "t": "Pentester transition", "d": "Reports, specialisation and the move into an offensive role", "weeks": "90+", "hours": null, "exit": "You can run a full test and write the report, which is what pentest leads hire on.", "m": [{"id": "c2", "label": "Write a full practice pentest report", "proof": true}, {"id": "t1", "label": "Finish a multi-machine lab or network end to end"}, {"id": "t2", "label": "One real-world finding: bug bounty, responsible disclosure, or an authorised test at work", "proof": true}, {"id": "t3", "label": "Pick a specialism and go deep: web/API, cloud, AD, or AI/LLM application testing"}, {"id": "t4", "label": "Ask for offensive work in your job (vuln validation, purple team, internal test)"}, {"id": "t5", "label": "Apply to junior pentest or offensive security roles"}]}];
+const RANKS=["Newbie", "Script Smith", "Alert Triager", "Junior Analyst", "Privesc Hopper", "Junior Pentester"];
 const ROLES=[{"id": "grc", "t": "Healthcare security / compliance analyst", "d": "Your fastest door. Risk assessments, policies, audit evidence, vendor reviews. Employers ask for HIPAA knowledge and time in a regulated environment, and you already have both."}, {"id": "soc", "t": "SOC / security analyst", "d": "Still the most common entry title, but AI now does much of the first-pass alert triage. The junior job is shifting to checking AI investigations, tuning detections and clear case notes."}, {"id": "vuln", "t": "Junior vulnerability / AppSec analyst", "d": "Closest to pentesting. Scan, verify, prioritise and write findings. Proof piece: the AssuroFlow review."}];
 const SKILLS=[["linux", "Linux command line", ["soc", "grc", "vuln"]], ["net", "TCP/IP, DNS, HTTP basics", ["soc", "grc", "vuln"]], ["script", "Python or Bash scripting", ["soc", "vuln"]], ["git", "Git and GitHub", ["soc", "vuln"]], ["win", "Windows & Active Directory basics", ["soc", "grc"]], ["siem", "SIEM & log analysis", ["soc"]], ["ir", "Incident response process", ["soc", "grc"]], ["phish", "Phishing & email analysis", ["soc"]], ["hipaa", "HIPAA Security Rule & healthcare compliance", ["grc"]], ["risk", "Risk assessment & risk register (NIST CSF 2.0)", ["grc"]], ["vendor", "Vendor / third-party security review", ["grc"]], ["web", "OWASP Top 10 & web proxy", ["vuln"]], ["scan", "Vulnerability scanning & prioritising", ["soc", "vuln"]], ["cloud", "Cloud basics (identity and access)", ["grc", "vuln"]], ["ai", "Working with AI tools and checking their output", ["soc", "grc", "vuln"]], ["report", "Clear written findings", ["soc", "grc", "vuln"]], ["talk", "Explaining risk to non-technical people", ["soc", "grc", "vuln"]], ["folio", "3+ public projects or writeups", ["soc", "grc", "vuln"]]];
+const SKILL_MS={"linux":["f1","p1"],"net":["f2","f5"],"script":["f4"],"git":["f6","f4"],"win":["d3","p2","p3"],"siem":["d4","d7"],"ir":["d5","d7"],"phish":["d5"],"hipaa":["d1","d2"],"risk":["d1","d2"],"vendor":["h1"],"web":["w2","w1","w4","o1"],"scan":["d6","w3"],"cloud":[],"ai":["d8"],"report":["f7","d2","d7","w4","o2","c2"],"talk":["h1","h2","h4","h6"],"folio":["f7","h3","o2"]};
+const MS_KW={"p1":"linux priv","p2":"windows priv","p3":"active directory (enum|attack)|kerberoast|bloodhound|\\bad (enum|attack)","d7":"soc lab|home soc","d2":"risk assessment|risk register|\\bsra\\b","w4":"assuroflow","c2":"pentest report","o2":"(box|machine|lab) write-?up","f7":"write-?up|blog post","f4":"python|port scanner|log parser","w3":"methodology","d6":"nmap|nessus|openvas|vuln\\w* scan","o1":"ssrf|file upload|command injection|access control|web attack","w2":"owasp|sql ?injection|sqli|\\bxss\\b","w1":"burp|web proxy|\\bzap\\b","d4":"siem|splunk|wazuh|elastic|detection|log analysis|security monitoring","d5":"incident|phish|email analysis","d1":"hipaa|nist|\\bcsf\\b","d3":"windows|active directory","d8":"\\bai\\b|\\bllm|chatgpt","f2":"network|wireshark|tcp|\\bdns\\b|packet|subnet","f5":"web app|web request|\\bhttp|cookie|\\bapi\\b","f6":"\\bgit","f1":"linux|bandit|bash|shell|\\bssh\\b|permissions","f3":"lab vm|virtualbox|vmware|\\bkali\\b|parrot|obsidian|notes system","h1":"vendor review","h2":"\\bcv\\b|resume|linkedin","h3":"portfolio","h4":"interview","h5":"job application","h6":"meetup|coffee chat","t1":"pro ?lab|multi-machine","t2":"bug bounty|disclosure"};
 const IDEAS=["Lab Log study platform (this app, public repo)", "Python port scanner or log parser", "HIPAA security risk assessment with risk register", "Home SOC lab investigation (Wazuh)", "AI-assisted investigations: where the AI was wrong", "AssuroFlow security review", "5 box or lab writeups", "Full practice pentest report"];
 const GOAL_SUGG=[{"t": "CompTIA Security+", "why": "The one cert that works as an HR filter: listed in roughly 70% of entry-level SOC postings. Worth it if SOC is the target; the two healthcare GRC postings checked listed no cert.", "when": "Phase 3"}, {"t": "A hands-on blue team cert (HTB CDSA, BTL1, THM SAL1 or Microsoft SC-200)", "why": "Practical proof for SOC roles. Pick one at most.", "when": "Phase 3"}, {"t": "A hands-on pentest cert (HTB CPTS or OSCP)", "why": "CPTS fits the HTB subscription; OSCP is the one hiring leads name most. Only after phase 4.", "when": "Phase 5"}];
 const PST=['Idea','In progress','Done'],AST=['Saved','Applied','Interview','Offer','Rejected'];
 const DEF={weeklyGoal:300,planDays:[2,3,4,5,6],focus:'Linux Fundamentals',slot:'06:15',onboarded:false,cue:'',backup:'',pauses:[]};
 const BACKDATE_FROM='2026-12-09';// sessions created from this day on get streak credit only if dated at most 2 days back; older entries keep theirs
-let db=null,entries=[],done={},counts={},settings={...DEF},career={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],desk=null,sample=null,localMode=false;
+let db=null,entries=[],done={},counts={},settings={...DEF},career={},cproof={},rproof={},quiz={cards:{},days:{}},projects=[],apps=[],goals=[],writeups=[],desk=null,sample=null,localMode=false;
 let canWrite=true,loaded=false,setLoaded=false,selMin=45,editId=null,prevL=0,prevB=null,view='home';
 let mem={};try{mem=JSON.parse(localStorage.getItem('lablog.quick')||'{}')}catch(e){}
 if(MINS.includes(+mem.min))selMin=+mem.min;
@@ -415,15 +481,41 @@ const autoCount=id=>id==='a_easy'?entries.filter(e=>isLab(e)&&e.difficulty==='Ea
 function xpOf(e){let x=+e.minutes||0;if(e.learned)x+=15;
  if(isLab(e)&&e.status==='done'){const b={Easy:50,Medium:100,Hard:200,Insane:300}[e.difficulty]||50;x+=e.help==='none'?b:e.help==='hint'?b/2:10}return Math.round(x)}
 const MS=PHASES.flatMap(p=>p.m);
-const msCount=m=>m.source==='log'?autoCount(m.id):m.source==='applications'?apps.filter(a=>a.status!=='Saved').length:(+counts[m.id]||0);
+const WU_MS=['f7','o2'],wuPub=w=>w.status==='Published',wuCount=id=>writeups.filter(w=>wuPub(w)&&w.ms===id).length;
+/* Sessions link to a milestone in entries/*.ms ('' = none). Sessions saved before v3.1 have no ms key: msOf guesses from title and tags, never written back. */
+const msById=id=>MS.find(m=>m.id===id),phaseOf=id=>PHASES.find(p=>p.m.some(m=>m.id===id));
+const MS_RE=Object.entries(MS_KW).map(([id,k])=>[id,new RegExp(k,'i')]);
+const msOf=e=>typeof e.ms==='string'?(msById(e.ms)?e.ms:''):((MS_RE.find(r=>r[1].test(e.title+' '+(e.tags||'')))||[])[0]||'');
+const msMins=()=>{const t={};for(const e of entries){const m=msOf(e);if(m)t[m]=(t[m]||0)+(+e.minutes||0)}return t};
+const msShort=m=>{const x=m.label.replace(/^Project: /,'').split(/[:.,(]/)[0].trim();return x.length>34?x.slice(0,32).trim()+'…':x};
+const hrs=m=>{const h=m/60;return (h<10?String(+h.toFixed(1)):Math.round(h))+' h'};
+const msCount=m=>m.source==='log'?autoCount(m.id):m.source==='applications'?apps.filter(a=>a.status!=='Saved').length:(+counts[m.id]||0)+wuCount(m.id);
 const msDone=m=>m.target?msCount(m)>=m.target:!!done[m.id];
 const questsFor=k=>[entries.some(e=>e.date===k),entries.some(e=>e.date===k&&e.learned),(+quiz.days?.[k]||0)>0];
 function totalXP(){let clears=0;for(const k of new Set(entries.map(e=>e.date)))if(questsFor(k).every(Boolean))clears++;
  return entries.reduce((s,e)=>s+xpOf(e),0)+MS.filter(msDone).length*100+Object.values(quiz.cards||{}).reduce((s,c)=>s+5*(+c.ok||0),0)
   +projects.filter(p=>p.status==='Done').length*150+apps.filter(a=>a.status!=='Saved').length*25+Object.values(career).filter(Boolean).length*30+clears*25+goals.filter(g=>g.status==='Done').length*200}
+const curPhase=()=>PHASES.find(p=>!p.m.every(msDone))||null;
+function nowMs(){const l=entries.length?msById(msOf(entries[0])):null;if(l&&!msDone(l))return l;const p=curPhase();return p?p.m.find(m=>!msDone(m)&&!m.source)||p.m.find(m=>!msDone(m)):null}
+function paceTxt(p,mm){const ids=new Set(p.m.map(m=>m.id)),ds=entries.filter(e=>ids.has(msOf(e))).map(e=>e.date),mins=p.m.reduce((a,m)=>a+(mm[m.id]||0),0);
+ let t=hrs(mins).replace(' h','')+' of about '+(p.hours?p.hours+' hours':'?');const w=String(p.weeks).match(/^(\d+)-(\d+)$/);if(!p.hours||!w||!ds.length)return t;
+ const span=(+w[2])-(+w[1])+1,days=Math.max(1,Math.round((day0(new Date())-parse(ds.reduce((a,b)=>a<b?a:b)))/864e5)+1),exp=p.hours*60*Math.min(1,days/(span*7)),gap=exp-mins;
+ return t+' · week '+Math.ceil(days/7)+' of about '+span+' · '+(gap<=Math.max(60,exp*.1)?'on pace':hrs(gap)+' behind pace')}
 const lvlOf=xp=>{let L=1;while(xp>=75*L*(L+1))L++;return L};
-const rank=L=>RANKS[Math.min(L,RANKS.length)-1]+(L>RANKS.length?' +'+(L-RANKS.length):'');
-const roleReady=r=>{const s=SKILLS.filter(k=>k[2].includes(r));return Math.round(s.filter(k=>career[k[0]]).length/s.length*100)};
+/* ranks follow finished phases; readiness counts only skills with proof */
+const rankAt=()=>{let i=0;while(i<PHASES.length&&PHASES[i].m.every(msDone))i++;return Math.min(i,RANKS.length-1)};
+const rank=()=>RANKS[rankAt()];
+const proofOk=p=>!!p&&(p.kind==='entry'?entries.some(e=>e.id===p.ref):p.kind==='project'?projects.some(x=>x.id===p.ref):p.kind==='writeup'?writeups.some(w=>w.id===p.ref):p.kind==='link'&&okUrl(p.ref));
+const proofOf=(map,id)=>(Array.isArray(map[id])?map[id]:[]).filter(proofOk);
+const proofLabel=p=>{if(p.kind==='entry'){const e=entries.find(x=>x.id===p.ref);return {t:'Session: '+e.title+' ('+e.date+')'}}
+ if(p.kind==='project'){const x=projects.find(y=>y.id===p.ref);return {t:'Project: '+x.title,href:okUrl(x.link)?x.link:''}}
+ if(p.kind==='writeup'){const w=writeups.find(y=>y.id===p.ref);return {t:'Writeup: '+w.title+(wuPub(w)?'':' (draft)'),href:okUrl(w.link)?w.link:''}}
+ return {t:p.ref.replace(/^https:\/\//,'').replace(/\/$/,''),href:p.ref}};
+const skProven=id=>!!career[id]&&proofOf(cproof,id).length>0;
+const skFrom=id=>career[id]?null:MS.find(m=>(SKILL_MS[id]||[]).includes(m.id)&&msDone(m));
+const roleSk=r=>SKILLS.filter(k=>k[2].includes(r));
+const roleReady=r=>{const s=roleSk(r);return Math.round(s.filter(k=>skProven(k[0])).length/s.length*100)};
+const roleClaimed=r=>{const s=roleSk(r);return Math.round(s.filter(k=>career[k[0]]).length/s.length*100)};
 const BADGES=[
  ['First session','Log anything',S=>entries.length>0],['Never zero','Save a bad day with 10–15 min',S=>entries.some(e=>+e.minutes>0&&+e.minutes<=15)],
  ['Quest clear','Finish all 3 daily quests',S=>[...new Set(entries.map(e=>e.date))].some(k=>questsFor(k).every(Boolean))],
@@ -441,10 +533,12 @@ function stats(){const bd=minsByDay(),st=streakInfo(bd),wk=monday(new Date());le
 /* ---------- navigation ---------- */
 const tabHtml=v=>`<a class="tab" href="#${v[0]}" data-tab="${v[0]}"><svg aria-hidden="true"><use href="#${v[2]}"/></svg>${v[1]}</a>`;
 $('railTabs').innerHTML=VIEWS.map(tabHtml).join('');$('bnav').innerHTML=VIEWS.map(tabHtml).join('');
-function go(){const h=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h)?h:'home';
+const SEG_ALIAS={journey:'career',career:'career',writeups:'writeups'};
+const setSeg=n=>{$$('[data-seg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.seg===n));$$('[data-pane]').forEach(p=>p.classList.toggle('hide',p.dataset.pane!==n))};
+function go(){let h=location.hash.slice(1);if(SEG_ALIAS[h]){setSeg(SEG_ALIAS[h]);h='jobs'}view=VIEWS.some(v=>v[0]===h)?h:'home';
  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
  $$('[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('vTitle').textContent={home:'Today',quiz:'Recall drill',path:'Your path',jobs:'First cyber job',journey:'My journey',me:'You'}[view];scrollTo(0,0)}
+ $('vTitle').textContent={home:'Today',quiz:'Recall drill',path:'Your path',jobs:'First cyber job',me:'You'}[view];scrollTo(0,0)}
 addEventListener('hashchange',go);
 
 /* ---------- render ---------- */
@@ -452,7 +546,7 @@ function render(){
  const S=stats(),{bd,st,week,xp}=S,today=new Date(),tk=ymd(today),P=plan(),goal=settings.weeklyGoal;
  const L=lvlOf(xp),lo=75*(L-1)*L,hi=75*L*(L+1);
  $('pStreak').textContent=st.cur;$('pFrz').textContent=st.fr;$('pLvl').textContent='Lv '+L;
- if(loaded&&prevL&&L>prevL)toast('Level up! You are now '+rank(L));if(loaded)prevL=L;
+ if(loaded&&prevL&&L>prevL)toast('Level up! Level '+L);if(loaded)prevL=L;
  const last=entries.reduce((a,e)=>!a||String(e.createdAt)>String(a.createdAt)?e:a,null),logged=!!bd[tk],planned=P.has(today.getDay()),startK=entries.length?entries.reduce((m,e)=>e.date<m?e.date:m,'9999-12-31'):tk;
  const nextStep=last&&last.stuck?last.stuck:'Open '+(settings.focus||'your current module')+' and do the next section.',pz=pauseNow(),pTxt=planTxt();
  const [sh,sm]=String(settings.slot||'').split(':').map(Number),late=!isNaN(sh)&&today.getHours()*60+today.getMinutes()>=sh*60+(sm||0)+60;
@@ -474,49 +568,85 @@ function render(){
  for(let i=0;i<7;i++){const d=addDays(wk,i),kk=ymd(d),m=bd[kk]||0,pl=P.has(d.getDay()),frz=st.frzDays.has(kk);
   const pzd=paused(kk);ds+=`<button type="button" class="dot${pl&&!pzd?' plan':''}${m?' hit':''}${frz?' frz':''}${pzd&&!m?' pz':''}${st.repDays.has(kk)?' rep':''}${pl&&!m&&!frz&&!pzd&&kk<tk&&kk>startK?' miss':''}${kk===tk?' now':''}" data-go="me" title="${DN[d.getDay()]}: ${m} min${pzd?' (paused)':st.repDays.has(kk)?' (streak repaired)':pl?'':' (rest day)'}"><i></i>${DN[d.getDay()]}</button>`}
  $('dots').innerHTML=ds;
- const qs=questsFor(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],['Nail one quiz card','Two minutes in the Quiz tab.','quiz']];
+ const qs=questsFor(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],['Do your recall',(()=>{const n=dueCards().length;return n?n+' card'+(n>1?'s':'')+' due. A few minutes in the Quiz tab.':'Nothing due. Answer a harder question.'})(),'quiz']];
  $('quests').innerHTML=QN.map((q,i)=>`<div class="quest${qs[i]?' ok':''}"><span class="ck">${qs[i]?'✓':''}</span><div><b>${q[0]}</b><small>${q[1]}</small></div>${qs[i]?'':q[2]==='quiz'?'<a class="link" href="#quiz">Go</a>':'<button class="link" type="button" data-open="log">Go</button>'}</div>`).join('');
  $('qBonus').textContent=qs.every(Boolean)?'All clear: +25 XP':qs.filter(Boolean).length+'/3 · all 3 = +25 XP';
- $('hLvl').textContent='Level '+L;$('hRank').textContent=rank(L)+' → '+rank(L+1);$('hXp').textContent=xp+' XP';
+ const mm=msMins(),cm=nowMs(),cp=cm&&phaseOf(cm.id);
+ $('nowMs').innerHTML=!cm?'<div class="k">Roadmap</div><h2>Every phase is complete.</h2><p class="msg">Pick a specialism and keep going.</p>':(()=>{const n=cp.m.filter(msDone).length;
+  return `<div class="row" style="justify-content:space-between"><span class="k">Working toward</span><a class="link" href="#path">Path</a></div><h2>${esc(cm.label)}</h2>
+  <p class="msg">${mm[cm.id]?hrs(mm[cm.id])+' logged on this':'No sessions on this one yet'}${cm.target?' · '+Math.min(msCount(cm),cm.target)+'/'+cm.target+' done':''}${cm.res?' · Try: '+esc(cm.res[0]):''}</p>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><b>Phase ${PHASES.indexOf(cp)+1}: ${esc(cp.t)}</b><span class="msg num">${n}/${cp.m.length} milestones</span></div>
+  <div class="bar"><i style="width:${Math.round(n/cp.m.length*100)}%"></i></div><p class="msg">${esc(paceTxt(cp,mm))}</p>`})();
+ $('hLvl').textContent='Level '+L;const ri=rankAt(),np=PHASES[ri];$('hRank').textContent=ri>=RANKS.length-1?'Rank: '+RANKS[ri]+' · top rank':`Rank: ${RANKS[ri]} · next: ${RANKS[ri+1]} when ${np.t} is done (${np.m.filter(msDone).length}/${np.m.length})`;$('hXp').textContent=xp+' XP';
  $('hBar').style.width=Math.round((xp-lo)/(hi-lo)*100)+'%';$('hToGo').textContent=(hi-xp)+' XP to level '+(L+1);
  const got=BADGES.map(b=>!!b[2](S)),ni=got.indexOf(false);
  $('hNext').innerHTML=ni<0?'<span class="msg">Every badge unlocked.</span>':`${shield(false)}<div><b>Next badge: ${esc(BADGES[ni][0])}</b><div class="msg">${esc(BADGES[ni][1])}</div></div>`;
  const pct=Math.min(100,Math.round(week/goal*100));$('wkMin').textContent=week+' / '+goal+' min';$('wkBar').style.width=pct+'%';
  $('wkTxt').textContent=week>=goal?'Weekly goal met. Anything more is bonus.':'About '+Math.ceil((goal-week)/45)+' more 45-minute sessions to hit your goal.';
- renderQuiz();renderPath();renderJobs();renderMe(S,got);renderJourney(S,got);
+ renderQuiz();renderPath();renderJobs();renderWu();renderMe(S,got);renderJourney(S,got);
  if(loaded&&prevB)got.forEach((g,i)=>{if(g&&!prevB[i])toast('Badge unlocked: '+BADGES[i][0])});if(loaded)prevB=got;
 }
 
-let qCard=null,qOpen=false;
-function pickCard(){const cs=entries.filter(e=>e.learned);if(!cs.length){qCard=null;return}const C=quiz.cards||{};
- const pr=e=>{const c=C[e.id]||{};const days=c.last?(Date.now()-Date.parse(c.last))/864e5:30;return days-3*(+c.ok||0)+5*(+c.miss||0)+Math.random()*2-(qCard&&e.id===qCard.id&&cs.length>1?99:0)};
- qCard=cs.reduce((a,b)=>pr(b)>pr(a)?b:a);qOpen=false}
+let qCard=null,qOpen=false,qEdit=false,qSkip=new Set(),quizLoaded=false;
+/* spaced recall: a card is due 1 day after its note, then 3, 7, 16, 35 days after each nail; a miss starts it over */
+const IV=[1,3,7,16,35],QCAP=10,seenDay=c=>c.last?ymd(new Date(c.last)):'';
+function cardOf(e){const c=quiz.cards?.[e.id]||{};if(c.due)return c;
+ /* cards saved before 3.1 have ok/miss/last but no due date: derive one and keep the old fields */
+ const lv=Math.max(0,Math.min(IV.length-1,(+c.ok||0)-Math.ceil(+c.miss||0)));
+ return {...c,lv,due:ymd(addDays(c.last?day0(new Date(c.last)):parse(e.date),IV[c.last?lv:0]))}}
+function dueCards(){const tk=ymd(new Date()),seen=Object.values(quiz.cards||{}).filter(c=>seenDay(c)===tk).length;
+ return entries.filter(e=>e.learned).map(e=>[e,cardOf(e).due]).filter(x=>x[1]<=tk).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0).slice(0,Math.max(0,QCAP-seen)).map(x=>x[0])}
+function pickCard(){const d=dueCards();let n=d.find(e=>!qSkip.has(e.id));if(!n&&d.length){qSkip.clear();n=d[0]}qCard=n||null;qOpen=qEdit=false}
+const qText=e=>{const c=quiz.cards?.[e.id];return c?.q&&c.qn===e.learned?c.q:''};
 function renderQuiz(){
- if(qCard&&!entries.find(e=>e.id===qCard.id))qCard=null;if(!qCard)pickCard();const C=Object.values(quiz.cards||{});
- $('qStats').textContent=entries.filter(e=>e.learned).length+' cards · '+C.reduce((a,c)=>a+(+c.ok||0),0)+' nailed · '+Math.round(C.reduce((a,c)=>a+(+c.miss||0),0))+' misses';
- if(!qCard){$('fc').innerHTML='<div class="empty">No cards yet. Each "learned" note you log becomes a card here.</div>';return}
- $('fc').innerHTML=`<div class="msg">${esc(qCard.date)}</div><div class="q">What did you learn in "${esc(qCard.title)}"? Explain it out loud.</div>
-  ${qOpen?`<div class="a">${esc(qCard.learned)}</div><div class="row"><button class="btn" data-qr="ok" type="button">Nailed it</button><button class="btn ghost" data-qr="fuzzy" type="button">Fuzzy</button><button class="btn ghost" data-qr="miss" type="button">Forgot</button></div>`
-  :`<div class="row"><button class="btn" data-qr="show" type="button">Reveal</button><button class="btn ghost" data-qr="skip" type="button">Skip</button></div>`}`;
+ const due=dueCards(),all=entries.filter(e=>e.learned),C=Object.values(quiz.cards||{});
+ qCard=qCard&&due.find(e=>e.id===qCard.id)||null;if(!qCard)pickCard();
+ $('qStats').textContent=all.length+' cards · '+due.length+' due today · '+C.reduce((a,c)=>a+(+c.ok||0),0)+' nailed';
+ if(!all.length){$('fc').innerHTML='<div class="empty">No cards yet. Each "learned" note you log becomes a card here.</div>';return}
+ if(!qCard){const tk=ymd(new Date()),n=C.filter(c=>seenDay(c)===tk).length,wait=all.filter(e=>cardOf(e).due<=tk).length,nx=all.map(e=>cardOf(e).due).filter(d=>d>tk).sort()[0];
+  $('fc').innerHTML=`<div class="msg">Done for today ✓</div><div class="q">${n?n+' card'+(n>1?'s':'')+' reviewed. ':''}${wait?wait+' more wait for tomorrow, so the drill stays short.':nx?'Next card is due '+(nx===ymd(addDays(new Date(),1))?'tomorrow':esc(nx))+'.':'New notes come back tomorrow.'}</div>`;fillQuestions();return}
+ const q=qText(qCard),keep=qEdit&&$('qOwn')?{v:$('qOwn').value,f:document.activeElement===$('qOwn')}:null;
+ $('fc').innerHTML=`<div class="msg">${due.length} due today · ${esc(qCard.title)} · ${esc(qCard.date)}</div><div class="q">${q?esc(q):`What did you note in your "${esc(qCard.title)}" session on ${esc(qCard.date)}? Explain it out loud.`}</div>${!q&&sample&&canWrite&&!qEdit&&Date.now()>=qGenWait?'<div class="msg">Claude is writing a sharper question for this card.</div>':''}
+  ${qEdit?`<div><label for="qOwn">Your question for this card</label><input id="qOwn" maxlength="300" value="${esc(q)}" placeholder="A question your note answers"></div><div class="row"><button class="btn" data-qr="own" type="button">Save question</button><button class="btn ghost" data-qr="noedit" type="button">Cancel</button></div>`
+  :qOpen?`<div class="a">${esc(qCard.learned)}</div><div class="row"><button class="btn" data-qr="ok" type="button">Nailed it</button><button class="btn ghost" data-qr="fuzzy" type="button">Fuzzy</button><button class="btn ghost" data-qr="miss" type="button">Forgot</button></div>`
+  :`<div class="row"><button class="btn" data-qr="show" type="button">Reveal</button><button class="btn ghost" data-qr="skip" type="button">Skip</button>${canWrite?'<button class="link" data-qr="edit" type="button">'+(q?'Edit':'Write')+' question</button>':''}${q&&sample&&canWrite&&Date.now()>=qGenWait?'<button class="link" data-qr="redo" type="button">New question</button>':''}</div>`}`;
+ if(qEdit){if(keep)$('qOwn').value=keep.v;if(!keep||keep.f)$('qOwn').focus()}
+ fillQuestions();
 }
+/* Claude turns each note into one specific question, stored on the card with the note text it came from */
+let qGenBusy=false,qGenWait=0;
+async function fillQuestions(){
+ if(qGenBusy||!sample||!db||!canWrite||!loaded||!quizLoaded||Date.now()<qGenWait)return;
+ const due=new Set(dueCards().map(e=>e.id)),e=entries.filter(x=>x.learned&&!qText(x)).sort((a,b)=>due.has(b.id)-due.has(a.id))[0];if(!e)return;
+ qGenBusy=true;const note=e.learned;
+ try{const r=await sample.json(`Turn this study note into ONE flashcard question for active recall. The learner wrote it after studying "${e.title}". Note: "${note}". The note must be the clear answer. Do not give the answer away. Name the topic so the question makes sense on its own months from now. Under 25 words. Reply with JSON only: {"question": string}`,{modelTier:'quick'});
+  const q=String(r&&r.question||'').trim().slice(0,300);
+  if(q){quiz={...quiz,cards:{...(quiz.cards||{}),[e.id]:{...(quiz.cards?.[e.id]||{}),q,qn:note}}};saveQuiz()}else qGenWait=Date.now()+6e4}
+ catch(err){qGenWait=Date.now()+(err?.code==='not_granted'?864e5:6e4)}
+ qGenBusy=false;renderQuiz()}
+function pfLine(scope,id,map,o){const ps=(Array.isArray(map[id])?map[id]:[]).map((p,i)=>[p,i]).filter(x=>proofOk(x[0]));
+ if(!ps.length&&!o.need)return '';
+ return `<span class="pf">${ps.map(([p,i])=>{const l=proofLabel(p);return `<span>${l.href?`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`:esc(l.t)}${o.rm&&canWrite?`<button class="link del" type="button" data-pfx="${scope}:${id}:${i}" aria-label="Remove this proof">×</button>`:''}</span>`}).join(' · ')}${ps.length?'':'<span class="need">No proof yet.</span>'}${o.need&&canWrite?`<button class="link" type="button" data-pfadd="${scope}:${id}">${ps.length?'+ Add more':'Add proof'}</button>`:''}</span>`}
 function renderPath(){
  $('goals').innerHTML=goals.length?goals.map(g=>`<div class="goal${g.status==='Done'?' done':''}"><input type="checkbox" data-gd="${esc(g.id)}" ${g.status==='Done'?'checked':''} aria-label="Done: ${esc(g.title)}"><div><b>${esc(g.title)}</b><small>${esc(g.kind||'Goal')}${g.due?' · target '+esc(g.due):''}${g.doneAt?' · done '+esc(g.doneAt):''}</small></div><button class="link del" type="button" data-gx="${esc(g.id)}">Remove</button></div>`).join(''):'<div class="msg" style="padding:6px 0">No goals yet. Certs are optional: add one only if it helps the role you want.</div>';
  const haveG=new Set(goals.map(g=>g.title));$('gSugg').innerHTML=GOAL_SUGG.map((g,i)=>haveG.has(g.t)?'':`<button type="button" data-gs="${i}" title="${esc(g.why)}">+ ${esc(g.t)} (${esc(g.when)})</button>`).join('');
- let curSet=false;const open=new Set($$('#phases details[open]').map(d=>d.dataset.i));const first=!$('phases').children.length;
+ let curSet=false;const mm=msMins(),open=new Set($$('#phases details[open]').map(d=>d.dataset.i));const first=!$('phases').children.length;
  $('phases').innerHTML=PHASES.map((p,pi)=>{let n=0;const items=p.m.map(m=>{const ok=msDone(m);if(ok)n++;
-  const tag=(m.proof?' <span class="tag" style="background:color-mix(in srgb,var(--heat) 22%,transparent)">CV proof</span>':'');
-  const res=m.res?`<small style="display:block;margin:2px 0 0;white-space:normal">Try: ${esc(m.res.join(' · '))}</small>`:'';
-  const body=`<span style="flex:1">${esc(m.label)}${tag}${res}</span>`;
+  const tag=(m.proof?'<span class="tag">CV proof</span>':'');
+  const res=m.res||mm[m.id]?`<small style="display:block;margin:2px 0 0;white-space:normal">${[mm[m.id]?hrs(mm[m.id])+' logged':'',m.res?'Try: '+esc(m.res.join(' · ')):''].filter(Boolean).join(' · ')}</small>`:'';
+  const pf=m.proof?pfLine('ms',m.id,rproof,m.target?{}:{need:ok,rm:1}):'';
+  const wu=canWrite&&(m.proof||WU_MS.includes(m.id))?`<button class="link" type="button" data-wu-ms="${m.id}" style="display:block;font-size:13px">${WU_MS.includes(m.id)?'Write one':'Write it up'}</button>`:'';
+  const body=`<span style="flex:1">${esc(m.label)}${tag}${res}${pf}${wu}</span>`;
   if(m.target&&m.source)return `<div class="ms auto${ok?' done':''}"><input type="checkbox" disabled ${ok?'checked':''} aria-label="${esc(m.label)}">${body}<span class="n num">${Math.min(msCount(m),m.target)}/${m.target}</span></div>`;
   if(m.target)return `<div class="ms auto${ok?' done':''}"><input type="checkbox" disabled ${ok?'checked':''} aria-label="${esc(m.label)}">${body}<span class="row" style="gap:6px;flex:none"><button class="link" type="button" data-cnt="${m.id}" data-d="-1" aria-label="Minus one">−</button><span class="num">${Math.min(msCount(m),m.target)}/${m.target}</span><button class="link" type="button" data-cnt="${m.id}" data-d="1" aria-label="Plus one">+</button></span></div>`;
   return `<label class="ms${ok?' done':''}"><input type="checkbox" data-ms="${m.id}" ${ok?'checked':''} ${canWrite?'':'disabled'}>${body}</label>`}).join('');
   const fin=n===p.m.length,cur=!fin&&!curSet;if(cur)curSet=true;const isOpen=first?cur:open.has(String(pi))||cur;
   return `<details class="card phase${cur?' cur':''}${fin?' fin':''}" data-i="${pi}" ${isOpen?'open':''}><summary><span class="no">${fin?'✓':pi+1}</span><div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}${cur?' · you are here':''}</div><div class="msg num" style="font-size:12px">Weeks ${esc(p.weeks)}${p.hours?' · ~'+p.hours+' h':''}</div></div><span class="num msg">${n}/${p.m.length}</span></summary>
-   <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/p.m.length*100)}%"></i></div><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div></details>`}).join('');
+   <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/p.m.length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div></details>`}).join('');
 }
 function renderJobs(){
- $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id);return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px"><i style="width:${p}%"></i></div></div>`}).join('');
- $('skills').innerHTML=SKILLS.map(([id,l,r])=>`<label class="ms${career[id]?' done':''}"><input type="checkbox" data-sk="${id}" ${career[id]?'checked':''} ${canWrite?'':'disabled'}><span>${esc(l)}</span><small>${r.length===3?'all roles':r.map(x=>x.toUpperCase()).join(' · ')}</small></label>`).join('');
+ $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id),c=roleClaimed(r.id),gap=roleSk(r.id).filter(k=>career[k[0]]&&!skProven(k[0])).length;return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px;display:flex"><i style="width:${p}%"></i><i class="claim" style="width:${c-p}%"></i></div><div class="msg" style="margin-top:6px;font-size:13px">${gap?gap+' ticked skill'+(gap>1?'s need':' needs')+' proof to count':'Counts skills with proof'}</div></div>`}).join('');
+ $('skills').innerHTML=SKILLS.map(([id,l,r])=>{const on=!!career[id],from=skFrom(id);return `<label class="ms${on?' done':''}"><input type="checkbox" data-sk="${id}" ${on?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${esc(l)}${on?pfLine('sk',id,cproof,{need:1,rm:1}):from?`<span class="pf"><span class="need">Suggested:</span> you finished "${esc(from.label)}". Tick it and add proof.</span>`:''}</span><small>${r.length===3?'all roles':r.map(x=>x.toUpperCase()).join(' · ')}</small></label>`}).join('');
  const have=new Set(projects.map(p=>p.title));
  $('ideas').innerHTML=IDEAS.filter(i=>!have.has(i)).map(i=>`<button type="button" data-idea="${esc(i)}">+ ${esc(i)}</button>`).join('');
  const sel=(list,v,attr,id)=>`<select ${attr}="${esc(id)}" aria-label="Status">${list.map(s=>`<option${s===v?' selected':''}>${s}</option>`).join('')}</select>`;
@@ -536,7 +666,7 @@ function renderMe(S,got){
  $('cal').innerHTML=`<div class="months">${mons}</div><div class="wd"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="calg">${cells}</div>`;renderList();
  const from=ymd(addDays(today,-6)),wk=entries.filter(e=>e.date>=from&&e.date<=tk).sort((a,b)=>a.date<b.date?-1:1),L=lvlOf(S.xp);
  const lines=[`Lab Log weekly report (${from} to ${tk})`,`Total: ${wk.reduce((s,e)=>s+(+e.minutes||0),0)} min across ${new Set(wk.map(e=>e.date)).size} day(s), goal ${settings.weeklyGoal}`,
-  `Streak ${S.st.cur} (best ${S.st.best}, ${S.st.fr} freezes) · Weekly streak ${S.st.wk} (best ${S.st.wkBest}) · Level ${L} ${rank(L)} · ${S.xp} XP`,`Job readiness: ${ROLES.map(r=>r.t+' '+roleReady(r.id)+'%').join(', ')}`,''];
+  `Streak ${S.st.cur} (best ${S.st.best}, ${S.st.fr} freezes) · Weekly streak ${S.st.wk} (best ${S.st.wkBest}) · Level ${L} · Rank ${rank()} · ${S.xp} XP`,`Job readiness (skills with proof): ${ROLES.map(r=>r.t+' '+roleReady(r.id)+'%').join(', ')}`,''];
  if(!wk.length)lines.push('No sessions this week.');
  for(const e of wk){lines.push(`- ${e.date} · ${e.minutes} min · ${e.title} [${e.status}]`);if(e.learned)lines.push(`  Learned: ${e.learned}`);if(e.stuck)lines.push(`  Stuck/next: ${e.stuck}`)}
  $('rep').textContent=lines.join('\n');
@@ -548,43 +678,54 @@ function renderList(){
  if(!loaded)return;const q=$('q').value.trim().toLowerCase();
  const rows=entries.filter(e=>!q||[e.title,e.learned,e.stuck,e.tags].join(' ').toLowerCase().includes(q));
  $('list').innerHTML=!entries.length?'<div class="empty">No sessions yet.</div>':!rows.length?'<div class="empty">Nothing matches.</div>':rows.map(e=>`<article class="e"><h3>${esc(e.title)}</h3>
-  <div class="meta"><span class="num">${esc(e.date)}</span><span class="num">${esc(e.minutes)} min</span><span>${esc(typeOf(e))}</span>${e.platform?`<span>${esc(e.platform)}</span>`:''}<span class="num">+${xpOf(e)} XP</span></div>
+  <div class="meta"><span class="num">${esc(e.date)}</span><span class="num">${esc(e.minutes)} min</span><span>${esc(typeOf(e))}</span>${e.platform?`<span>${esc(e.platform)}</span>`:''}${msOf(e)?`<span title="${esc(msById(msOf(e)).label)}">${esc(msShort(msById(msOf(e))))}</span>`:''}<span class="num">+${xpOf(e)} XP</span></div>
   ${e.learned?`<p><b>Learned:</b> ${esc(e.learned)}</p>`:''}${e.stuck?`<p><b>Next:</b> ${esc(e.stuck)}</p>`:''}
-  ${canWrite?`<div class="row" style="gap:14px"><button class="link" data-ed="${esc(e.id)}" type="button">Edit</button><button class="link del" data-del="${esc(e.id)}" type="button">Delete</button></div>`:''}</article>`).join('');
+  ${canWrite?`<div class="row" style="gap:14px"><button class="link" data-ed="${esc(e.id)}" type="button">Edit</button><button class="link" data-wu-e="${esc(e.id)}" type="button">Write it up</button><button class="link del" data-del="${esc(e.id)}" type="button">Delete</button></div>`:''}</article>`).join('');
 }
 
 /* ---------- log sheet ---------- */
 $('fType').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
+$('fMs').innerHTML='<option value="">No milestone</option>'+PHASES.map((p,i)=>`<optgroup label="Phase ${i+1}: ${esc(p.t)}">${p.m.map(m=>`<option value="${m.id}">${esc(m.label)}</option>`).join('')}</optgroup>`).join('');
+const defMs=()=>{const e=entries[0];if(e){const l=msById(msOf(e));if(l&&!msDone(l))return l.id;if(e.ms==='')return ''}return nowMs()?.id||''};
+const msChips=()=>{const v=$('fMs').value,p=curPhase(),list=p?p.m.filter(m=>!msDone(m)):[];if(v&&!list.some(m=>m.id===v))list.unshift(msById(v));
+ $('msChips').innerHTML=list.map(m=>`<button type="button" class="chip mchip" data-msc="${m.id}" aria-pressed="${v===m.id}" title="${esc(m.label)}">${esc(msShort(m))}</button>`).join('')+`<button type="button" class="chip mchip" data-msc="" aria-pressed="${!v}">None</button>`};
 const chips=()=>{$('chips').innerHTML=MINS.map(m=>`<button type="button" class="chip" data-min="${m}" aria-pressed="${+$('fMin').value===m}">${m} min</button>`).join('')};
 const boxToggle=()=>$$('.boxonly').forEach(b=>b.classList.toggle('hide',$('fType').value!==LAB));
 let lastFocus=null;
-function openLog(e){lastFocus=document.activeElement;$('f').reset();editId=e?e.id:null;$('fMsg').textContent='';
+function openLog(e){timerLog=false;lastFocus=document.activeElement;$('f').reset();editId=e?e.id:null;$('fMsg').textContent='';
  $('fDate').value=e?e.date:ymd(new Date());$('fMin').value=e?e.minutes:selMin;$('fType').value=e?typeOf(e):(TYPES.includes(mem.type)?mem.type:TYPES[0]);$('fPlat').value=e?(e.platform||''):(mem.plat||'');
  $('plats').innerHTML=[...new Set([...entries.map(x=>x.platform),...PLATS].filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('');
  $('fTitle').value=e?e.title:(settings.focus||'');$('fLearn').value=e?.learned||'';$('fDiff').value=e?.difficulty||'Easy';$('fHelp').value=e?.help||'none';
- $('fStat').value=e?.status||'done';$('fTags').value=e?.tags||'';$('fStuck').value=e?.stuck||'';$('more').open=!!e;
+ $('fMs').value=e?msOf(e):defMs();$('fStat').value=e?.status||'done';$('fTags').value=e?.tags||'';$('fStuck').value=e?.stuck||'';$('more').open=!!e;
  $('logH').textContent=e?'Edit session':'Log a session';$('fSave').textContent=e?'Save changes':'Log it';
  $('recent').innerHTML=[...new Set([settings.focus,...entries.map(x=>x.title)].filter(Boolean))].slice(0,12).map(t=>`<option value="${esc(t)}">`).join('');
- boxToggle();chips();$('logBody').classList.remove('hide');$('winBody').classList.add('hide');$('logOv').classList.add('on');setTimeout(()=>$('fLearn').focus(),60)}
+ boxToggle();chips();msChips();$('logBody').classList.remove('hide');$('winBody').classList.add('hide');$('logOv').classList.add('on');setTimeout(()=>$('fLearn').focus(),60)}
 function closeLog(){if(winRef&&!$('winBody').classList.contains('hide'))saveNext();winRef=null;$('logOv').classList.remove('on');lastFocus?.focus?.()}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-open]')){ev.preventDefault();openLog();return}
  const g=ev.target.closest('[data-go]');if(g)location.hash=g.dataset.go;
  if(ev.target.closest('[data-close]')||ev.target===$('logOv'))closeLog();
  if(ev.target.closest('[data-install]'))doInstall()});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('logOv').classList.contains('on'))closeLog();
- if((ev.key==='n'||ev.key==='N')&&!ev.metaKey&&!ev.ctrlKey&&!ev.target.closest('input,textarea,select')&&!$('logOv').classList.contains('on')&&!$('obOv').classList.contains('on')){ev.preventDefault();openLog()}});
+const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const ov=[...$$('.ov.on')].pop();if(!ov)return;
+ const f=[...ov.querySelectorAll(FOCUSABLE)].filter(el=>el.offsetParent!==null||el===document.activeElement);if(!f.length){ev.preventDefault();return}
+ const a=f[0],z=f[f.length-1],cur=document.activeElement;
+ if(!ov.contains(cur)){ev.preventDefault();(ev.shiftKey?z:a).focus()}else if(ev.shiftKey&&cur===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&cur===z){ev.preventDefault();a.focus()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('wuOv').classList.contains('on')){closeWu();return}if(ev.key==='Escape'&&$('logOv').classList.contains('on'))closeLog();
+ if((ev.key==='n'||ev.key==='N')&&!ev.metaKey&&!ev.ctrlKey&&!ev.target.closest('input,textarea,select')&&!$$('.ov.on').length){ev.preventDefault();openLog()}});
 $('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-min]');if(!b)return;selMin=+b.dataset.min;$('fMin').value=selMin;chips()});
-$('fMin').addEventListener('input',chips);$('fType').addEventListener('change',boxToggle);
+$('fMin').addEventListener('input',chips);$('fMs').addEventListener('change',msChips);
+$('msChips').addEventListener('click',ev=>{const b=ev.target.closest('[data-msc]');if(!b)return;$('fMs').value=b.dataset.msc;msChips()});$('fType').addEventListener('change',boxToggle);
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();if(!db){$('fMsg').textContent='Not connected yet.';return}
  const isBox=$('fType').value===LAB,old=editId?entries.find(x=>x.id===editId):null;
  const body={date:$('fDate').value||ymd(new Date()),minutes:Math.max(0,Math.round(+$('fMin').value||0)),type:$('fType').value,platform:$('fPlat').value.trim(),title:$('fTitle').value.trim(),
-  difficulty:isBox?$('fDiff').value:'',help:isBox?$('fHelp').value:'',status:$('fStat').value,tags:$('fTags').value.trim(),learned:$('fLearn').value.trim(),stuck:$('fStuck').value.trim(),
+  difficulty:isBox?$('fDiff').value:'',help:isBox?$('fHelp').value:'',status:$('fStat').value,ms:$('fMs').value,tags:$('fTags').value.trim(),learned:$('fLearn').value.trim(),stuck:$('fStuck').value.trim(),
   createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
  if(!body.title)return;const before=stats();
  $('fSave').disabled=true;$('fMsg').textContent='Saving…';
  try{const ref=editId?db.doc('entries/'+editId):db.collection('entries').doc();await ref.set(body);
   mem={min:selMin,type:body.type,plat:body.platform};try{localStorage.setItem('lablog.quick',JSON.stringify(mem))}catch(e){}
+  if(timerLog&&!editId){timerLog=false;setTimer({})}
   if(editId){closeLog();toast('Updated')}else showWin(body,before,ref)}
  catch(e){$('fMsg').textContent=e?.code==='quota_exceeded'?'Log is full: delete old sessions.':'Could not save, try again.'}
  $('fSave').disabled=false;
@@ -612,35 +753,96 @@ $('q').addEventListener('input',renderList);
 
 /* ---------- quiz ---------- */
 let qBusy=Promise.resolve();const saveQuiz=()=>{const snap=JSON.parse(JSON.stringify(quiz));qBusy=qBusy.then(()=>db&&db.doc('progress/quiz').set(snap)).catch(()=>{})};
+const quizDay=()=>{const tk=ymd(new Date());quiz={...quiz,days:{...(quiz.days||{}),[tk]:(+quiz.days?.[tk]||0)+1}}};
 $('fc').addEventListener('click',ev=>{const b=ev.target.closest('[data-qr]');if(!b||!qCard)return;const r=b.dataset.qr;
  if(r==='show'){qOpen=true;renderQuiz();return}
- if(r!=='skip'){const tk=ymd(new Date()),c={...(quiz.cards?.[qCard.id]||{})};
-  if(r==='ok')c.ok=(+c.ok||0)+1;if(r==='miss')c.miss=(+c.miss||0)+1;if(r==='fuzzy')c.miss=(+c.miss||0)+.5;c.last=new Date().toISOString();
-  quiz={cards:{...(quiz.cards||{}),[qCard.id]:c},days:{...(quiz.days||{})}};if(r==='ok'){quiz.days[tk]=(+quiz.days[tk]||0)+1;toast('+5 XP')}saveQuiz()}
+ if(r==='edit'||r==='noedit'){qEdit=r==='edit';renderQuiz();return}
+ if(r==='own'){const v=$('qOwn').value.trim().slice(0,300),c={...(quiz.cards?.[qCard.id]||{})};if(v){c.q=v;c.qn=qCard.learned}else{delete c.q;delete c.qn}
+  quiz={...quiz,cards:{...(quiz.cards||{}),[qCard.id]:c}};qEdit=false;saveQuiz();renderQuiz();return}
+ if(r==='redo'){const c={...(quiz.cards?.[qCard.id]||{})};delete c.qn;quiz={...quiz,cards:{...(quiz.cards||{}),[qCard.id]:c}};qGenWait=0;renderQuiz();return}
+ if(r==='skip')qSkip.add(qCard.id);
+ else{const c={...cardOf(qCard)};let lv=+c.lv||0;
+  if(r==='ok'){c.ok=(+c.ok||0)+1;lv=Math.min(lv+1,IV.length-1)}if(r==='miss'){c.miss=(+c.miss||0)+1;lv=0}if(r==='fuzzy')c.miss=(+c.miss||0)+.5;
+  c.lv=lv;c.due=ymd(addDays(day0(new Date()),IV[lv]));c.last=new Date().toISOString();
+  quiz={...quiz,cards:{...(quiz.cards||{}),[qCard.id]:c}};quizDay();if(r==='ok')toast('+5 XP');saveQuiz()}
  pickCard();render()});
+/* without Claude (web version, declined or busy) the harder question comes from a template, never an error */
+const HARD=[n=>`As a junior ${ROLES[0].t}, when would this matter at work: "${n.learned}"? Give one concrete example.`,
+ n=>`Explain "${n.learned}" to a non-technical manager in two sentences. What could go wrong if it were ignored?`,
+ n=>`How would you show "${n.learned}" in a lab, step by step, so a ${ROLES[0].t} lead could check your work?`];
+const aiDoneBtn=()=>canWrite?'<button class="btn ghost" id="aiDone" type="button" style="margin-top:10px">I answered it</button>':'';
+function localHard(n){$('aiMsg').textContent='From your note on '+n.title;
+ $('aiOut').innerHTML=`<div class="fc" style="min-height:0"><div class="q">${esc(HARD[Math.floor(Math.random()*HARD.length)](n))}</div>
+  <details><summary class="link">Show your note</summary><div class="a" style="margin-top:8px">${esc(n.learned)}</div>${aiDoneBtn()}</details></div>`}
 $('aiQ').addEventListener('click',async()=>{
- if(!sample){$('aiMsg').textContent='Claude isn\'t available in this view.';return}
  const notes=entries.filter(e=>e.learned);if(!notes.length){$('aiMsg').textContent='Log a "learned" note first.';return}
- const n=notes[Math.floor(Math.random()*notes.length)];$('aiQ').disabled=true;$('aiMsg').textContent='Thinking…';$('aiOut').innerHTML='';
- try{const r=await sample.json(`You coach a self-taught beginner working toward a first cybersecurity job, with penetration testing as the long-term goal. Their study note on "${n.title}": "${n.learned}". Write ONE question that checks real understanding and goes a step past the note, framed as a practical SOC or pentest situation. Reply with JSON only: {"question": string, "hint": string (one short nudge, not the answer), "answer": string (under 70 words)}`,{modelTier:'quick'});
-  const q=r&&typeof r==='object'?r:{};$('aiMsg').textContent='From your note on '+n.title;
-  $('aiOut').innerHTML=`<div class="fc" style="min-height:0"><div class="q">${esc(q.question||'No question came back. Try again.')}</div>
+ const n=notes[Math.floor(Math.random()*notes.length)];if(!sample){localHard(n);return}
+ $('aiQ').disabled=true;$('aiMsg').textContent='Thinking…';$('aiOut').innerHTML='';
+ try{const r=await sample.json(`You coach a self-taught beginner working toward a first cybersecurity job, with penetration testing as the long-term goal. Their study note on "${n.title}": "${n.learned}". Write ONE question that checks real understanding and goes a step past the note, framed as a practical situation a junior ${ROLES[0].t} would face at work. Reply with JSON only: {"question": string, "hint": string (one short nudge, not the answer), "answer": string (under 70 words)}`,{modelTier:'quick'});
+  const q=r&&typeof r==='object'?r:{};if(!q.question)throw 0;$('aiMsg').textContent='From your note on '+n.title+' · framed for: '+ROLES[0].t;
+  $('aiOut').innerHTML=`<div class="fc" style="min-height:0"><div class="q">${esc(q.question)}</div>
    <details><summary class="link">One hint</summary><div class="a" style="margin-top:8px">${esc(q.hint||'')}</div></details>
-   <details><summary class="link">Show answer</summary><div class="a" style="margin-top:8px">${esc(q.answer||'')}</div></details></div>`}
- catch(e){$('aiMsg').textContent=e?.code==='rate_limited'?'Too many asks. Try again in a minute.':e?.code==='not_granted'?'Claude access was declined.':'Could not get a question. Try again.'}
+   <details><summary class="link">Show answer</summary><div class="a" style="margin-top:8px">${esc(q.answer||'')}</div>${aiDoneBtn()}</details></div>`}
+ catch(e){localHard(n)}
  $('aiQ').disabled=false});
 
+$('fc').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='qOwn'){ev.preventDefault();$('fc').querySelector('[data-qr=own]').click()}});
+$('aiOut').addEventListener('click',ev=>{const b=ev.target.closest('#aiDone');if(!b||!db)return;b.disabled=true;b.textContent='Counted for today';quizDay();saveQuiz();render()});
+
 /* ---------- path, jobs ---------- */
-let msBusy=Promise.resolve();const saveRoad=()=>{const snap={done:{...done},counts:{...counts}};msBusy=msBusy.then(()=>db&&db.doc('progress/roadmap').set(snap)).catch(()=>{})};
-$('phases').addEventListener('change',ev=>{const id=ev.target.dataset?.ms;if(!id||!db)return;done={...done,[id]:ev.target.checked?ymd(new Date()):false};if(ev.target.checked)toast('+100 XP · milestone done');render();saveRoad()});
-$('phases').addEventListener('click',ev=>{const b=ev.target.closest('[data-cnt]');if(!b||!db)return;ev.preventDefault();const id=b.dataset.cnt,m=MS.find(x=>x.id===id),was=msDone(m);
- counts={...counts,[id]:Math.max(0,(+counts[id]||0)+(+b.dataset.d))};const now=msDone(m);if(now&&!was){done={...done,[id]:ymd(new Date())};toast('+100 XP · milestone done')}else if(!now&&was)done={...done,[id]:false};render();saveRoad()});
+let msBusy=Promise.resolve();const saveRoad=()=>{const snap={done:{...done},counts:{...counts},proof:{...rproof}};msBusy=msBusy.then(()=>db&&db.doc('progress/roadmap').set(snap)).catch(()=>{})};
+const msToast=(m,r0)=>{const sk=SKILLS.filter(k=>(SKILL_MS[k[0]]||[]).includes(m.id)&&!career[k[0]]).map(k=>k[1]),r=rankAt();
+ toast(r>r0?'New rank: '+RANKS[r]+'. '+PHASES[r-1].t+' is done.':'+100 XP · milestone done'+(sk.length?'. Claim '+sk.join(', ')+' in Jobs.':''))};
+$('phases').addEventListener('change',ev=>{const id=ev.target.dataset?.ms;if(!id||!db)return;const m=MS.find(x=>x.id===id),r0=rankAt();
+ if(ev.target.checked&&m.proof&&!proofOf(rproof,id).length){ev.target.checked=false;openProof({scope:'ms',id});return}
+ done={...done,[id]:ev.target.checked?ymd(new Date()):false};if(ev.target.checked)msToast(m,r0);render();saveRoad()});
+$('phases').addEventListener('click',ev=>{const b=ev.target.closest('[data-cnt]');if(!b||!db)return;ev.preventDefault();const id=b.dataset.cnt,m=MS.find(x=>x.id===id),was=msDone(m),r0=rankAt(),d=+b.dataset.d;
+ if(m.proof&&d>0){openProof({scope:'ms',id});return}
+ counts={...counts,[id]:Math.max(0,(+counts[id]||0)+d)};if(m.proof&&(rproof[id]||[]).length>counts[id])rproof={...rproof,[id]:rproof[id].slice(0,counts[id])};
+ const now=msDone(m);if(now&&!was){done={...done,[id]:ymd(new Date())};msToast(m,r0)}else if(!now&&was)done={...done,[id]:false};render();saveRoad()});
 $('gSugg').addEventListener('click',ev=>{const b=ev.target.closest('[data-gs]');if(!b||!db)return;const g=GOAL_SUGG[+b.dataset.gs];
  db.collection('goals').doc().set({title:g.t,kind:'Certification',due:'',status:'Active',doneAt:'',createdAt:new Date().toISOString()}).catch(()=>toast('Could not save'))});
-let cBusy=Promise.resolve();
-$('skills').addEventListener('change',ev=>{const id=ev.target.dataset?.sk;if(!id||!db)return;career={...career,[id]:ev.target.checked};render();const snap={...career};
- cBusy=cBusy.then(()=>db.doc('progress/career').set({skills:snap})).catch(()=>{})});
-$$('[data-seg]').forEach(b=>b.addEventListener('click',()=>{$$('[data-seg]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-pane]').forEach(p=>p.classList.toggle('hide',p.dataset.pane!==b.dataset.seg))}));
+let cBusy=Promise.resolve();const saveCareer=()=>{const snap={skills:{...career},proof:{...cproof}};cBusy=cBusy.then(()=>db&&db.doc('progress/career').set(snap)).catch(()=>{})};
+$('skills').addEventListener('change',ev=>{const id=ev.target.dataset?.sk;if(!id||!db)return;
+ if(ev.target.checked&&!proofOf(cproof,id).length){ev.target.checked=false;openProof({scope:'sk',id});return}
+ career={...career,[id]:ev.target.checked};if(ev.target.checked)toast('+30 XP · skill proven');render();saveCareer()});
+
+/* ---------- proof sheet ---------- */
+let pfCtx=null,pfKind='entry',pfBack=null;
+const setPk=k=>{pfKind=k;$$('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pk===k));$$('[data-pkp]').forEach(d=>d.classList.toggle('hide',d.dataset.pkp!==k))};
+function openProof(ctx){if(!canWrite)return;pfCtx=ctx;pfBack=document.activeElement;const isSk=ctx.scope==='sk';
+ const label=isSk?SKILLS.find(k=>k[0]===ctx.id)[1]:MS.find(m=>m.id===ctx.id).label;
+ $('pfH').textContent=isSk?'Show you can do it':'Add proof';
+ $('pfFor').textContent=(isSk?'Skill: ':'Milestone: ')+label+'. Pick something you could show in an interview.';
+ const words=String(label).toLowerCase().match(/[a-z0-9+#]{3,}/g)||[],near=isSk?(SKILL_MS[ctx.id]||[]):[ctx.id],hits=e=>{const t=[e.title,e.tags,e.learned].join(' ').toLowerCase();return (near.includes(msOf(e))?10:0)+words.filter(w=>t.includes(w)).length};
+ const es=entries.map(e=>[hits(e),e]).sort((a,b)=>b[0]-a[0]||(a[1].date<b[1].date?1:-1)).slice(0,80).map(x=>x[1]);
+ const cut=t=>t.length>60?t.slice(0,59)+'…':t;
+ $('pfE').innerHTML=es.length?es.map(e=>`<option value="${esc(e.id)}">${esc(e.date+' · '+cut(e.title+(e.learned?': '+e.learned:'')))}</option>`).join(''):'<option value="">No sessions logged yet</option>';
+ $('pfP').innerHTML=projects.length?projects.map(x=>`<option value="${esc(x.id)}">${esc(cut(x.title)+' · '+x.status)}</option>`).join(''):'<option value="">No projects yet. Add one in Jobs, Portfolio.</option>';
+ $('pfW').innerHTML=writeups.length?writeups.map(w=>`<option value="${esc(w.id)}">${esc(cut(w.title)+' · '+(w.status||'Draft'))}</option>`).join(''):'<option value="">No writeups yet. Start one in Jobs, Writeups.</option>';
+ $('pfL').value='';$('pfMsg').textContent='';
+ let pre=null;if(isSk)for(const mid of SKILL_MS[ctx.id]||[]){const ps=proofOf(rproof,mid);if(ps.length){pre=ps[0];break}}
+ setPk(pre?pre.kind:isSk&&entries.length?'entry':'link');
+ if(pre)$({entry:'pfE',project:'pfP',writeup:'pfW'}[pre.kind]||'pfL').value=pre.ref;
+ $('pfOv').classList.add('on');setTimeout(()=>(pfKind==='link'?$('pfL'):$('pfOv').querySelector('[aria-pressed=true]')).focus(),60)}
+function closeProof(){$('pfOv').classList.remove('on');pfCtx=null;render();pfBack?.focus?.()}
+$('pfOv').addEventListener('click',ev=>{if(ev.target===$('pfOv')||ev.target.closest('[data-pfclose]'))closeProof();const b=ev.target.closest('[data-pk]');if(b){setPk(b.dataset.pk);$('pfMsg').textContent=''}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('pfOv').classList.contains('on'))closeProof()});
+$('pfF').addEventListener('submit',ev=>{ev.preventDefault();if(!pfCtx||!db)return;let ref=pfKind==='link'?$('pfL').value.trim():$({entry:'pfE',project:'pfP',writeup:'pfW'}[pfKind]).value;
+ if(pfKind==='link'&&ref&&!/^[a-z]+:\/\//i.test(ref))ref='https://'+ref;
+ const item={kind:pfKind,ref,at:ymd(new Date())};
+ if(!proofOk(item)){$('pfMsg').textContent=pfKind==='link'?'Paste a full link that starts with https://':pfKind==='entry'?'Log a session first, or use a link.':pfKind==='writeup'?'Write one first in Jobs, Writeups, or use a link.':'Add a project first, or use a link.';return}
+ const {scope,id}=pfCtx;
+ if(scope==='sk'){const was=!!career[id];cproof={...cproof,[id]:[...(cproof[id]||[]),item]};career={...career,[id]:true};toast(was?'Proof added':'+30 XP · skill proven');saveCareer()}
+ else{const m=MS.find(x=>x.id===id),was=msDone(m),r0=rankAt();rproof={...rproof,[id]:[...(rproof[id]||[]),item]};
+  if(m.target)counts={...counts,[id]:(+counts[id]||0)+1};else if(!done[id])done={...done,[id]:ymd(new Date())};
+  if(msDone(m)&&!was){if(typeof done[id]!=='string')done={...done,[id]:ymd(new Date())};msToast(m,r0)}else toast('Proof added');saveRoad()}
+ closeProof()});
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-pfadd]'),x=ev.target.closest('[data-pfx]');if(!a&&!x)return;ev.preventDefault();if(!db||!canWrite)return;
+ if(a){const [scope,id]=a.dataset.pfadd.split(':');openProof({scope,id});return}
+ const [scope,id,i]=x.dataset.pfx.split(':'),map=scope==='sk'?cproof:rproof,list=(map[id]||[]).filter((_,j)=>j!==+i);
+ if(scope==='sk'){cproof={...cproof,[id]:list};saveCareer()}else{rproof={...rproof,[id]:list};saveRoad()}render();toast('Proof removed')});
+$$('[data-seg]').forEach(b=>b.addEventListener('click',()=>setSeg(b.dataset.seg)));
 $$('[data-seg2]').forEach(b=>b.addEventListener('click',()=>{$$('[data-seg2]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-pane2]').forEach(p=>p.classList.toggle('hide',p.dataset.pane2!==b.dataset.seg2))}));
 const strip=o=>{const x={...o};delete x.id;return x};
 const addProject=(title,link)=>db&&db.collection('projects').doc().set({title,link:link||'',status:'Idea',createdAt:new Date().toISOString()}).catch(()=>toast('Could not save'));
@@ -660,63 +862,172 @@ $('goals').addEventListener('change',ev=>{const id=ev.target.dataset?.gd,g=goals
 $('goals').addEventListener('click',ev=>{const b=ev.target.closest('[data-gx]');if(!b||!db)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again';setTimeout(()=>{b.dataset.arm='';b.textContent='Remove'},3000);return}db.doc('goals/'+b.dataset.gx).delete().catch(()=>{})});
 document.addEventListener('click',ev=>{const c=ev.target.closest('[data-day-k]');if(!c)return;$('q').value=c.dataset.dayK;renderList();$('q').scrollIntoView({block:'center'})});
 
+/* ---------- writeups ---------- */
+const WU_F=[['did','wDid','What I did'],['found','wFound','What I found'],['learned','wLearned','What I learned'],['improve','wImprove','What I\'d improve']];
+const rid=()=>Math.random().toString(36).slice(2,12);
+const okUrl=u=>/^https:\/\/\S+$/.test(String(u||''));
+let wuId=null,wuSrc=null,wuLast=null,wuDirty=false,wuSt='Draft';
+function wuSource(src){
+ if(src?.kind==='entry'){const e=entries.find(x=>x.id===src.id);return e?{label:'From your session "'+e.title+'" on '+e.date,list:[e],lab:isLab(e)}:null}
+ if(src?.kind==='milestone'){const m=msById(src.id);return m?{label:'From the milestone "'+m.label+'"',list:entries.filter(e=>msOf(e)===m.id).slice(0,12),m}:null}
+ return null}
+const wuDefMs=S=>S?.m?(WU_MS.includes(S.m.id)?S.m.id:''):!msDone(msById('f7'))?'f7':S?.lab?'o2':'';
+const noteLine=e=>[e.date,e.minutes+' min',e.title,e.platform,typeOf(e),isLab(e)?[e.difficulty,e.help==='none'?'solo':e.help==='hint'?'one hint':e.help==='writeup'?'used a writeup':'',e.status].filter(Boolean).join(', '):'',e.tags?'tags: '+e.tags:'',e.learned?'learned: '+e.learned:'',e.stuck?'stuck/next: '+e.stuck:''].filter(Boolean).join(' · ');
+function wuLocal(S){const L=S?.list||[];return {did:L.map(e=>`Spent ${e.minutes} minutes on ${e.title}${e.platform?' ('+e.platform+')':''}.`).join(' '),found:'',learned:L.map(e=>e.learned).filter(Boolean).join(' '),improve:L.map(e=>e.stuck).filter(Boolean).join(' ')}}
+function wuRead(){const o={title:$('wTitle').value.trim(),ms:$('wMs').value,link:$('wLink').value.trim()};for(const [k,id] of WU_F)o[k]=$(id).value.trim();return o}
+function openWu(w,src){wuLast=document.activeElement;wuId=w?w.id:null;wuSrc=w?(w.src||null):src;wuSt=w?.status||'Draft';const S=wuSource(wuSrc);
+ $('wf').reset();$('wMsg').textContent='';$('wuAi').textContent='';$('wuH').textContent=w?'Edit writeup':'New writeup';
+ $('wuFrom').textContent=S?S.label+(S.list.length?'':'. No sessions are linked to it yet, so fill in the details yourself.'):'';
+ $('wMs').innerHTML='<option value="">Nothing, just a proof piece</option>'+WU_MS.map(id=>`<option value="${id}">${esc(msById(id).label)}</option>`).join('');
+ const v=w||{title:S?(S.m?S.m.label:S.list[0]?.title||''):'',ms:wuDefMs(S),link:'',...wuLocal(S)};
+ $('wTitle').value=v.title||'';$('wMs').value=v.ms||'';$('wLink').value=v.link||'';for(const [k,id] of WU_F)$(id).value=v[k]||'';
+ $('wuAiRow').classList.toggle('hide',!sample);wuSync();wuDirty=false;$('wuOv').classList.add('on');setTimeout(()=>$('wTitle').focus(),60)}
+const wuSync=()=>{const pub=wuSt==='Published';$('wPub').textContent=pub?'Move back to draft':'Mark published';$('wSave').textContent=pub?'Save changes':'Save draft'};
+async function saveWu(status,quiet){if(!db||!canWrite)return false;const b=wuRead();if(!b.title){$('wMsg').textContent='Give it a title first.';$('wTitle').focus();return false}
+ if(b.link&&!okUrl(b.link)){$('wMsg').textContent='The link must start with https://';$('wLink').focus();return false}
+ const old=wuId&&writeups.find(x=>x.id===wuId),now=new Date().toISOString(),st=status||wuSt,id=wuId||rid();
+ const doc={...b,src:wuSrc||null,status:st,publishedAt:st==='Published'?(old?.publishedAt||ymd(new Date())):'',createdAt:old?.createdAt||now,updatedAt:now};
+ try{await db.doc('writeups/'+id).set(doc);wuId=id;wuSt=st;wuDirty=false;if(!quiet)$('wMsg').textContent=st==='Published'?'Saved as published.':'Draft saved.';return true}
+ catch(e){$('wMsg').textContent=e?.code==='quota_exceeded'?'Storage is full: delete old sessions.':'Could not save, try again.';return false}}
+async function closeWu(){if(wuDirty&&$('wTitle').value.trim()&&canWrite){if(!await saveWu(null,true))return;toast('Draft saved')}
+ $('wuOv').classList.remove('on');wuLast?.focus?.()}
+const wuMd=w=>{const S=wuSource(w.src);return [`# ${w.title}`,'',`_${[w.publishedAt||ymd(new Date()),S?.m?S.m.label:S?.list[0]?.platform].filter(Boolean).join(' · ')}_`,...WU_F.flatMap(([k,,h])=>w[k]?['',`## ${h}`,'',w[k]]:[]),''].join('\n')};
+const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'writeup';
+$('wf').addEventListener('input',()=>{wuDirty=true});
+$('wf').addEventListener('submit',async ev=>{ev.preventDefault();if(await saveWu())wuSync()});
+$('wPub').addEventListener('click',async()=>{
+ if(wuSt==='Published'){if(await saveWu('Draft'))wuSync();return}
+ if(!okUrl($('wLink').value.trim())){$('wMsg').textContent='Publish it on GitHub first, then paste its https:// link under "Published at".';$('wLink').focus();return}
+ if(await saveWu('Published')){wuSync();toast($('wMs').value?'Published. It counts toward your milestone.':'Published. It is now on your Career page.')}});
+$('wCopy').addEventListener('click',()=>copy(wuMd({...wuRead(),src:wuSrc}),$('wMsg')));
+$('wDl').addEventListener('click',()=>{const b=wuRead();saveFile(slug(b.title)+'.md',wuMd({...b,src:wuSrc}),'text/markdown')});
+$('wuDraft').addEventListener('click',async()=>{
+ if(!sample){$('wuAi').textContent='Claude isn\'t available in this view. The fields are filled from your notes instead.';return}
+ const S=wuSource(wuSrc),cur=wuRead();$('wuDraft').disabled=true;$('wuAi').textContent='Drafting…';
+ const notes=S?.list.length?S.list.map(e=>'- '+noteLine(e)).join('\n'):'(no session notes)';
+ try{const r=await sample.json(`You help a self-taught beginner in cybersecurity write a short public writeup for their GitHub portfolio. Hiring managers will read it and ask about it in interviews, so it must be honest and specific.
+Rules: use ONLY facts from the notes and draft below. Never invent commands, tools, ports, findings, versions or results. Where a useful detail is missing, write a short placeholder in square brackets for them to fill, like [which service was exposed]. First person, plain and short sentences, no hype, no emojis. Each section 2 to 5 sentences. "What I'd improve" is what they would do differently or study next.
+${S?S.label:'No source given'}.
+Session notes:
+${notes}
+Their draft so far (keep their wording where it is good):
+${JSON.stringify({title:cur.title,did:cur.did,found:cur.found,learned:cur.learned,improve:cur.improve})}
+Reply with JSON only: {"title": string, "did": string, "found": string, "learned": string, "improve": string}`,{modelTier:'default'});
+  const o=r&&typeof r==='object'?r:{};let n=0;
+  if(typeof o.title==='string'&&o.title.trim()){$('wTitle').value=o.title.trim();n++}
+  for(const [k,id] of WU_F)if(typeof o[k]==='string'&&o[k].trim()){$(id).value=o[k].trim();n++}
+  wuDirty=wuDirty||n>0;$('wuAi').textContent=n?'Draft ready. Fill the [brackets] and check every line.':'No draft came back. Try again.'}
+ catch(e){$('wuAi').textContent=e?.code==='rate_limited'?'Too many asks. Try again in a minute.':e?.code==='not_granted'?'Claude access was declined.':'Could not draft it. Try again.'}
+ $('wuDraft').disabled=false});
+function renderWu(){
+ if(document.activeElement!==$('wuSrc')){const keep=$('wuSrc').dataset.touched?$('wuSrc').value:'';
+  const mss=MS.filter(m=>m.proof||WU_MS.includes(m.id));
+  $('wuSrc').innerHTML=(entries.length?`<optgroup label="Recent sessions">${entries.slice(0,30).map(e=>`<option value="entry:${esc(e.id)}">${esc(e.date+' · '+e.title)}</option>`).join('')}</optgroup>`:'')
+   +`<optgroup label="Milestones">${mss.map(m=>`<option value="milestone:${m.id}">${esc(m.label)}</option>`).join('')}</optgroup>`;
+  if(keep&&[...$('wuSrc').options].some(o=>o.value===keep))$('wuSrc').value=keep}
+ const L=[...writeups].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+ $('wuList').innerHTML=L.length?L.map(w=>`<div class="item"><b>${okUrl(w.link)?`<a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.title)}</a>`:esc(w.title)}</b><span class="msg">${wuPub(w)?'Published':'Draft'}</span>
+  <small>${w.ms&&msById(w.ms)?'Counts toward: '+esc(msById(w.ms).label)+' · ':''}${canWrite?`<button class="link" type="button" data-wu-ed="${esc(w.id)}">${wuPub(w)?'Edit':'Keep writing'}</button> · <button class="link del" type="button" data-wu-x="${esc(w.id)}">Delete</button>`:''}</small></div>`).join('')
+  :'<div class="empty">No writeups yet. Pick a session above, or a lab you just finished.</div>'}
+$('wuSrc').addEventListener('change',()=>{$('wuSrc').dataset.touched='1'});
+$('wuNew').addEventListener('submit',ev=>{ev.preventDefault();if(!canWrite)return;const v=$('wuSrc').value,i=v.indexOf(':');if(i>0)openWu(null,{kind:v.slice(0,i),id:v.slice(i+1)})});
+document.addEventListener('click',ev=>{const t=ev.target;let b;
+ if((b=t.closest('[data-wu-close]'))||t===$('wuOv')){closeWu();return}
+ if((b=t.closest('[data-wu-e]'))){openWu(null,{kind:'entry',id:b.dataset.wuE});return}
+ if((b=t.closest('[data-wu-ms]'))){ev.preventDefault();openWu(null,{kind:'milestone',id:b.dataset.wuMs});return}
+ if((b=t.closest('[data-wu-ed]'))){const w=writeups.find(x=>x.id===b.dataset.wuEd);if(w)openWu(w);return}
+ if((b=t.closest('[data-wu-x]'))&&db){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete'},3000);return}
+  db.doc('writeups/'+b.dataset.wuX).delete().catch(()=>toast('Could not delete'))}});
+
 /* ---------- journey ---------- */
 const fmtMonth=k=>parse(k+'-01').toLocaleString('en',{month:'long',year:'numeric'});
 function journeyData(S){
  const first=entries.length?entries.reduce((m,e)=>e.date<m?e.date:m,'9999-12-31'):null;
  const weeks=first?Math.max(1,Math.ceil((day0(new Date())-parse(first))/6048e5)):0;
  const plats=[...new Set(entries.map(e=>e.platform).filter(Boolean))];
- const byTag={};for(const e of entries){const tags=String(e.tags||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean);const keys=tags.length?tags:[typeOf(e).toLowerCase()];for(const t of keys)byTag[t]=(byTag[t]||0)+(+e.minutes||0)/keys.length}
+ const byTag={};for(const e of entries){const tags=String(e.tags||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean);const m=msOf(e),ms=SKILLS.filter(k=>(SKILL_MS[k[0]]||[]).includes(m)).map(k=>k[1]),keys=tags.length?tags:ms.length?ms:m?[msShort(msById(m))]:[typeOf(e).toLowerCase()];for(const t of keys)byTag[t]=(byTag[t]||0)+(+e.minutes||0)/keys.length}
  const top=Object.entries(byTag).sort((a,b)=>b[1]-a[1]).slice(0,8);
  const labs=entries.filter(e=>isLab(e)&&e.status==='done'),solo=labs.filter(e=>e.help==='none');
  const ev=[];if(first){const fe=entries.filter(e=>e.date===first).pop();ev.push({d:first,t:'Started the journey',s:fe?fe.title:'',hot:1})}
  for(const e of labs)ev.push({d:e.date,t:'Completed '+e.title,s:[e.difficulty,e.help==='none'?'solo':e.help==='hint'?'one hint':'with writeup',e.platform].filter(Boolean).join(' · ')});
  for(const p of PHASES)for(const m of p.m)if(typeof done[m.id]==='string'&&msDone(m))ev.push({d:done[m.id],t:m.label,s:(m.proof?'Proof piece · ':'Milestone · ')+p.t,hot:m.proof?1:0});
  for(const p of projects)if(p.status==='Done')ev.push({d:p.doneAt||String(p.createdAt).slice(0,10),t:'Shipped: '+p.title,s:'Portfolio project',hot:1});
+ const wus=writeups.filter(wuPub);for(const w of wus)ev.push({d:w.publishedAt||'',t:'Published: '+w.title,s:'Writeup',hot:1});
  for(const g of goals)if(g.status==='Done')ev.push({d:g.doneAt||'',t:'Goal reached: '+g.title,s:g.kind||'',hot:1});
- for(const a of apps)if(a.status==='Interview'||a.status==='Offer')ev.push({d:a.date,t:(a.status==='Offer'?'Offer from ':'Interview at ')+a.company,s:a.role,hot:1});
+ for(const a of apps)if(a.status==='Interview'||a.status==='Offer')ev.push({d:a.date,t:(a.status==='Offer'?'Offer from ':'Interview at ')+a.company,s:a.role,hot:1,priv:1});
  ev.sort((a,b)=>a.d<b.d?1:-1);
  const months={};for(const e of entries){const k=e.date.slice(0,7);months[k]=months[k]||{m:0,n:0};months[k].m+=+e.minutes||0;months[k].n++}
- return {first,weeks,plats,top,labs,solo,ev,months,hours:+(S.total/60).toFixed(1),notes:entries.filter(e=>e.learned).length,shipped:projects.filter(p=>p.status==='Done'),skillsProof:SKILLS.filter(k=>career[k[0]]).map(k=>k[1])};
+ const proof=[...projects.filter(p=>p.status==='Done').map(p=>({k:'Project',t:p.title,href:okUrl(p.link)?p.link:'',d:p.doneAt||''})),...wus.map(w=>({k:'Writeup',t:w.title,href:okUrl(w.link)?w.link:'',d:w.publishedAt||''})),
+  ...MS.filter(m=>m.proof&&msDone(m)&&!wuCount(m.id)).map(m=>({k:'Milestone',t:m.label,href:proofOf(rproof,m.id).map(x=>proofLabel(x).href).find(Boolean)||'',d:typeof done[m.id]==='string'?done[m.id]:''}))].sort((a,b)=>(b.href?1:0)-(a.href?1:0)||String(b.d).localeCompare(String(a.d)));
+ return {first,weeks,plats,top,labs,solo,ev,months,proof,writeups:wus,hours:+(S.total/60).toFixed(1),notes:entries.filter(e=>e.learned).length,shipped:projects.filter(p=>p.status==='Done'),skillsProof:SKILLS.filter(k=>skProven(k[0])).map(k=>k[1])};
 }
-function bullets(J,S){if(!J.first)return 'Log a few sessions and your resume bullets write themselves here.';
- const b=[`Completed ${J.hours}+ hours of self-directed, hands-on cybersecurity training over ${J.weeks} week${J.weeks>1?'s':''}${J.plats.length?' across '+J.plats.slice(0,4).join(', '):''} (${entries.length} logged session${entries.length===1?'':'s'}, best streak ${S.st.best} day${S.st.best===1?'':'s'}).`];
+const withLink=x=>x.t+(x.href?' ('+x.href+')':'');
+const supportLine=J=>J.first?`${J.hours} hours of hands-on study over ${J.weeks} week${J.weeks>1?'s':''}, ${entries.length} logged session${entries.length===1?'':'s'}${J.labs.length?', '+J.labs.length+' lab'+(J.labs.length>1?'s':'')+' solved ('+J.solo.length+' solo)':''}${J.plats.length?', on '+J.plats.slice(0,4).join(', '):''}.`:'';
+function bullets(J){if(!J.first&&!J.proof.length)return 'Log a few sessions, publish a writeup or ship a project, and your resume bullets write themselves here.';
+ const b=[];
+ if(J.shipped.length)b.push(`Built and shipped: ${J.proof.filter(x=>x.k==='Project').map(withLink).join('; ')}.`);
+ if(J.writeups.length)b.push(`Published ${J.writeups.length} technical writeup${J.writeups.length>1?'s':''}: ${J.proof.filter(x=>x.k==='Writeup').slice(0,4).map(withLink).join('; ')}.`);
+ const pm=J.proof.filter(x=>x.k==='Milestone');if(pm.length)b.push(`Completed: ${pm.map(x=>x.t).join('; ')}.`);
  if(J.labs.length)b.push(`Solved ${J.labs.length} hands-on lab${J.labs.length>1?'s':''}, boxes and CTF challenges, ${J.solo.length} without hints or writeups.`);
- if(J.shipped.length)b.push(`Built and shipped: ${J.shipped.map(p=>p.title).join('; ')}.`);
- if(J.top.length)b.push(`Practiced: ${J.top.map(t=>t[0]).join(', ')}.`);
+ if(J.first)b.push(`Completed ${J.hours}+ hours of self-directed, hands-on cybersecurity training over ${J.weeks} week${J.weeks>1?'s':''}${J.plats.length?' across '+J.plats.slice(0,4).join(', '):''}${J.top.length?', focused on '+J.top.slice(0,5).map(t=>t[0]).join('; '):''}.`);
  const gd=goals.filter(g=>g.status==='Done');if(gd.length)b.push(`Achieved: ${gd.map(g=>g.title).join('; ')}.`);
- b.push('Built Lab Log, a gamified study-tracking web app (vanilla JS, cloud sync, GitHub Actions deploys) to run my own training: github.com/therealedo/lab-log');
+ if(!projects.some(p=>p.status==='Done'&&/^lab log/i.test(p.title)))b.push('Designed Lab Log, a study-tracking web app built with AI assistance (vanilla JS, cloud sync, GitHub Actions deploys), and use it to run my own training: github.com/therealedo/lab-log');
  return b.map(x=>'• '+x).join('\n')}
-function journeyMd(J,S){const L=lvlOf(S.xp),lines=['# My cybersecurity journey','',`_Generated by Lab Log on ${ymd(new Date())}_`,'',
- '| Hours | Sessions | Weeks | Best streak | Labs solved | Projects shipped | Level |','|---|---|---|---|---|---|---|',
- `| ${J.hours} | ${entries.length} | ${J.weeks} | ${S.st.best} | ${J.labs.length} | ${J.shipped.length} | ${L} · ${rank(L)} |`,'','## What I practiced',''];
- for(const [t,m] of J.top)lines.push(`- ${t}: ${(m/60).toFixed(1)} h`);
+function journeyMd(J){const lines=['# My cybersecurity journey','',`_Generated by Lab Log on ${ymd(new Date())}_`,'','## Proof',''];
+ if(J.proof.length)for(const x of J.proof)lines.push(`- ${x.href?`**[${x.t}](${x.href})**`:`**${x.t}**`} · ${x.k}${x.d?' · '+x.d:''}`);else lines.push('_Nothing published yet._');
+ if(J.first)lines.push('','## Training','',supportLine(J));
  if(J.skillsProof.length){lines.push('','## Skills with proof','');for(const k of J.skillsProof)lines.push('- '+k)}
+ if(J.top.length){lines.push('','## What I practiced','');for(const [t,m] of J.top)lines.push(`- ${t}: ${(m/60).toFixed(1)} h`)}
  if(J.plats.length)lines.push('','## Platforms','',J.plats.join(', '));
  lines.push('','## Timeline','');let cur='';for(const e of J.ev){const m=e.d?e.d.slice(0,7):'';if(m!==cur){cur=m;lines.push('',`### ${m?fmtMonth(m):'Undated'}`,'')}lines.push(`- **${e.t}**${e.s?' · '+e.s:''} (${e.d})`)}
  lines.push('','## Month by month','');for(const [k,v] of Object.entries(J.months).sort().reverse())lines.push(`- ${fmtMonth(k)}: ${(v.m/60).toFixed(1)} h, ${v.n} sessions`);
  return lines.join('\n')}
-function renderJourney(S){const J=journeyData(S),L=lvlOf(S.xp);
- $('jHero').innerHTML=`<h2>My path into cybersecurity</h2><p>${J.first?'Since '+esc(parse(J.first).toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'}))+' · '+J.weeks+' week'+(J.weeks>1?'s':'')+' · Level '+L+' '+esc(rank(L)):'Starts with your first logged session.'}</p>
-  <div class="jstats"><div><b>${J.hours}</b><span>hours</span></div><div><b>${entries.length}</b><span>sessions</span></div><div><b>${J.labs.length}</b><span>labs solved</span></div><div><b>${J.shipped.length}</b><span>projects shipped</span></div></div>`;
+function renderJourney(S){const J=journeyData(S);
+ $('jHero').innerHTML=`<h2>My path into cybersecurity</h2><p>${J.first?'Since '+esc(parse(J.first).toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'}))+' · '+J.weeks+' week'+(J.weeks>1?'s':''):'Starts with your first logged session.'}</p>
+  <div class="jstats"><div><b>${J.proof.length}</b><span>proof pieces</span></div><div><b>${J.writeups.length}</b><span>writeups published</span></div><div><b>${J.shipped.length}</b><span>projects shipped</span></div><div><b>${J.labs.length}</b><span>labs solved</span></div></div>`;
+ $('jProof').innerHTML=J.proof.length?J.proof.map(x=>`<div class="proof"><b>${x.href?`<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}</b><span class="k">${esc(x.k)}</span><small>${esc(x.d||'')}${x.href?'':(x.d?' · ':'')+(x.k==='Milestone'?'No link yet':'Add a link so it can be opened')}</small></div>`).join('')
+  :'<div class="empty">No proof yet. Publish a <a class="link" href="#writeups">writeup</a> or ship a portfolio project, and it leads your CV here.</div>';
+ $('jSupport').textContent=supportLine(J);
  const mx=J.top.length?J.top[0][1]:1;
  $('jSkills').innerHTML=J.top.length?J.top.map(([t,m])=>`<div class="sk"><span title="${esc(t)}">${esc(t)}</span><div class="bar"><i style="width:${Math.round(m/mx*100)}%"></i></div><span class="num msg">${(m/60).toFixed(1)}h</span></div>`).join('')+(J.skillsProof.length?`<p class="msg" style="margin:12px 0 0">Skills with proof: ${esc(J.skillsProof.join(', '))}</p>`:''):'<div class="empty">Add tags when you log (nmap, linux, phishing) and they show up here.</div>';
  let cur='',tl='';for(const e of J.ev.slice(0,40)){const m=e.d?e.d.slice(0,7):'';if(m!==cur){cur=m;const mm=J.months[m];tl+=`<h4>${esc(m?fmtMonth(m):'Undated')}${mm?' · '+(mm.m/60).toFixed(1)+' h':''}</h4>`}tl+=`<div class="ev${e.hot?' hot':''}">${esc(e.t)}<small>${esc([e.d,e.s].filter(Boolean).join(' · '))}</small></div>`}
- $('jTl').innerHTML=tl||'<div class="msg">Milestones, solved labs, shipped projects and reached goals land here.</div>';
- $('jBullets').textContent=bullets(J,S)}
+ $('jTl').innerHTML=tl||'<div class="msg">Milestones, solved labs, shipped projects, published writeups and reached goals land here.</div>';
+ $('jBullets').textContent=bullets(J)}
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='Copied.'}catch(e){el.textContent='Copy blocked here.'}setTimeout(()=>{el.textContent=''},2500)};
 async function saveFile(name,text,type){let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
  if(dl){try{await dl.save({filename:name,data:text});return true}catch(e){toast('Download cancelled');return false}}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){toast('Downloads are not available here. Use Copy.');return false}}
 $('jCopyB').addEventListener('click',()=>copy($('jBullets').textContent,$('jMsg')));
-$('jCopyM').addEventListener('click',()=>copy(journeyMd(journeyData(stats()),stats()),$('jMsg')));
-$('jDl').addEventListener('click',()=>saveFile('journey.md',journeyMd(journeyData(stats()),stats()),'text/markdown'));
-$('bkBtn').addEventListener('click',()=>{const data={app:'lab-log',version:APP_VERSION,exportedAt:new Date().toISOString(),entries:entries.map(strip),projects:projects.map(strip),apps:apps.map(strip),goals:goals.map(strip),
- ids:{entries:entries.map(e=>e.id),projects:projects.map(e=>e.id),apps:apps.map(e=>e.id),goals:goals.map(e=>e.id)},progress:{roadmap:{done,counts},settings,career:{skills:career},quiz}};
+$('jCopyM').addEventListener('click',()=>copy(journeyMd(journeyData(stats())),$('jMsg')));
+$('jDl').addEventListener('click',()=>saveFile('journey.md',journeyMd(journeyData(stats())),'text/markdown'));
+
+/* ---------- public journey page: export here, read-only view on the web version ---------- */
+const httpsOnly=u=>/^https:\/\//.test(u||'')?u:'';
+function publicJourney(){const J=journeyData(stats());
+ return {app:'lab-log',kind:'public-journey',v:1,exportedAt:new Date().toISOString(),since:J.first,weeks:J.weeks,hours:J.hours,sessions:entries.length,labs:J.labs.length,
+  shipped:J.shipped.map(p=>({title:p.title,link:httpsOnly(p.link)})),proof:(J.proof||[]).map(x=>({k:x.k,t:x.t,href:httpsOnly(x.href),d:x.d||''})),top:J.top.map(([t,m])=>[t,Math.round(m)]),skillsProof:J.skillsProof,plats:J.plats,months:J.months,
+  ev:J.ev.filter(e=>!e.priv).map(e=>({d:e.d,t:e.t,s:e.s,hot:e.hot?1:0}))}}
+$('jPubBtn').addEventListener('click',async()=>{if(!entries.length){$('jPubMsg').textContent='Log a session first.';return}
+ if(await saveFile('journey.json',JSON.stringify(publicJourney(),null,1),'application/json'))$('jPubMsg').textContent='Saved. Upload it to GitHub next.'});
+function renderPublic(P){const el=$('pub'),n=v=>+v||0,arr=v=>Array.isArray(v)?v:[];document.body.classList.add('pub');el.classList.remove('hide');document.title='My path into cybersecurity · Lab Log';
+ const foot=d=>`<p class="msg pubfoot">${d?'Read-only snapshot, updated '+esc(d)+'. ':''}Logged with <a class="link" href="https://github.com/therealedo/lab-log" target="_blank" rel="noopener">Lab Log</a>, a study tracker I designed. <a class="link" href="?app">Try the tracker</a></p>`;
+ if(!P||P.kind!=='public-journey'){el.innerHTML=`<div class="card jhero"><h2>My path into cybersecurity</h2><p>The journey page has not been published yet.</p></div>`+foot('');return}
+ const top=arr(P.top),mx=top.length?n(top[0][1])||1:1,months=P.months||{},shipped=arr(P.shipped).filter(p=>p&&p.title),work=(Array.isArray(P.proof)?P.proof:shipped.map(p=>({k:'Project',t:p.title,href:p.link}))).filter(x=>x&&x.t),proof=arr(P.skillsProof),plats=arr(P.plats);
+ let cur='',tl='';for(const e of arr(P.ev).slice(0,60)){const d=String(e.d||''),m=d.slice(0,7);if(m!==cur){cur=m;const mm=months[m];tl+=`<h4>${esc(m?fmtMonth(m):'Undated')}${mm?' · '+(n(mm.m)/60).toFixed(1)+' h':''}</h4>`}
+  tl+=`<div class="ev${e.hot?' hot':''}">${esc(e.t)}<small>${esc([d,e.s].filter(Boolean).join(' · '))}</small></div>`}
+ const since=P.since&&!isNaN(parse(P.since))?'Since '+parse(P.since).toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})+' · '+n(P.weeks)+' week'+(n(P.weeks)===1?'':'s'):'';
+ el.innerHTML=`<div class="card jhero"><h2>My path into cybersecurity</h2><p>${esc(since)}</p>
+  <div class="jstats"><div><b>${n(P.hours)}</b><span>hours</span></div><div><b>${n(P.sessions)}</b><span>sessions</span></div><div><b>${n(P.labs)}</b><span>labs solved</span></div><div><b>${shipped.length}</b><span>projects shipped</span></div></div></div>
+  ${work.length?`<div class="card"><h2 style="margin-bottom:10px">Proof of work</h2><ul class="pubproof">${work.map(x=>`<li>${httpsOnly(x.href)?`<a class="link" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)} <span class="msg">${esc([x.k,x.d].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></div>`:''}
+  <div class="grid2"><div class="card"><h2 style="margin-bottom:10px">What I practiced</h2>${top.map(([t,m])=>`<div class="sk"><span title="${esc(t)}">${esc(t)}</span><div class="bar"><i style="width:${Math.round(n(m)/mx*100)}%"></i></div><span class="num msg">${(n(m)/60).toFixed(1)}h</span></div>`).join('')||'<div class="msg">Nothing yet.</div>'}
+   ${proof.length?`<p class="msg" style="margin:12px 0 0">Skills with proof: ${esc(proof.join(', '))}</p>`:''}${plats.length?`<p class="msg" style="margin:8px 0 0">Platforms: ${esc(plats.join(', '))}</p>`:''}</div>
+   <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl">${tl||'<div class="msg">Milestones land here.</div>'}</div></div></div>`+foot(String(P.exportedAt||'').slice(0,10))}
+$('bkBtn').addEventListener('click',()=>{const data={app:'lab-log',version:APP_VERSION,exportedAt:new Date().toISOString(),entries:entries.map(strip),projects:projects.map(strip),apps:apps.map(strip),goals:goals.map(strip),writeups:writeups.map(strip),
+ ids:{entries:entries.map(e=>e.id),projects:projects.map(e=>e.id),apps:apps.map(e=>e.id),goals:goals.map(e=>e.id),writeups:writeups.map(e=>e.id)},progress:{roadmap:{done,counts,proof:rproof},settings,career:{skills:career,proof:cproof},quiz}};
  saveFile('lab-log-backup-'+ymd(new Date())+'.json',JSON.stringify(data,null,1),'application/json')});
 $('rsIn').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f||!db)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='lab-log')throw 0;$('bkMsg').textContent='Restoring…';
-  for(const c of ['entries','projects','apps','goals'])for(let i=0;i<(d[c]||[]).length;i++)await db.doc(c+'/'+(d.ids?.[c]?.[i]||Math.random().toString(36).slice(2,12))).set(d[c][i]);
+  for(const c of ['entries','projects','apps','goals','writeups'])for(let i=0;i<(d[c]||[]).length;i++)await db.doc(c+'/'+(d.ids?.[c]?.[i]||Math.random().toString(36).slice(2,12))).set(d[c][i]);
   for(const k of ['roadmap','settings','career','quiz'])if(d.progress?.[k])await db.doc('progress/'+k).set(d.progress[k]);$('bkMsg').textContent='Restored.'}
  catch(e){$('bkMsg').textContent='That file is not a Lab Log backup.'}});
 
@@ -739,7 +1050,7 @@ $('copyRep').addEventListener('click',async()=>{try{await navigator.clipboard.wr
 $('resetBtn').addEventListener('click',async()=>{const b=$('resetBtn');if(!db)return;
  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again: delete everything';setTimeout(()=>{if(!b.disabled){b.dataset.arm='';b.textContent='Reset everything'}},4000);return}
  b.disabled=true;b.textContent='Resetting…';
- try{for(const e of [...entries])await db.doc('entries/'+e.id).delete();for(const p of [...projects])await db.doc('projects/'+p.id).delete();for(const a of [...apps])await db.doc('apps/'+a.id).delete();for(const g of [...goals])await db.doc('goals/'+g.id).delete();
+ try{for(const e of [...entries])await db.doc('entries/'+e.id).delete();for(const p of [...projects])await db.doc('projects/'+p.id).delete();for(const a of [...apps])await db.doc('apps/'+a.id).delete();for(const g of [...goals])await db.doc('goals/'+g.id).delete();for(const w of [...writeups])await db.doc('writeups/'+w.id).delete();
   await db.doc('progress/roadmap').set({done:{},counts:{}});await db.doc('progress/career').set({skills:{}});await db.doc('progress/quiz').set({cards:{},days:{}});toast('Fresh start.')}
  catch(e){toast('Reset stopped partway. Try again.')}b.disabled=false;b.dataset.arm='';b.textContent='Reset everything'});
 
@@ -750,7 +1061,7 @@ function renderOb(){const s=obDraft,P=new Set(s.planDays);
  const bodies=[
   `<h1 id="obH">Your cyber training starts here.</h1><p>One habit: study a little on your study days, log it in seconds. Everything else follows.</p>
    <div class="how"><div><b>1</b><span>Study, then tap <strong>Log</strong>. 10 minutes counts.</span></div><div><b>2</b><span>Keep your streak. Rest days never break it, every 7 days you bank a freeze for a bad day, and a missed day only cracks it until your next session.</span></div>
-   <div><b>3</b><span>Clear 3 daily quests, earn XP, rank up from Newbie to Junior Pentester.</span></div><div><b>4</b><span>Watch your job readiness climb until it says apply.</span></div></div>`,
+   <div><b>3</b><span>Clear 3 daily quests and earn XP. Your rank goes up each time you finish a phase, from Newbie to Junior Pentester.</span></div><div><b>4</b><span>Attach proof to your skills and watch your job readiness climb until it says apply.</span></div></div>`,
   `<h1 id="obH">When do you study?</h1><p>Pick your study days. The rest are rest days.</p><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button type="button" data-od="${d}" aria-pressed="${P.has(d)}">${DN[d]}</button>`).join('')}</div>
    <div style="margin-top:16px"><label for="obSlot">Study time</label><input id="obSlot" type="time" value="${esc(s.slot)}"></div>
    <p style="margin:16px 0 8px">Tie it to something you already do, and pick a backup.</p><div class="two"><div><label for="obCue">After…</label><input id="obCue" placeholder="coffee" value="${esc(s.cue)}"></div><div><label for="obBack">If I miss it…</label><input id="obBack" placeholder="10 minutes at lunch" value="${esc(s.backup)}"></div></div>`,
@@ -790,6 +1101,45 @@ async function setupDesktop(){
 }
 const badgeDock=()=>{if(desk?.app?.dock)desk.app.dock.setBadge(String(streakInfo(minsByDay()).cur||'')).catch(()=>{})};
 
+/* ---------- study timer ---------- */
+let studyT={start:null,stop:null},timerLog=false,tick=null;
+const setTimer=t=>{studyT={start:t.start||null,stop:t.stop||null};renderTimer();if(db)db.doc('progress/timer').set({...studyT,updatedAt:new Date().toISOString()}).catch(()=>{})};
+const elapsedMin=()=>studyT.start?Math.round((Date.parse(studyT.stop||new Date().toISOString())-Date.parse(studyT.start))/60000):0;
+const clock=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600);return (h?h+':'+pad(Math.floor(t/60)%60):Math.floor(t/60))+':'+pad(t%60)};
+function renderTimer(){const el=$('timer');clearInterval(tick);tick=null;
+ const run=!!studyT.start&&!studyT.stop,ready=!!studyT.start&&!!studyT.stop;
+ el.classList.toggle('hide',!canWrite||!(run||ready||view==='home'));el.classList.toggle('run',run);
+ if(run){const up=()=>{const c=el.querySelector('.tm');if(c)c.textContent=clock(Date.now()-Date.parse(studyT.start))};
+  el.innerHTML=`<span class="rec" aria-hidden="true"></span><span class="num tm"></span><div class="tx"><b>Studying</b><div class="msg">${esc(settings.focus||'Your session')} · started ${esc(new Date(studyT.start).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}</div></div><button class="btn" type="button" data-tstop>Stop and log</button><button class="link" type="button" data-tx>Discard</button>`;
+  up();tick=setInterval(up,1000)}
+ else if(ready){const m=elapsedMin();el.innerHTML=`<span class="num tm">${m} min</span><div class="tx"><b>Ready to log</b><div class="msg">From your timer. Log it so the minutes count.</div></div><button class="btn" type="button" data-tlog>Log it</button><button class="link" type="button" data-tx>Discard</button>`}
+ else el.innerHTML=`<div class="tx"><b>Starting now?</b><div class="msg">Tap Start, study, tap Stop. The log fills in the minutes.</div></div><button class="btn ghost" type="button" data-tstart>Start timer</button>`}
+function logFromTimer(){const m=Math.max(1,elapsedMin());openLog();timerLog=true;
+ $('fMin').value=m;$('fDate').value=ymd(new Date(studyT.start));chips();
+ if(m>240)$('fMsg').textContent='The timer ran '+(m/60).toFixed(1)+' hours. Check the minutes before you log.'}
+$('timer').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!canWrite)return;
+ if(b.hasAttribute('data-tstart')){setTimer({start:new Date().toISOString()});toast('Timer started. Tap Stop when you finish.')}
+ else if(b.hasAttribute('data-tstop')){const now=new Date().toISOString();if(Date.parse(now)-Date.parse(studyT.start)<60000){setTimer({});toast('Under a minute, so nothing to log.');return}setTimer({start:studyT.start,stop:now});logFromTimer()}
+ else if(b.hasAttribute('data-tlog'))logFromTimer();
+ else if(b.hasAttribute('data-tx')){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to discard';setTimeout(()=>{b.dataset.arm='';b.textContent='Discard'},3000);return}setTimer({});toast('Timer discarded.')}});
+addEventListener('hashchange',()=>{if(db)renderTimer()});
+
+/* ---------- calendar reminder (.ics) ---------- */
+const APP_URL='https://claude.ai/artifact/WPiCHPrcmkxNqAHbk1QLux';
+function studyIcs(){const days=[...plan()].sort(),[h,m]=String(settings.slot||'').split(':').map(Number);if(!days.length||isNaN(h))return null;
+ let d=day0(new Date());while(!days.includes(d.getDay()))d=addDays(d,1);
+ const stamp=x=>ymd(x).replace(/-/g,'')+'T'+pad(x.getHours())+pad(x.getMinutes())+'00',start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m||0);
+ const dur=Math.min(180,Math.max(10,Math.round(settings.weeklyGoal/days.length/5)*5)),url=localMode?location.href.split('#')[0]:APP_URL;
+ const tx=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,c=>'\\'+c).replace(/\r?\n/g,'\\n');
+ const fold=l=>{const out=[];let cur='',n=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(n+b>(out.length?74:75)){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')};
+ const desc='Open Lab Log and tap Start timer. 10 minutes counts.\nFocus: '+(settings.focus||'your current module')+'\n'+url;
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lab Log//Study reminder//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:lablog-study-days@lab-log',
+  'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART:'+stamp(start),'DURATION:PT'+dur+'M',
+  'RRULE:FREQ=WEEKLY;BYDAY='+days.map(x=>['SU','MO','TU','WE','TH','FR','SA'][x]).join(','),'SUMMARY:'+tx('Study session · Lab Log'),'DESCRIPTION:'+tx(desc),'URL:'+url,
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx('Study time. 10 minutes counts.'),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+$('calBtn').addEventListener('click',async()=>{const ics=studyIcs();if(!ics){$('calMsg').textContent='Pick your study days and a study time first.';return}
+ if(await saveFile('lab-log-study-days.ics',ics,'text/calendar'))$('calMsg').textContent='Saved. Open the file to add it to your calendar. If you change your days or time, add it again: it replaces the old event in most calendar apps.'});
+
 /* ---------- local storage fallback (web version outside Claude) ---------- */
 function localDb(){const KEY='lablog.localdb';let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  const subs=new Set(),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}setTimeout(()=>subs.forEach(f=>f()),0)},rid=()=>Math.random().toString(36).slice(2,12);
@@ -805,19 +1155,24 @@ go();render();$('ver').textContent='v'+APP_VERSION;
  setupDesktop();
  try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
  try{db=await window.claude?.use?.('db')}catch(e){db=null}
- if(!db){db=localDb();localMode=true;canWrite=true;$('appTxt').textContent='This is the web version: your data is saved in this browser only. Download a backup regularly, or use the version inside Claude, which syncs to your account.'}
+ if(!db&&!window.claude&&!/[?&]app\b/.test(location.search)){clearTimeout(timer);let P=null;
+  try{const r=await fetch('data/journey.json',{cache:'no-cache'});if(r.ok)P=await r.json()}catch(e){}
+  addEventListener('keydown',ev=>ev.stopImmediatePropagation(),true);renderPublic(P);return}
+ if(!db){db=localDb();localMode=true;canWrite=true;$('jShare').classList.add('hide');$('appTxt').textContent='This is the web version: your data is saved in this browser only. Download a backup regularly, or use the version inside Claude, which syncs to your account.'}
  if(!localMode)try{const user=await window.claude.use('user');const w=user&&user.can?await user.can('data.write'):null;if(w===false){canWrite=false;$('fSave').disabled=true}}catch(e){}
  db.collection('entries').orderBy('date','desc').onSnapshot(s=>{
   entries=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.date===b.date?String(b.createdAt).localeCompare(String(a.createdAt)):a.date<b.date?1:-1);
   if(!s.metadata.fromCache){clearTimeout(timer);st.textContent=localMode?'Web version: saved in this browser only. Back up in Me → Settings.':canWrite?'Synced to your Claude account':'Read-only view'}
   loaded=true;render();badgeDock();maybeOnboard()},e=>{clearTimeout(timer);loaded=true;st.textContent='Your log is unavailable right now.';render()});
  const sub=(p,f)=>db.doc(p).onSnapshot(s=>{f(s.exists?s.data()||{}:{});render()},()=>{});
- sub('progress/roadmap',d=>{done={...(d.done||{})};counts={...(d.counts||{})}});
+ sub('progress/roadmap',d=>{done={...(d.done||{})};counts={...(d.counts||{})};rproof={...(d.proof||{})}});
  sub('progress/settings',d=>{settings={...DEF,...d};if(!(+settings.weeklyGoal>=30))settings.weeklyGoal=300;if(!Array.isArray(settings.planDays))settings.planDays=DEF.planDays;if(!Array.isArray(settings.pauses))settings.pauses=[];setLoaded=true;maybeOnboard()});
- sub('progress/career',d=>{career={...(d.skills||{})}});
- sub('progress/quiz',d=>{quiz={cards:{...(d.cards||{})},days:{...(d.days||{})}}});
+ sub('progress/career',d=>{career={...(d.skills||{})};cproof={...(d.proof||{})}});
+ sub('progress/quiz',d=>{quiz={...d,cards:{...(d.cards||{})},days:{...(d.days||{})}};quizLoaded=true});
+ sub('progress/timer',d=>{studyT={start:d.start||null,stop:d.stop||null};renderTimer()});
  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('goals').onSnapshot(s=>{goals=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
+ db.collection('writeups').onSnapshot(s=>{writeups=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
  db.collection('apps').onSnapshot(s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));render()},()=>{});
 })();
 }

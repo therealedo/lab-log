@@ -14,4 +14,6 @@ If a change adds a page capability (db, sample, downloads, desktop and so on), d
 
 - Keep the db document shapes backward compatible: `entries/*`, `projects/*`, `apps/*`, `goals/*`, plus `progress/{settings,roadmap,career,quiz}`. Old session types are mapped through `TYPE_ALIAS`.
 - Keep milestone and skill ids stable, so ticked progress carries over.
-- Never commit the owner's real log data. Screenshots in `docs/` use sample data only.
+- Never commit the owner's real log data. The one exception is `data/journey.json`: the owner exports it from the Journey view and uploads it on purpose, and the public page reads it. Leave it as it is, and never generate it yourself.
+- Outside Claude, the page shows the read-only journey (`renderPublic`). The browser-only tracker is at `?app`.
+- Screenshots in `docs/` use sample data only.

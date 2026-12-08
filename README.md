@@ -2,7 +2,7 @@
 
 **A gamified study tracker I built to run my own path into cybersecurity.** Log a session in seconds, protect a streak, clear daily quests, drill your own notes as flashcards, follow a skills roadmap, and turn all of it into CV material automatically.
 
-**[Open the web version](https://therealedo.github.io/lab-log/)** · [Changelog](CHANGELOG.md) · [Roadmap data](data/roadmap.json)
+**[See my journey](https://therealedo.github.io/lab-log/)** · [Try the tracker](https://therealedo.github.io/lab-log/?app) · [Changelog](CHANGELOG.md) · [Roadmap data](data/roadmap.json)
 
 ![Today screen: mission card, streak flame, daily quests and level](docs/today.png)
 
@@ -12,19 +12,21 @@ I work full time and I have started learning security several times, then droppe
 
 1. **Never zero.** Ten minutes counts. Logging takes under 30 seconds, rest days never break the streak, and every 7-day run earns a streak freeze for the day life gets in the way.
 2. **Proof over certificates.** The roadmap is a list of skills to show and pieces to publish, not courses to finish. Any platform counts: HTB, TryHackMe, PortSwigger, a book, a home lab.
-3. **The log is the CV.** Every session, solved lab, milestone and shipped project feeds a Journey page. It writes resume bullets and a Markdown timeline from real data.
+3. **The log is the CV.** Every session, solved lab, milestone and shipped project feeds a proof-first Career page. It helps write up sessions for GitHub, and writes resume bullets and a Markdown timeline from real data.
 
 ## Features
 
 | Area | What it does |
 |---|---|
 | **Quick log** | Minute presets, a pre-filled current focus, one "what I learned" line. Details such as platform, lab difficulty, hints used and next step are optional. Press `N` anywhere to log. |
-| **Habit loop** | A streak on your chosen study days that a missed day only cracks until your next session, a weekly streak for hitting your goal, streak freezes, a planned pause, an if-then study plan, 3 daily quests (log, note, recall) with a bonus for clearing all 3, XP, 15 ranks and 22 badges. A reward screen after every log. |
-| **Recall drill** | Your own notes come back as flashcards with simple spaced repetition: misses return sooner. An optional "harder question" mode asks Claude to write a scenario question from one of your notes, with a hint before the answer. |
-| **Roadmap** | 5 phases from foundations to a first job and on to pentesting. 38 milestones, auto-counters fed by the log, "done when" exit criteria, and CV-proof milestones. Certifications are optional goals, never gates. |
-| **Job readiness** | 3 realistic entry roles, each scored from the skills you can prove. A portfolio list and an application pipeline from Saved to Offer. |
-| **Journey** | Hours, sessions, labs and projects, time per skill, and a dated timeline. Copy resume bullets, or export `journey.md`. |
-| **Your data** | Cloud sync when opened inside Claude. A browser-only mode in the web version. One-click JSON backup and restore either way. |
+| **Habit loop** | A streak on your chosen study days that a missed day only cracks until your next session, a weekly streak for hitting your goal, streak freezes, a planned pause, an if-then study plan, 3 daily quests (log, note, recall) with a bonus for clearing all 3, XP levels and 22 badges. Six ranks that unlock only when you finish a roadmap phase. A reward screen after every log. |
+| **Recall drill** | Claude turns each note into a specific question. Cards come back after 1, 3, 7, 16 and 35 days, a miss starts a card over, and the drill ends at "Done for today". An optional "harder question" mode asks Claude for a scenario question from one of your notes, set in your first target role, with a hint before the answer. |
+| **Roadmap** | 5 phases from foundations to a first job and on to pentesting. 39 milestones, auto-counters fed by the log, "done when" exit criteria, and CV-proof milestones. Certifications are optional goals, never gates. |
+| **Job readiness** | 3 realistic entry roles, each scored only from skills with proof attached (a logged session, a writeup, a project or a link). Finishing a milestone suggests the skills it covers. A portfolio list and an application pipeline from Saved to Offer. |
+| **Writeups** | Turn a session or milestone into a short writeup. Claude drafts it from your notes, you edit it and publish it on GitHub. |
+| **Career** | Proof first: published writeups, shipped projects and proof milestones with links, then hours, time per skill and a dated timeline. Copy resume bullets, or export `journey.md`. |
+| **Public page** | The web address shows a read-only copy of my Career page. It is built only from `data/journey.json`, a file I export from the Career page and upload to this repo. Notes, next steps, quiz cards and applications are never in it. Delete the file to take the page down. |
+| **Your data** | Cloud sync when opened inside Claude. A browser-only tracker at `?app` on the web version. One-click JSON backup and restore either way. |
 
 <p align="center"><img src="docs/roadmap.png" width="49%" alt="Roadmap with phases, exit criteria and CV proof milestones"> <img src="docs/journey.png" width="49%" alt="Journey page with stats, skills practiced and timeline"></p>
 <p align="center"><img src="docs/history.png" width="49%" alt="16-week activity calendar"> <img src="docs/mobile.png" width="22%" alt="Phone layout with bottom tab bar"></p>
@@ -34,7 +36,7 @@ I work full time and I have started learning security several times, then droppe
 - **One file, no build step.** `index.html` is plain HTML, CSS and JavaScript with no framework and no dependencies beyond Google Fonts. Every derived number, including streaks, freezes, XP, levels, badges, readiness and the journey timeline, is computed from the raw log on every render, so it can never drift out of sync with the data.
 - **A storage adapter, two backends.** The app talks to a small document-store interface (`collection().doc().set()`, `onSnapshot`).
   - Inside Claude, that interface is the artifact database, so data syncs to my account, and Claude can read my log for weekly check-ins.
-  - On GitHub Pages, the same interface is backed by `localStorage`, so the public version works for anyone with no server.
+  - On GitHub Pages, the main address shows the read-only journey from `data/journey.json`. At `?app`, the same interface is backed by `localStorage`, so the tracker works for anyone with no server.
 - **Desktop app.** Inside the Claude desktop app it can be installed with its own window and icon. It draws its own dock icon on a canvas, shows the streak as a badge, and can send a study-time reminder.
 - **Data-driven roadmap.** Phases, milestones, roles, skills and suggested goals live in [`data/roadmap.json`](data/roadmap.json) and are built into the page. Changing the plan is a data change, not a code change.
 - **Safe rendering.** Everything that comes from stored data is escaped before it touches the DOM. Links are only rendered for `https://` URLs.
@@ -48,7 +50,7 @@ Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/page
 ```bash
 git clone https://github.com/therealedo/lab-log.git
 cd lab-log
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000   # then open http://localhost:8000/?app (or / for the public journey view)
 ```
 
 ## Roadmap research
