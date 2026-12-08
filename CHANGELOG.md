@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.12.0 · 2026-12-08
+- Simpler logging: the log sheet opens on today's Path step. Tap what you practiced, pick a length, and log it. The title fills itself from the milestone, and "Change" picks another milestone or "Something else". The duplicate milestone chips and dropdown are gone.
+- Clear "done" rules: every milestone lists what you must be able to do without notes, and the minimum practice (hours over study days). The tick unlocks once both are met, then asks for proof. The Path explains this under "When can I mark a milestone done?". Milestones ticked before this version stay done.
+- Practice checks are ticked by tapping them when you log, or on the Path.
+- Stronger phase exit checks: a hands-on challenge in your lab (two to pick from per phase, with pass criteria and proof), plus an 8-question oral exam (pass with 7). The built-in bank grew to 12 questions per phase and rotates, so each try is different.
+- Fixed a typo in a roadmap resource ("Wireshark sample captures").
+
 ## 3.11.0 · 2026-12-08
 - One app for everyone: the "Connect your own AI" card in Me → Settings now shows inside Claude too, with "Claude (built-in)" as the connected provider and the same provider list the web version has. Other providers explain that they work in the web version, because pages inside Claude can't reach outside AI services.
 - In the web version the card says "Not connected" until you add a key, and tells you to unlock when a locked copy is saved. Key handling is unchanged: memory only by default, passphrase-locked when remembered.
