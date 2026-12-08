@@ -526,17 +526,17 @@ details.more summary,.link{border-radius:6px}
      <div id="pzOff"><label for="pzTo">Back on</label><div class="row"><input id="pzTo" type="date" style="flex:1;min-width:0"><button class="btn ghost" id="pzBtn" type="button">Start pause</button></div></div>
      <div id="pzOn" class="hide"><p id="pzTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="pzEnd" type="button">End pause now</button></div><span class="msg" id="pzMsg"></span></div>
     <div class="card"><h3>App</h3><p class="msg" style="margin:4px 0 12px" id="appTxt">Install Lab Log from the Claude desktop app for its own window and icon. Your data lives in your Claude account, so it never resets when you switch devices.</p><div class="row"><button class="btn hide" type="button" data-install>Install app</button><button class="btn ghost hide" id="notifBtn" type="button">Turn on study reminders</button><span class="msg" id="appMsg"></span></div></div>
-    <div class="card hide" id="aiCard"><h3>Connect your own AI</h3><p class="msg" style="margin:4px 0 12px">Turns on the AI features in this web version: quiz questions from your notes, harder questions, writeup and story drafts, mock interviews and oral exams with feedback. Bring your own key from Claude, OpenAI, OpenRouter, a model running on your computer, or any OpenAI-compatible service. You pay your provider for what you use.</p>
-     <div class="two"><div><label for="aiProv">Provider</label><select id="aiProv"></select></div><div><label for="aiModel">Model</label><input id="aiModel" list="aiModels" autocomplete="off" spellcheck="false"><datalist id="aiModels"></datalist></div></div>
+    <div class="card hide" id="aiCard"><h3>Connect your own AI</h3><p class="msg" style="margin:4px 0 12px">Turns on the AI features: quiz questions from your notes, harder questions, writeup and story drafts, mock interviews and oral exams with feedback. Inside Claude, Claude is built in. In the web version, bring your own key from Claude, OpenAI, OpenRouter, a model running on your computer, or any OpenAI-compatible service. You pay your provider for what you use.</p>
+     <div class="two"><div><label for="aiProv">Provider</label><select id="aiProv"></select></div><div id="aiModelCol"><label for="aiModel">Model</label><input id="aiModel" list="aiModels" autocomplete="off" spellcheck="false"><datalist id="aiModels"></datalist></div></div>
      <div id="aiBaseRow" style="margin-top:12px"><label for="aiBase">Address</label><input id="aiBase" type="url" autocomplete="off" spellcheck="false" placeholder="https://…/v1"></div>
      <div id="aiKeyRow" style="margin-top:12px"><label for="aiKey">API key</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false"></div>
      <p class="msg" id="aiHelp" style="margin:8px 0 0"></p>
      <div id="aiLock" class="hide" style="margin-top:12px"><p class="msg" id="aiLockTxt" style="margin:0 0 8px"></p><div class="row"><input id="aiUnPass" type="password" autocomplete="current-password" aria-label="Passphrase" placeholder="Passphrase" style="flex:1 1 12em"><button class="btn" id="aiUnlock" type="button">Unlock</button></div></div>
-     <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:400"><input type="checkbox" id="aiRemember" style="width:auto;flex:none;margin:0"> Remember on this device, locked with a passphrase</label>
+     <label id="aiRemRow" style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:400"><input type="checkbox" id="aiRemember" style="width:auto;flex:none;margin:0"> Remember on this device, locked with a passphrase</label>
      <div id="aiPassRow" class="hide" style="margin-top:8px"><label for="aiPass">Passphrase</label><input id="aiPass" type="password" autocomplete="new-password" placeholder="At least 12 characters, not your API key"><p class="msg" style="margin:6px 0 0">You type it each time you open Lab Log. If you forget it, connect again with your key.</p></div>
-     <div class="row" style="margin-top:12px"><button class="btn" id="aiSave" type="button">Connect and test</button><button class="btn ghost" id="aiList" type="button">Load models</button><button class="btn ghost hide" id="aiForget" type="button">Disconnect</button></div>
+     <div class="row" id="aiBtns" style="margin-top:12px"><button class="btn" id="aiSave" type="button">Connect and test</button><button class="btn ghost" id="aiList" type="button">Load models</button><button class="btn ghost hide" id="aiForget" type="button">Disconnect</button></div>
      <p class="msg" id="aiMsg2" role="status" style="margin:10px 0 0"></p>
-     <details style="margin-top:10px"><summary class="link">Where your key and notes go</summary><p class="msg" style="margin:8px 0 0">By default your key is held only in this tab's memory and is gone when you close or reload it. Nothing readable is saved. If you tick "Remember", the key is encrypted in your browser (AES-256 with a key made from your passphrase) and only the locked copy is saved, so other pages and programs that can read this browser's storage get nothing usable. Your key never goes into your log, backups or public journey page, and it is never sent to the Lab Log owner. It goes straight from your browser to the provider you pick, together with the notes each feature needs. Once connected, new "learned" notes are also turned into quiz questions in the background. Lab Log refuses to hold a key when it is embedded in another page or opened by one. Give the key a spending limit at your provider. Disconnect deletes it.</p></details></div>
+     <details id="aiWhere" style="margin-top:10px"><summary class="link">Where your key and notes go</summary><p class="msg" style="margin:8px 0 0">By default your key is held only in this tab's memory and is gone when you close or reload it. Nothing readable is saved. If you tick "Remember", the key is encrypted in your browser (AES-256 with a key made from your passphrase) and only the locked copy is saved, so other pages and programs that can read this browser's storage get nothing usable. Your key never goes into your log, backups or public journey page, and it is never sent to the Lab Log owner. It goes straight from your browser to the provider you pick, together with the notes each feature needs. Once connected, new "learned" notes are also turned into quiz questions in the background. Lab Log refuses to hold a key when it is embedded in another page or opened by one. Give the key a spending limit at your provider. Disconnect deletes it.</p></details></div>
     <div class="card"><h3>Back up your data</h3><p class="msg" style="margin:4px 0 12px">Download everything as one file. You can restore it here or in the web version of Lab Log.</p><div class="row"><button class="btn ghost" id="bkBtn" type="button">Download backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="rsIn" type="file" accept=".json,application/json" hidden></label><span class="msg" id="bkMsg"></span></div></div>
     <div class="card"><h3>Start over</h3><p class="msg" style="margin:4px 0 12px">Deletes every session, milestone, project, writeup, application, quiz score and interview story. Can't be undone.</p><button class="btn danger" id="resetBtn" type="button">Reset everything</button></div>
    </div>
@@ -610,7 +610,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.10.1';
+const APP_VERSION='3.11.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -1650,9 +1650,23 @@ function byoAI(c){const base=c.base.replace(/\/+$/,''),anth=c.prov==='anthropic'
   async json(prompt,o={}){const t=anth?await claude(prompt,o):await chat(prompt);if(!t.trim())throw aiFail('empty');return aiJson(t)},
   async models(){const r=await call('/models'+(anth?'?limit=100':''),{});return (Array.isArray(r?.data)?r.data:Array.isArray(r?.models)?r.models:[]).map(m=>m?.id||m?.name).filter(Boolean).sort()}}}
 function aiUse(c,quiet){aiMem=c?{...c}:null;ai=c?byoAI(aiMem):null;aiSrc=c?'byo':'';qGenWait=0;if(!quiet)render()}
-/* settings card, shown on the web version only */
-function setupAiCard(){const card=$('aiCard');if(aiSrc==='claude'||!localMode){card.classList.add('hide');return}card.classList.remove('hide');
- const sel=$('aiProv'),msg=t=>{$('aiMsg2').textContent=t};sel.innerHTML=Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+/* settings card: the same card in both versions. Inside Claude the built-in connection is the active provider;
+   other providers are listed but can't be reached from there (the artifact blocks outside connections). */
+const WEB_APP='https://therealedo.github.io/lab-log/?app';
+const AI_OFF='Not connected. Pick a provider, add your key, then press Connect and test.';
+function setupAiBuiltIn(sel,msg){
+ sel.innerHTML='<option value="claude">Claude (built-in)</option>'+Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+ ['aiBaseRow','aiKeyRow','aiLock','aiPassRow','aiRemRow','aiBtns','aiWhere','aiModelCol'].forEach(id=>$(id).classList.add('hide'));
+ const show=()=>{const own=sel.value==='claude';
+  $('aiHelp').textContent=own?'Runs on your Claude account, so there is no key to add or pay for separately. Your notes go to Claude only when you use an AI feature.'
+   :`${AI_PROV[sel.value].n} works in the web version (${WEB_APP}), where you connect it with your own key. Pages inside Claude can't reach outside AI services, so here Lab Log uses Claude.`;
+  msg(aiSrc==='claude'?(own?'Connected: Claude (built-in). Active now.':'Connected: Claude (built-in). It stays the active provider here.')
+   :'Not connected. Claude access was declined or isn\'t available in this view. Reload the page to ask again.')};
+ sel.value='claude';show();sel.addEventListener('change',show)}
+function setupAiCard(){const card=$('aiCard');card.classList.remove('hide');
+ const sel=$('aiProv'),msg=t=>{$('aiMsg2').textContent=t};
+ if(aiSrc==='claude'||!localMode)return setupAiBuiltIn(sel,msg);
+ sel.innerHTML=Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
  const g=aiGuard();if(g){card.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
   msg(g==='sw'?'Another page on this site is controlling this one, so Lab Log won\'t take a key here. Clear this site\'s data in your browser, then reload.':'Lab Log is embedded in or was opened by another page, so it won\'t take a key here. Open Lab Log in its own tab.');return}
  let lastProv='anthropic';
@@ -1665,9 +1679,9 @@ function setupAiCard(){const card=$('aiCard');if(aiSrc==='claude'||!localMode){c
  const status=()=>{const rec=aiSealed();$('aiForget').classList.toggle('hide',!aiMem&&!rec);
   $('aiLock').classList.toggle('hide',!!aiMem||!rec?.ct);if(!aiMem&&rec?.ct)$('aiLockTxt').textContent=`Saved and locked: ${AI_PROV[rec.prov].n} · ${rec.model}. Enter your passphrase to unlock it for this tab.`;
   $('aiRemember').checked=!!rec;$('aiPassRow').classList.add('hide');
-  if(!$('aiMsg2').dataset.busy)msg(aiMem?`Connected: ${AI_PROV[aiMem.prov].n} · ${aiMem.model}. ${rec?'Saved on this device, locked with your passphrase.':'Held in this tab only, gone when you close it.'}${aiNote?' '+aiNote:''}`:'')};
+  if(!$('aiMsg2').dataset.busy)msg(aiMem?`Connected: ${AI_PROV[aiMem.prov].n} · ${aiMem.model}. ${rec?'Saved on this device, locked with your passphrase.':'Held in this tab only, gone when you close it.'}${aiNote?' '+aiNote:''}`:rec?.ct?'Not connected. Unlock your saved AI above, or connect again.':AI_OFF)};
  sel.value=lastProv;show(true);const rec0=aiSealed();if(aiMem)fillFrom(aiMem);else if(rec0)fillFrom(rec0);status();
- sel.addEventListener('change',()=>{if(sel.value!==lastProv){lastProv=sel.value;show(true);msg('')}});
+ sel.addEventListener('change',()=>{if(sel.value!==lastProv){lastProv=sel.value;show(true);msg(aiMem||aiSealed()?.ct?'':AI_OFF)}});
  $('aiRemember').addEventListener('change',async()=>{const on=$('aiRemember').checked;
   if(!on){if(aiSealed()){aiUnseal();aiNote='';status();msg(aiMem?'The saved copy was deleted. Your AI stays connected in this tab only.':'The saved copy was deleted.')}return}
   $('aiPassRow').classList.toggle('hide',!(AI_PROV[sel.value].key||$('aiKey').value.trim()||aiMem?.key));
