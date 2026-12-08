@@ -453,7 +453,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.9.1';
+const APP_VERSION='3.9.2';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -739,7 +739,7 @@ function renderPath(){
    <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/p.m.length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div>${examRow(p,pi)}</details>`}).join('');
 }
 function examRow(p,pi){const x=exams[p.id]||{},last=(x.attempts||[]).slice(-1)[0];
- return `<div class="row exam"><button class="btn ghost" type="button" data-exam="${pi}">${x.passed?'Retake the oral exam':'Take the oral exam'}</button><span class="msg" style="flex:1">${x.passed?'Passed on '+esc(x.passed)+'.':last?`Last try ${last.ok} of ${last.n}. Pass with 4 of 5.`:(ai?AIN()+' asks':'Answer')+' 5 questions on the exit test above. Pass with 4 of 5 answers at 3/5 or better.'}</span></div>`}
+ return `<div class="row exam"><button class="btn ghost" type="button" data-exam="${pi}">${x.passed?'Retake the oral exam':'Take the oral exam'}</button><span class="msg" style="flex:1">${x.passed?'Passed on '+esc(x.passed)+'.':last?`Last try ${+last.ok||0} of ${+last.n||0}. Pass with 4 of 5.`:(ai?AIN()+' asks':'Answer')+' 5 questions on the exit test above. Pass with 4 of 5 answers at 3/5 or better.'}</span></div>`}
 function renderJobs(){
  $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id),c=roleClaimed(r.id),gap=roleSk(r.id).filter(k=>career[k[0]]&&!skProven(k[0])).length;return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px;display:flex"><i style="width:${p}%"></i><i class="claim" style="width:${c-p}%"></i></div><div class="msg" style="margin-top:6px;font-size:13px">${gap?gap+' ticked skill'+(gap>1?'s need':' needs')+' proof to count':'Counts skills with proof'}</div></div>`}).join('');
  $('skills').innerHTML=SKILLS.map(([id,l,r])=>{const on=!!career[id],from=skFrom(id);return `<label class="ms${on?' done':''}"><input type="checkbox" data-sk="${id}" ${on?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${esc(l)}${on?pfLine('sk',id,cproof,{need:1,rm:1}):from?`<span class="pf"><span class="need">Suggested:</span> you finished "${esc(from.label)}". Tick it and add proof.</span>`:''}</span><small>${r.length===3?'all roles':r.map(x=>x.toUpperCase()).join(' · ')}</small></label>`}).join('');
@@ -934,7 +934,9 @@ $('pfF').addEventListener('submit',ev=>{ev.preventDefault();if(!pfCtx||!db)retur
  if(pfKind==='link'&&ref&&!/^[a-z]+:\/\//i.test(ref))ref='https://'+ref;
  const item={kind:pfKind,ref,at:ymd(new Date())};
  if(!proofOk(item)){$('pfMsg').textContent=pfKind==='link'?'Paste a full link that starts with https://':pfKind==='entry'?'Log a session first, or use a link.':pfKind==='writeup'?'Write one first in Jobs, Writeups, or use a link.':'Add a project first, or use a link.';return}
- const {scope,id}=pfCtx;
+ const {scope,id}=pfCtx,have=(scope==='sk'?cproof:rproof)[id]||[];
+ if(have.some(x=>x.kind===item.kind&&x.ref===item.ref)){$('pfMsg').textContent='That is already attached here.';return}
+ if(scope==='ms'&&item.kind==='writeup'&&writeups.some(w=>w.id===item.ref&&wuPub(w)&&w.ms===id)){$('pfMsg').textContent='That writeup already counts toward this milestone. Pick another piece.';return}
  if(scope==='sk'){const was=!!career[id];cproof={...cproof,[id]:[...(cproof[id]||[]),item]};career={...career,[id]:true};toast(was?'Proof added':'+30 XP · skill proven');saveCareer()}
  else{const m=MS.find(x=>x.id===id),was=msDone(m),r0=rankAt();rproof={...rproof,[id]:[...(rproof[id]||[]),item]};
   if(m.target)counts={...counts,[id]:(+counts[id]||0)+1};else if(!done[id])done={...done,[id]:ymd(new Date())};
@@ -1074,7 +1076,7 @@ function renderInterview(){
  const M=(iv.mocks||[]).slice(-3).reverse();$('ivHist').innerHTML=M.length?`<p class="msg" style="margin:10px 0 0">Recent: ${M.map(m=>`${esc(m.date)} · ${esc(m.role)} · <span class="num">${(+m.avg).toFixed(1)}/5</span>`).join(' &nbsp;|&nbsp; ')}</p>`:'';
  const ae=document.activeElement,typing=ae&&ae.matches('input,textarea');
  if(!(typing&&$('ivQ').contains(ae))){if(!ivCur)ivPick();const q=IQ.find(x=>x[0]===ivCur),st=iv.qs?.[ivCur];
-  $('ivQ').innerHTML=`<div class="msg">${st?.n?'Answered '+st.n+'× · last '+esc(st.last):'New question'} · ${C.said} of ${IQ.length} common questions done</div>
+  $('ivQ').innerHTML=`<div class="msg">${st?.n?'Answered '+(+st.n||0)+'× · last '+esc(st.last):'New question'} · ${C.said} of ${IQ.length} common questions done</div>
    <div class="fc" style="min-height:0;margin:8px 0"><div class="q">${esc(q[1])}</div></div>
    <details><summary class="link">What they listen for</summary><div class="a" style="margin-top:8px">${esc(q[2])}</div></details>
    ${ai&&!(ivFb&&ivFb.id===ivCur)?'<textarea id="ivA" style="margin-top:12px" placeholder="Optional: type the key points you said and '+AIN()+' gives feedback"></textarea>':''}
@@ -1082,7 +1084,7 @@ function renderInterview(){
    <div class="row" style="margin-top:12px">${ivFb&&ivFb.id===ivCur?'':`<button class="btn" type="button" data-iq="said">I said it out loud</button>${ai?'<button class="btn ghost" type="button" data-iq="fb">Get feedback</button>':''}`}<button class="btn ghost" type="button" data-iq="next">Next question</button><button class="link" type="button" data-iq="t90">90-second timer</button></div><p class="msg" id="ivQMsg" style="margin:6px 0 0"></p>`}
  if(!(typing&&$('ivStories').contains(ae))){const open=new Set($$('#ivStories details[open]').map(d=>d.dataset.st));if(ivStories.open){open.add(ivStories.open);ivStories.open=null}
   $('ivStories').innerHTML=(iv.stories||[]).map(s=>{const id=esc(s.id),sh=String(s.short||'').trim(),lg=String(s.long||'').trim();
-   return `<details class="story" data-st="${id}" ${open.has(s.id)?'open':''}><summary>${esc(s.title)} <span class="msg">· 90 s ${sh?'✓':'to write'} · 5 min ${lg?'✓':'to write'}${s.told?' · told '+s.told+'×':''}</span></summary>
+   return `<details class="story" data-st="${id}" ${open.has(s.id)?'open':''}><summary>${esc(s.title)} <span class="msg">· 90 s ${sh?'✓':'to write'} · 5 min ${lg?'✓':'to write'}${+s.told?' · told '+(+s.told)+'×':''}</span></summary>
    <div class="mini" style="margin-top:10px"><div><label for="s90-${id}">90-second version (about 200 words)</label><textarea id="s90-${id}" data-sv="short" rows="6" placeholder="Situation, what you did, the result, what you learned">${esc(s.short||'')}</textarea></div>
     <div><label for="s300-${id}">5-minute version (about 650 words)</label><textarea id="s300-${id}" data-sv="long" rows="12" placeholder="Add the technical detail, a decision or false lead, and what you would improve">${esc(s.long||'')}</textarea></div>
     <div class="row"><button class="btn ghost" type="button" data-sa="save">Save</button>${ai?'<button class="btn ghost" type="button" data-sa="draft">Draft with '+AIN()+'</button>':''}<button class="link" type="button" data-sa="t90">Tell it: 90 s</button><button class="link" type="button" data-sa="t300">Tell it: 5 min</button><button class="link del" type="button" data-sa="del">Delete</button></div><span class="msg" data-smsg></span></div></details>`}).join('')||'<div class="empty" style="padding:8px">No stories yet. Start with your best project.</div>';
@@ -1255,7 +1257,7 @@ $('bkBtn').addEventListener('click',()=>{const data={app:'lab-log',version:APP_V
  saveFile('lab-log-backup-'+ymd(new Date())+'.json',JSON.stringify(data,null,1),'application/json')});
 $('rsIn').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f||!db)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='lab-log')throw 0;$('bkMsg').textContent='Restoring…';
-  for(const c of ['entries','projects','apps','goals','writeups'])for(let i=0;i<(d[c]||[]).length;i++)await db.doc(c+'/'+(d.ids?.[c]?.[i]||Math.random().toString(36).slice(2,12))).set(d[c][i]);
+  for(const c of ['entries','projects','apps','goals','writeups'])for(let i=0;i<(d[c]||[]).length;i++){const id=String(d.ids?.[c]?.[i]||'');await db.doc(c+'/'+(/^[A-Za-z0-9_-]{1,64}$/.test(id)?id:rid())).set(d[c][i])}
   for(const k of ['roadmap','settings','career','quiz','interview','exams'])if(d.progress?.[k])await db.doc('progress/'+k).set(d.progress[k]);$('bkMsg').textContent='Restored.'}
  catch(e){$('bkMsg').textContent='That file is not a Lab Log backup.'}});
 
@@ -1279,7 +1281,7 @@ $('resetBtn').addEventListener('click',async()=>{const b=$('resetBtn');if(!db)re
  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again: delete everything';setTimeout(()=>{if(!b.disabled){b.dataset.arm='';b.textContent='Reset everything'}},4000);return}
  b.disabled=true;b.textContent='Resetting…';
  try{for(const e of [...entries])await db.doc('entries/'+e.id).delete();for(const p of [...projects])await db.doc('projects/'+p.id).delete();for(const a of [...apps])await db.doc('apps/'+a.id).delete();for(const g of [...goals])await db.doc('goals/'+g.id).delete();for(const w of [...writeups])await db.doc('writeups/'+w.id).delete();
-  await db.doc('progress/roadmap').set({done:{},counts:{}});await db.doc('progress/career').set({skills:{}});await db.doc('progress/quiz').set({cards:{},days:{}});await db.doc('progress/interview').set({qs:{},days:{},stories:[],mocks:[]});await db.doc('progress/exams').set({});toast('Fresh start.')}
+  await db.doc('progress/roadmap').set({done:{},counts:{}});await db.doc('progress/career').set({skills:{}});await db.doc('progress/quiz').set({cards:{},days:{}});await db.doc('progress/interview').set({qs:{},days:{},stories:[],mocks:[]});await db.doc('progress/exams').set({});setTimer({});toast('Fresh start.')}
  catch(e){toast('Reset stopped partway. Try again.')}b.disabled=false;b.dataset.arm='';b.textContent='Reset everything'});
 
 /* ---------- onboarding ---------- */
@@ -1494,9 +1496,13 @@ function setupAiCard(){const card=$('aiCard');if(aiSrc==='claude'||!localMode){c
  $('aiForget').addEventListener('click',()=>{aiUnseal();aiUse(null);aiNote='';$('aiKey').value='';$('aiPass').value='';$('aiUnPass').value='';show(false);status();msg('Disconnected. Your key was deleted from this tab and this browser.')});
 }
 /* ---------- local storage fallback (web version outside Claude) ---------- */
-function localDb(){const KEY='lablog.localdb';let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
- const subs=new Set(),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}setTimeout(()=>subs.forEach(f=>f()),0)},rid=()=>Math.random().toString(36).slice(2,12);
- const docRef=p=>({set:async d=>{store[p]=JSON.parse(JSON.stringify(d));save()},delete:async()=>{delete store[p];save()},
+/* Every write re-reads localStorage first, so two open tabs never overwrite each other's sessions,
+   and a full browser storage throws quota_exceeded instead of pretending to save. */
+function localDb(){const KEY='lablog.localdb';let store={};const load=()=>{try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}};load();
+ const subs=new Set(),ping=()=>setTimeout(()=>subs.forEach(f=>f()),0),rid=()=>Math.random().toString(36).slice(2,12);
+ const write=fn=>{load();const prev=JSON.stringify(store);fn(store);try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){store=JSON.parse(prev);throw Object.assign(new Error('Browser storage is full'),{code:'quota_exceeded'})}ping()};
+ addEventListener('storage',ev=>{if(ev.key===KEY){load();ping()}});
+ const docRef=p=>({set:async d=>{const v=JSON.parse(JSON.stringify(d));write(x=>{x[p]=v})},delete:async()=>{write(x=>{delete x[p]})},
   onSnapshot(cb){const f=()=>cb({exists:p in store,data:()=>store[p]});subs.add(f);setTimeout(f,0);return()=>subs.delete(f)}});
  const col=c=>({doc:id=>docRef(c+'/'+(id||rid())),orderBy(){return this},onSnapshot(cb){const f=()=>cb({metadata:{fromCache:false},docs:Object.keys(store).filter(k=>{const a=k.split('/');return a.length===2&&a[0]===c}).map(k=>({id:k.split('/')[1],data:()=>store[k]}))});subs.add(f);setTimeout(f,0);return()=>subs.delete(f)}});
  return {collection:col,doc:docRef}}
