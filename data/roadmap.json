@@ -186,6 +186,10 @@
           "label": "Interview prep: 20 common questions answered out loud, 3 project stories ready"
         },
         {
+          "id": "h7",
+          "label": "Walk through the Lab Log code until you can explain every part of it, because interviewers probe your projects"
+        },
+        {
           "id": "h5",
           "label": "25 tailored applications sent",
           "target": 25,

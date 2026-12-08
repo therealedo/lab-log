@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0 · 2026-12-08
+- Writeup builder: start from a session or milestone, let Claude draft "what I did, found, learned, would improve" from your notes, edit it, copy or download the Markdown, then paste the published link. Published writeups count toward the writeup milestones.
+- Career page, proof first: Journey moves into Jobs as "Career". Writeups, shipped projects and proof milestones with links come first, hours are one supporting line, and streak and level are gone from the bullets and `journey.md`. The Lab Log bullet now says it was built with AI assistance.
+- New phase 3 milestone: walk through the Lab Log code until you can explain it.
+- Five tabs on the phone instead of six, with larger labels. Styled "CV proof" label. Keyboard focus stays inside the log sheet and other dialogs.
+
 ## 3.2.0 · 2026-12-08
 - Real quiz questions: Claude turns each "learned" note into one specific question, stored with the card. Editing the note writes a new one, and "New question" asks for another.
 - Real spacing: each card is due 1, 3, 7, 16, then 35 days after each nail, and a miss starts it over. The quiz shows how many are due today, stops at "Done for today" (10 cards at most), and gives XP only for due cards. Existing cards get a due date from their old scores.
