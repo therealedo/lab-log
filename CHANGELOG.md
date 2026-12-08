@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.7.0 · 2026-12-08
+- Forgiving streaks: a missed study day cracks the streak and your next session repairs it; two misses in a row reset it. Sessions logged more than 2 days after their date no longer count toward the streak (older entries keep their credit).
+- Weekly streak: weeks in a row that hit your weekly goal, shown under the day streak and in the weekly report.
+- If-then plan: a cue and a backup ("After coffee at 6:15 I open Linux Fundamentals. If I miss it: 10 minutes at lunch") in setup and Settings, shown on the mission card. An hour past your study time the card switches to the backup.
+- Reward screen asks for the first thing next session; it shows as "Next:" on the mission card.
+- Planned pause: pause streaks, freezes and reminders for up to 14 days with a set return date.
+- Calmer study-day card ("Today's session: 6:15 AM"); red is kept for a cracked streak or missed days.
+
 ## 3.6.0 · 2026-12-08
 - Study timer: tap Start timer, study, tap Stop and log. The log opens with the exact minutes filled in. A running timer syncs across devices and survives a reload, and stopped minutes wait to be logged instead of being lost.
 - Add to calendar (Me → Settings → Study days): downloads a repeating `.ics` event on your study days at your study time, with an alert and a link to Lab Log, so the reminder works when the app is closed.
