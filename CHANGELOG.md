@@ -1,11 +1,16 @@
 # Changelog
 
-## 3.1.0 · 2026-12-08
+## 3.2.0 · 2026-12-08
 - Real quiz questions: Claude turns each "learned" note into one specific question, stored with the card. Editing the note writes a new one, and "New question" asks for another.
 - Real spacing: each card is due 1, 3, 7, 16, then 35 days after each nail, and a miss starts it over. The quiz shows how many are due today, stops at "Done for today" (10 cards at most), and gives XP only for due cards. Existing cards get a due date from their old scores.
 - The daily recall quest counts any due card you review, or Claude's harder question.
 - Claude's harder question is set in your first target role.
 - Works without Claude: "Write question" lets you set any card's question yourself, and the harder question falls back to role-based prompts from your notes instead of an error.
+
+## 3.1.0 · 2026-12-08
+- Link each session to a roadmap milestone: the log sheet shows the current phase's milestones as one-tap chips and remembers the last one. Older sessions are matched to a milestone from their title and tags until you edit them.
+- Hours roll up per milestone, per phase ("6.5 of about 50 hours", week and pace) and per skill in the Journey view.
+- Today shows the milestone you are working toward and the phase progress. The level card is smaller.
 
 ## 3.0.0 · 2026-12-08
 - Platform-agnostic logging: any platform as free text with suggestions, neutral session types, old types mapped automatically.
