@@ -1,9 +1,15 @@
 # Changelog
 
-## 3.3.0 · 2026-12-08
+## 3.4.0 · 2026-12-08
 - Ranks follow the roadmap, not minutes: six ranks from Newbie to Junior Pentester, each unlocked by finishing a phase. The XP level stays a plain number.
-- Readiness needs proof: ticking a skill or a CV proof milestone asks for a logged session, a portfolio project or a link. Only skills with proof count toward a role's score and "Apply now".
+- Readiness needs proof: ticking a skill or a CV proof milestone asks for a logged session, a writeup, a portfolio project or a link. Only skills with proof count toward a role's score and "Apply now".
 - Finishing a milestone suggests the skills it covers. Earlier ticks are kept and marked "No proof yet" until you add some.
+
+## 3.3.0 · 2026-12-08
+- Writeup builder: start from a session or milestone, let Claude draft "what I did, found, learned, would improve" from your notes, edit it, copy or download the Markdown, then paste the published link. Published writeups count toward the writeup milestones.
+- Career page, proof first: Journey moves into Jobs as "Career". Writeups, shipped projects and proof milestones with links come first, hours are one supporting line, and streak and level are gone from the bullets and `journey.md`. The Lab Log bullet now says it was built with AI assistance.
+- New phase 3 milestone: walk through the Lab Log code until you can explain it.
+- Five tabs on the phone instead of six, with larger labels. Styled "CV proof" label. Keyboard focus stays inside the log sheet and other dialogs.
 
 ## 3.2.0 · 2026-12-08
 - Real quiz questions: Claude turns each "learned" note into one specific question, stored with the card. Editing the note writes a new one, and "New question" asks for another.
