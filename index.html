@@ -455,6 +455,7 @@ details.more summary,.link{border-radius:6px}
    <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>This week</h2><span class="num" id="wkMin"></span></div><div class="bar" style="margin-top:12px;height:14px"><i id="wkBar"></i></div><p class="msg" id="wkTxt" style="margin:8px 0 0"></p></div>
    <div class="card lvmini" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="row" style="gap:10px"><span class="lvbig" id="hLvl">Level 1</span><span class="msg" id="hRank"></span></div><span class="msg num" id="hXp"></span></div><div class="bar" style="margin-top:8px"><i id="hBar"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><span class="msg" id="hToGo"></span><div class="next" id="hNext"></div></div></div>
    <div class="card hide" id="fuCard" style="margin-top:16px"></div>
+   <div class="card hide" id="pubCard" style="margin-top:16px"></div>
    <div class="card hide" id="installCard" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h3>Put Lab Log on your desktop</h3><p class="msg" style="margin:4px 0 0">Its own window and icon, same data, study reminders.</p></div><button class="btn" type="button" data-install>Install app</button></div></div>
   </section>
 
@@ -499,7 +500,7 @@ details.more summary,.link{border-radius:6px}
      <pre id="jBullets"></pre>
      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="jCopyB">Copy resume bullets</button><button class="btn ghost" type="button" id="jCopyM">Copy as Markdown</button><button class="btn ghost" type="button" id="jDl">Download journey.md</button><span class="msg" id="jMsg"></span></div></div>
     <div class="card" id="jShare"><h2>Public journey page</h2><p class="msg" style="margin:6px 0 12px">The public web address shows a read-only copy of this page, built only from the file you export here. It has your proof (projects, published writeups and proof milestones, with their links), hours, sessions, labs, skills practiced and timeline. It never has your notes, next steps, quiz cards or job applications. Export the file, then upload it to the repo's <code>data</code> folder. The page updates a minute later.</p>
-     <div class="row"><button class="btn ghost" type="button" id="jPubBtn">Export journey.json</button><a class="btn ghost" href="https://github.com/therealedo/lab-log/upload/main/data" target="_blank" rel="noopener">Upload to GitHub</a><span class="msg" id="jPubMsg"></span></div></div>
+     <div class="row"><button class="btn ghost" type="button" id="jPubBtn">Export journey.json</button><a class="btn ghost" href="https://github.com/therealedo/lab-log/upload/main/data" target="_blank" rel="noopener">Upload to GitHub</a><span class="msg" id="jPubMsg"></span></div><p class="msg" id="jPubLast" style="margin:10px 0 0"></p></div>
     <div class="grid2" style="margin-top:0">
      <div class="card"><h2 style="margin-bottom:10px">What I practiced</h2><div id="jSkills"></div></div>
      <div class="card"><h2 style="margin-bottom:12px">Timeline</h2><div class="tl" id="jTl"></div></div>
@@ -609,7 +610,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.10.0';
+const APP_VERSION='3.10.1';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -758,12 +759,14 @@ const msCount=m=>m.source==='log'?autoCount(m.id):m.source==='applications'?apps
 const msDone=m=>m.target?msCount(m)>=m.target:!!done[m.id];
 /* The third daily quest changes every Monday. Weeks before ROT0 always used the quiz, so past quest clears keep their XP. */
 const ROT0='2026-12-07',QROT=['quiz','interview','quiz','lab','quiz','next'];
+/* a day's quests count only sessions logged at most 2 days late, like the streak, so backdating can't farm quest XP */
+const onDay=k=>entries.filter(e=>e.date===k&&credited(e));
 const QPOOL={quiz:{t:'Do your recall',get d(){const n=dueCards().length;return n?n+' card'+(n>1?'s':'')+' due. A few minutes in the Quiz tab.':'Nothing due. Answer a harder question.'},go:'#quiz',ok:k=>(+quiz.days?.[k]||0)>0},
  interview:{t:'Answer one interview question out loud',d:'Jobs → Interview. Two minutes.',go:'#jobs',seg:'interview',ok:k=>(+iv.days?.[k]||0)>0},
- lab:{t:'Get hands-on: a lab, box or CTF',d:'Log it with the type "Lab / box / CTF". Any progress counts.',go:'log',ok:k=>entries.some(e=>e.date===k&&isLab(e)),body:isLab},
- next:{t:'Write down your next step',d:'After you log, answer "First thing next session?" so the next one starts fast.',go:'log',ok:k=>entries.some(e=>e.date===k&&e.stuck),body:e=>!!e.stuck}};
+ lab:{t:'Get hands-on: a lab, box or CTF',d:'Log it with the type "Lab / box / CTF". Any progress counts.',go:'log',ok:k=>onDay(k).some(isLab),body:isLab},
+ next:{t:'Write down your next step',d:'After you log, answer "First thing next session?" so the next one starts fast.',go:'log',ok:k=>onDay(k).some(e=>e.stuck),body:e=>!!e.stuck}};
 const weekQuest=k=>{const w=Math.round((monday(parse(k))-parse(ROT0))/6048e5);return QPOOL[w<0?'quiz':QROT[w%QROT.length]]};
-const questsFor=k=>[entries.some(e=>e.date===k),entries.some(e=>e.date===k&&e.learned),weekQuest(k).ok(k)];
+const questsFor=k=>{const d=onDay(k);return [d.length>0,d.some(e=>e.learned),weekQuest(k).ok(k)]};
 function totalXP(){let clears=0;for(const k of new Set(entries.map(e=>e.date)))if(questsFor(k).every(Boolean))clears++;
  return entries.reduce((s,e)=>s+xpOf(e),0)+MS.filter(msDone).length*100+Object.values(quiz.cards||{}).reduce((s,c)=>s+5*(+c.ok||0),0)
   +projects.filter(p=>p.status==='Done').length*150+apps.filter(a=>a.status!=='Saved').length*25+Object.values(career).filter(Boolean).length*30+clears*25+goals.filter(g=>g.status==='Done').length*200}
@@ -980,7 +983,7 @@ const msChips=()=>{const v=$('fMs').value,p=curPhase(),list=p?p.m.filter(m=>!msD
 const chips=()=>{$('chips').innerHTML=MINS.map(m=>`<button type="button" class="chip" data-min="${m}" aria-pressed="${+$('fMin').value===m}">${m} min</button>`).join('')};
 const boxToggle=()=>$$('.boxonly').forEach(b=>b.classList.toggle('hide',$('fType').value!==LAB));
 let lastFocus=null;
-function openLog(e){timerLog=false;lastFocus=document.activeElement;$('f').reset();editId=e?e.id:null;$('fMsg').textContent='';
+function openLog(e){timerLog=false;logDirty=false;$('fMsg').dataset.arm='';lastFocus=document.activeElement;$('f').reset();editId=e?e.id:null;$('fMsg').textContent='';
  $('fDate').value=e?e.date:ymd(new Date());$('fMin').value=e?e.minutes:selMin;$('fType').value=e?typeOf(e):(TYPES.includes(mem.type)?mem.type:TYPES[0]);$('fPlat').value=e?(e.platform||''):(mem.plat||'');
  $('plats').innerHTML=[...new Set([...entries.map(x=>x.platform),...PLATS].filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('');
  $('fTitle').value=e?e.title:(settings.focus||'');$('fLearn').value=e?.learned||'';$('fDiff').value=e?.difficulty||'Easy';$('fHelp').value=e?.help||'none';
@@ -988,17 +991,22 @@ function openLog(e){timerLog=false;lastFocus=document.activeElement;$('f').reset
  $('logH').textContent=e?'Edit session':'Log a session';$('fSave').textContent=e?'Save changes':'Log it';
  $('recent').innerHTML=[...new Set([settings.focus,...entries.map(x=>x.title)].filter(Boolean))].slice(0,12).map(t=>`<option value="${esc(t)}">`).join('');
  boxToggle();chips();msChips();$('logBody').classList.remove('hide');$('winBody').classList.add('hide');ovShow($('logOv'));setTimeout(()=>$('fLearn').focus(),60)}
-function closeLog(){if(winRef&&!$('winBody').classList.contains('hide'))saveNext();winRef=null;ovHide($('logOv'));lastFocus?.focus?.()}
+let logDirty=false;$('f').addEventListener('input',()=>{logDirty=true});
+/* backdrop tap or Esc: if you typed something, the first one only warns; the × button always closes */
+function softCloseLog(){if(logDirty&&!$('logBody').classList.contains('hide')){const m=$('fMsg');
+ if(m.dataset.arm!=='1'){m.dataset.arm='1';m.textContent='You have unsaved text. Tap outside again or press Esc to discard it, or tap Log it.';clearTimeout(softCloseLog.t);softCloseLog.t=setTimeout(()=>{if(m.dataset.arm==='1'){m.dataset.arm='';m.textContent=''}},4000);return}}
+ closeLog()}
+function closeLog(){logDirty=false;$('fMsg').dataset.arm='';if(winRef&&!$('winBody').classList.contains('hide'))saveNext();winRef=null;ovHide($('logOv'));lastFocus?.focus?.()}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-open]')){ev.preventDefault();openLog();return}
  const g=ev.target.closest('[data-go]');if(g)location.hash=g.dataset.go;
- if(ev.target.closest('[data-close]')||ev.target===$('logOv'))closeLog();
+ if(ev.target.closest('[data-close]'))closeLog();else if(ev.target===$('logOv'))softCloseLog();
  if(ev.target.closest('[data-install]'))doInstall()});
 const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
 document.addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const ov=[...$$('.ov.on:not(.out)')].pop();if(!ov)return;
  const f=[...ov.querySelectorAll(FOCUSABLE)].filter(el=>el.offsetParent!==null||el===document.activeElement);if(!f.length){ev.preventDefault();return}
  const a=f[0],z=f[f.length-1],cur=document.activeElement;
  if(!ov.contains(cur)){ev.preventDefault();(ev.shiftKey?z:a).focus()}else if(ev.shiftKey&&cur===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&cur===z){ev.preventDefault();a.focus()}});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ovOn($('wuOv'))){closeWu();return}if(ev.key==='Escape'&&ovOn($('logOv')))closeLog();
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ovOn($('wuOv'))){closeWu();return}if(ev.key==='Escape'&&ovOn($('logOv')))softCloseLog();
  if((ev.key==='n'||ev.key==='N')&&!ev.metaKey&&!ev.ctrlKey&&!ev.target.closest('input,textarea,select')&&!$$('.ov.on:not(.out)').length){ev.preventDefault();openLog()}});
 $('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-min]');if(!b)return;selMin=+b.dataset.min;$('fMin').value=selMin;chips()});
 $('fMin').addEventListener('input',chips);$('fMs').addEventListener('change',msChips);
@@ -1022,7 +1030,7 @@ function showWin(body,before,ref){winRef=ref;winDoc=body;
  const tk=ymd(new Date()),isToday=body.date===tk,newStreak=isToday&&!before.bd[tk]?before.st.cur+1:before.st.cur,fixed=isToday&&before.st.crack&&!before.bd[tk];
  const q=questsFor(tk),wq=weekQuest(tk);q[0]=q[0]||isToday;q[1]=q[1]||(isToday&&!!body.learned);if(wq.body)q[2]=q[2]||(isToday&&wq.body(body));const left=q.filter(x=>!x).length;
  const line=body.minutes<=15?'Never zero. A short day still counts.':body.minutes>=90?'Big session. That is how levels happen.':'Solid work. Same time next study day.';
- $('winBody').innerHTML=`<div class="xp">+${xpOf(body)} XP</div><h2>${esc(line)}</h2><p class="msg">${isToday?`${fixed?'Streak repaired':'Streak'}: <b>${newStreak}</b> day${newStreak===1?'':'s'}`:'Logged for '+esc(body.date)+(credited(body)?'':'. Sessions dated more than 2 days back don\'t count toward the streak')}${left?` · ${left} daily quest${left>1?'s':''} left`:' · All daily quests cleared, +25 XP'}</p>
+ $('winBody').innerHTML=`<div class="xp">+${xpOf(body)} XP</div><h2>${esc(line)}</h2><p class="msg">${isToday?`${fixed?'Streak repaired':'Streak'}: <b>${newStreak}</b> day${newStreak===1?'':'s'}`:'Logged for '+esc(body.date)+(credited(body)?'':'. Sessions dated more than 2 days back don\'t count toward the streak or quests')}${left?` · ${left} daily quest${left>1?'s':''} left`:' · All daily quests cleared, +25 XP'}</p>
   <div class="nextq"><label for="wNext">First thing next session? <span class="msg">Optional</span></label><div class="row"><input id="wNext" value="${esc(body.stuck)}" placeholder="e.g. Finish the permissions section" autocomplete="off"><button class="btn ghost" type="button" id="wNextBtn">Save</button></div><div class="msg" id="wNextMsg" aria-live="polite"></div></div>
   <div class="row" style="justify-content:center;margin-top:16px">${!q[2]&&wq.go!=='log'?`<a class="btn" href="${wq.go}" data-close${wq.seg?` data-seg-go="${wq.seg}"`:''}>${esc(wq.t)}</a>`:''}<button class="btn ghost" type="button" data-close>Done</button></div>`;
  $('logBody').classList.add('hide');$('winBody').classList.remove('hide');
@@ -1409,7 +1417,13 @@ function renderJourney(S){const J=journeyData(S);
  $('jSkills').innerHTML=J.top.length?J.top.map(([t,m])=>`<div class="sk"><span title="${esc(t)}">${esc(t)}</span><div class="bar"><i style="width:${Math.round(m/mx*100)}%"></i></div><span class="num msg">${(m/60).toFixed(1)}h</span></div>`).join('')+(J.skillsProof.length?`<p class="msg" style="margin:12px 0 0">Skills with proof: ${esc(J.skillsProof.join(', '))}</p>`:''):'<div class="empty">Add tags when you log (nmap, linux, phishing) and they show up here.</div>';
  let cur='',tl='';for(const e of J.ev.slice(0,40)){const m=e.d?e.d.slice(0,7):'';if(m!==cur){cur=m;const mm=J.months[m];tl+=`<h4>${esc(m?fmtMonth(m):'Undated')}${mm?' · '+(mm.m/60).toFixed(1)+' h':''}</h4>`}tl+=`<div class="ev${e.hot?' hot':''}">${esc(e.t)}<small>${esc([e.d,e.s].filter(Boolean).join(' · '))}</small></div>`}
  $('jTl').innerHTML=tl||'<div class="msg">Milestones, solved labs, shipped projects, published writeups and reached goals land here.</div>';
- $('jBullets').textContent=bullets(J)}
+ $('jBullets').textContent=bullets(J);renderPubNudge(J)}
+/* settings.pubAt = the day journey.json was last exported. Once there is proof, or after 4 weeks of logging,
+   Today asks for a fresh export when it has never been done or is 30+ days old. */
+function renderPubNudge(J){const at=settings.pubAt||'',age=at?Math.round((day0(new Date())-parse(at))/864e5):null;
+ $('jPubLast').textContent=at?'Last exported '+fmtDay(at)+(age>=30?'. Time for a fresh one.':'.'):'Not exported yet, so the public page is empty.';
+ const due=!localMode&&canWrite&&(J.proof.length>0||J.weeks>=4)&&(!at||age>=30);$('pubCard').classList.toggle('hide',!due);
+ $('pubCard').innerHTML=due?`<div class="row" style="justify-content:space-between"><div><h3>Update your public journey page</h3><p class="msg" style="margin:4px 0 0">${at?'Last exported '+esc(fmtDay(at))+'.':'It is still empty.'} Export journey.json in Jobs → Career, then upload it to GitHub. Two minutes, once a month.</p></div><a class="btn ghost" href="#career">Open Career</a></div>`:''}
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='Copied.'}catch(e){el.textContent='Copy blocked here.'}setTimeout(()=>{el.textContent=''},2500)};
 async function saveFile(name,text,type){let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
  if(dl){try{await dl.save({filename:name,data:text});return true}catch(e){toast('Download cancelled');return false}}
@@ -1425,7 +1439,7 @@ function publicJourney(){const J=journeyData(stats());
   shipped:J.shipped.map(p=>({title:p.title,link:httpsOnly(p.link)})),proof:(J.proof||[]).map(x=>({k:x.k,t:x.t,href:httpsOnly(x.href),d:x.d||''})),top:J.top.map(([t,m])=>[t,Math.round(m)]),skillsProof:J.skillsProof,plats:J.plats,months:J.months,
   ev:J.ev.filter(e=>!e.priv).map(e=>({d:e.d,t:e.t,s:e.s,hot:e.hot?1:0}))}}
 $('jPubBtn').addEventListener('click',async()=>{if(!entries.length){$('jPubMsg').textContent='Log a session first.';return}
- if(await saveFile('journey.json',JSON.stringify(publicJourney(),null,1),'application/json'))$('jPubMsg').textContent='Saved. Upload it to GitHub next.'});
+ if(await saveFile('journey.json',JSON.stringify(publicJourney(),null,1),'application/json')){$('jPubMsg').textContent='Saved. Upload it to GitHub next.';settings={...settings,pubAt:ymd(new Date())};saveSettings(true);render()}});
 function renderPublic(P){const el=$('pub'),n=v=>+v||0,arr=v=>Array.isArray(v)?v:[];document.body.classList.add('pub');el.classList.remove('hide');document.title='My path into cybersecurity · Lab Log';
  const foot=d=>`<p class="msg pubfoot">${d?'Read-only snapshot, updated '+esc(d)+'. ':''}Logged with <a class="link" href="https://github.com/therealedo/lab-log" target="_blank" rel="noopener">Lab Log</a>, a study tracker I designed. <a class="link" href="?app">Try the tracker</a></p>`;
  if(!P||P.kind!=='public-journey'){el.innerHTML=`<div class="card jhero"><h2>My path into cybersecurity</h2><p>The journey page has not been published yet.</p></div>`+foot('');return}
@@ -1445,8 +1459,10 @@ $('bkBtn').addEventListener('click',()=>{const data={app:'lab-log',version:APP_V
 $('rsIn').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f||!db)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='lab-log')throw 0;$('bkMsg').textContent='Restoring…';
   for(const c of ['entries','projects','apps','goals','writeups'])for(let i=0;i<(d[c]||[]).length;i++){const id=String(d.ids?.[c]?.[i]||'');await db.doc(c+'/'+(/^[A-Za-z0-9_-]{1,64}$/.test(id)?id:rid())).set(d[c][i])}
-  for(const k of ['roadmap','settings','career','quiz','interview','exams'])if(d.progress?.[k])await db.doc('progress/'+k).set(d.progress[k]);$('bkMsg').textContent='Restored.'}
- catch(e){$('bkMsg').textContent='That file is not a Lab Log backup.'}});
+  for(const k of ['roadmap','settings','career','quiz','interview','exams'])if(d.progress?.[k])await db.doc('progress/'+k).set(k==='settings'?{...d.progress[k],onboarded:true}:d.progress[k]);
+  if(!d.progress?.settings)await db.doc('progress/settings').set({...settings,onboarded:true});
+  $('bkMsg').textContent='Restored.';if(ovOn($('obOv'))){ovHide($('obOv'));toast('Backup restored. Welcome back.')}}
+ catch(e){$('bkMsg').textContent='That file is not a Lab Log backup.';if(ovOn($('obOv')))toast('That file is not a Lab Log backup.')}});
 
 /* ---------- settings, reset, report ---------- */
 let sT=null;const saveSettings=now=>{clearTimeout(sT);const w=()=>db&&db.doc('progress/settings').set({...settings}).catch(()=>{});if(now)w();else sT=setTimeout(w,600)};
@@ -1484,11 +1500,12 @@ function renderOb(){const s=obDraft,P=new Set(s.planDays);
    <p style="margin:16px 0 8px">Tie it to something you already do, and pick a backup.</p><div class="two"><div><label for="obCue">After…</label><input id="obCue" placeholder="coffee" value="${esc(s.cue)}"></div><div><label for="obBack">If I miss it…</label><input id="obBack" placeholder="10 minutes at lunch" value="${esc(s.backup)}"></div></div>`,
   `<h1 id="obH">What are you working on first?</h1><p>This pre-fills your log so it takes seconds.</p><label for="obFocus">Current focus</label><input id="obFocus" value="${esc(s.focus)}">
    <div style="margin-top:14px"><label for="obGoal">Weekly goal in minutes</label><input id="obGoal" type="number" min="30" step="15" value="${esc(s.weeklyGoal)}"></div>`];
- $('ob').innerHTML=dots+bodies[obStep]+`<div class="row" style="margin-top:24px">${obStep?'<button class="btn ghost" type="button" data-ob="back">Back</button>':''}<button class="btn" type="button" data-ob="next" style="flex:1">${obStep<2?'Next':'Start training'}</button></div>`}
+ $('ob').innerHTML=dots+bodies[obStep]+`<div class="row" style="margin-top:24px">${obStep?'<button class="btn ghost" type="button" data-ob="back">Back</button>':''}<button class="btn" type="button" data-ob="next" style="flex:1">${obStep<2?'Next':'Start training'}</button></div>${obStep?'':'<p style="margin:14px 0 0;text-align:center"><button class="btn ghost" type="button" data-ob="restore" style="min-height:40px">Have a backup? Restore it</button></p>'}`}
 function obRead(){if($('obSlot'))obDraft.slot=$('obSlot').value;if($('obCue'))obDraft.cue=$('obCue').value.trim();if($('obBack'))obDraft.backup=$('obBack').value.trim();if($('obFocus'))obDraft.focus=$('obFocus').value.trim();if($('obGoal')){const v=Math.round(+$('obGoal').value);if(v>=30)obDraft.weeklyGoal=v}}
 $('ob').addEventListener('click',ev=>{const d=ev.target.closest('[data-od]');if(d){obRead();const P=new Set(obDraft.planDays),n=+d.dataset.od;P.has(n)?P.delete(n):P.add(n);obDraft.planDays=[...P].sort();renderOb();return}
  const b=ev.target.closest('[data-ob]');if(!b)return;obRead();
  if(b.dataset.ob==='back'){obStep--;renderOb();return}
+ if(b.dataset.ob==='restore'){$('rsIn').click();return}
  if(obStep<2){obStep++;renderOb();return}
  settings={...settings,...obDraft,onboarded:true};saveSettings(true);ovHide($('obOv'));render();toast('Let\'s go. Log your first session when you finish it.')});
 function maybeOnboard(){if(setLoaded&&loaded&&!settings.onboarded&&!entries.length&&canWrite&&!ovOn($('obOv'))){obDraft={...settings};obStep=0;renderOb();ovShow($('obOv'))}}
