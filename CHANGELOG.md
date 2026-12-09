@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.18.1 · 2026-12-09
+- Fixed: lessons written by Teach me were not being saved inside Claude, so a lesson was written again each time you opened it. Lessons, your answers, "done" ticks and your place in the course now stick. "Rewrite this lesson" is the only thing that writes a lesson again.
+
 ## 3.18.0 · 2026-12-09
 - Teach me is now a real course. For each milestone, Claude (or your own AI on the web version) plans 4 to 7 short lessons around the milestone's "Done when you can" checks. Each lesson is written live the first time you open it: the idea, the real commands with what their output means, a walkthrough you can follow in your lab, and the gotchas. It ends with a three-question check and a hands-on lab task, with the matching checks to tick on the Path and a "Log this as a session" button that fills in the milestone and checks. Lessons are kept, so the course resumes where you left off, on any device inside Claude, or in this browser on the web version. "Rewrite this lesson" and "Start over" are there when a lesson misses.
 - Explain, Teach me and Quiz me open in a study panel instead of inside the milestone. On a wide screen it docks to the right and the page stays usable beside it; on a tablet it slides in from the side; on a phone it is a full sheet you swipe down to close. Explain now answers follow-up questions, and "Explain it another way" gives a fresh angle. Code blocks have a Copy button.
