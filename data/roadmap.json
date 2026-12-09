@@ -16,7 +16,8 @@
     "New concept: optional goals (certs and exams) the user can add, remove and tick. They give XP but never block a phase.",
     "New concept: 'proof' flag on a milestone means it produces a CV piece. Proof milestones should feed the journey/CV view.",
     "v3: every milestone has \"can\" (what you must be able to do, as [key, text]; keys are stable, append only), and learning milestones have \"h\" (minimum hours) and \"s\" (minimum sessions on different days). Phases have \"tasks\": hands-on exit challenges with pass criteria.",
-    "v4: optional breadth milestones (\"opt\": true, ids x1-x10) never count toward a phase, rank or Today's step. Every milestone has \"why\" (our own explanation) and most have \"links\" ([title, url, kind], free resources we picked). New required milestones v1, v2, v3, cl1. \"skill_groups\" orders the Career skills into CV sections. Topic status (learning, skip) lives in progress/roadmap.topics."
+    "v4: optional breadth milestones (\"opt\": true, ids x1-x10) never count toward a phase, rank or Today's step. Every milestone has \"why\" (our own explanation) and most have \"links\" ([title, url, kind], free resources we picked). New required milestones v1, v2, v3, cl1. \"skill_groups\" orders the Career skills into CV sections. Topic status (learning, skip) lives in progress/roadmap.topics.",
+    "v4.1: Windows fundamentals (win1) joins Phase 1 after Linux; d3 is relabelled to Active Directory and event logs with the same id and checks. Appended checks: v1 pki, v2 logs and diamond, o1 csrf, x5 hex."
   ],
   "phases": [
     {
@@ -24,7 +25,7 @@
       "t": "Foundations",
       "d": "Linux, networking, the web, Python, Git",
       "weeks": "1-10",
-      "hours": 56,
+      "hours": 64,
       "exit": "You can move around Linux without notes, explain what happens when you load a URL, and have two public repos.",
       "m": [
         {
@@ -78,6 +79,69 @@
             [
               "Linux Journey",
               "https://linuxjourney.com/",
+              "Course"
+            ]
+          ]
+        },
+        {
+          "id": "win1",
+          "label": "Windows fundamentals: file system, users, services, registry, PowerShell",
+          "h": 8,
+          "s": 4,
+          "can": [
+            [
+              "fs",
+              "Find your way around C:\\, Program Files, user profiles and %APPDATA%, and explain NTFS permissions versus share permissions"
+            ],
+            [
+              "users",
+              "Create a local user, add it to a group, and explain what UAC and the local Administrators group do"
+            ],
+            [
+              "proc",
+              "Find a process and its parent in Task Manager or Process Explorer, and start, stop and set a service to manual"
+            ],
+            [
+              "reg",
+              "Explain the main registry hives (HKLM, HKCU) and find the Run keys that start programs at logon"
+            ],
+            [
+              "ps",
+              "Use PowerShell to list files, processes, services and network connections, and look up any command with Get-Help and Get-Command"
+            ],
+            [
+              "net",
+              "Read your network settings with ipconfig /all, test a port with Test-NetConnection, and explain what RDP and SMB are for"
+            ],
+            [
+              "sec",
+              "Check the status of Microsoft Defender, Windows Firewall and Windows Update, and name three hardening steps"
+            ],
+            [
+              "ver",
+              "Say how Windows 10/11 and Windows Server differ, and what it means for a machine to join a domain"
+            ]
+          ],
+          "why": "Most companies run Windows. SOC analysts read Windows logs all day, and pentests spend much of their time on Windows hosts and Active Directory. Learn to move around it as easily as you move around Linux.",
+          "links": [
+            [
+              "Windows Fundamentals rooms (TryHackMe)",
+              "https://tryhackme.com/",
+              "Lab"
+            ],
+            [
+              "PowerShell docs",
+              "https://learn.microsoft.com/en-us/powershell/",
+              "Docs"
+            ],
+            [
+              "Sysinternals tools",
+              "https://learn.microsoft.com/en-us/sysinternals/",
+              "Tool"
+            ],
+            [
+              "Hack The Box Academy",
+              "https://academy.hackthebox.com/",
               "Course"
             ]
           ]
@@ -237,11 +301,15 @@
             ],
             [
               "subnet",
-              "Work out the network, broadcast address and host range of a /24 and a /26 by hand, and say which ranges are private"
+              "Work out the network, broadcast address and host range of a /24 and a /26 by hand (CIDR and subnet mask), name the default gateway, and say which ranges are private"
             ],
             [
               "cia",
               "Explain confidentiality, integrity and availability with a real example of each being broken"
+            ],
+            [
+              "pki",
+              "Explain what a certificate authority and PKI do, how a key exchange agrees on a shared secret, why SSL was replaced by TLS, and how obfuscation differs from encryption"
             ]
           ],
           "why": "Interviewers and job posts use these words constantly. If you can explain hashing, keys, authentication and the common network terms in plain English, you pass the first screen and the later topics become easier to follow.",
@@ -636,7 +704,7 @@
         },
         {
           "id": "d3",
-          "label": "Windows and Active Directory basics: users, groups, event logs",
+          "label": "Active Directory basics and Windows event logs: domains, groups, Group Policy, logons",
           "res": [
             "HTB Academy: Windows Fundamentals, Introduction to Active Directory"
           ],
@@ -660,7 +728,7 @@
               "Use PowerShell to list processes, services and network connections"
             ]
           ],
-          "why": "Most companies run Windows and Active Directory, and most attacks you will meet in a job or in the offensive path touch them. Event logs are also what a SOC reads all day.",
+          "why": "Active Directory is how companies manage Windows users and machines, and Windows event logs are what a SOC reads to spot an attack. This builds on Windows fundamentals from Phase 1.",
           "links": [
             [
               "PowerShell docs",
@@ -820,7 +888,7 @@
           "can": [
             [
               "ctrl",
-              "Explain firewall, next-gen firewall, IDS, IPS, antivirus, EDR and DLP: what each watches and what it can do"
+              "Explain firewall, next-gen firewall, host-based versus network IDS and IPS (HIPS, NIDS, NIPS), antivirus, EDR and DLP: what each watches and what it can do"
             ],
             [
               "depth",
@@ -832,7 +900,7 @@
             ],
             [
               "arch",
-              "Explain network segmentation, a jump server, a honeypot, a DNS sinkhole and a sandbox, and what each protects"
+              "Explain network segmentation, isolation, a jump server, a honeypot, a DNS sinkhole and a sandbox, and what each protects"
             ],
             [
               "attck",
@@ -861,6 +929,14 @@
             [
               "vm",
               "Walk through the vulnerability management cycle: discover, prioritise, fix, verify, report"
+            ],
+            [
+              "logs",
+              "Name the main log sources (Windows event logs, syslog, firewall logs, NetFlow, packet captures, cloud audit logs) and what each one can prove"
+            ],
+            [
+              "diamond",
+              "Describe one of your phishing or SOC-lab cases with the Diamond Model: adversary, capability, infrastructure, victim"
             ]
           ],
           "why": "Defender and framework vocabulary is what turns a lab hobby into a CV line. These terms show up in nearly every SOC, GRC and vulnerability analyst posting.",
@@ -1059,11 +1135,15 @@
             ],
             [
               "sand",
-              "Check a suspicious file or URL with VirusTotal, urlscan, any.run or a similar sandbox, and question the verdict"
+              "Check a suspicious file or URL with VirusTotal, urlscan, URLVoid, any.run, Joe Sandbox or a similar service, and question the verdict"
             ],
             [
               "whois",
               "Look up who registered a domain or IP and how old it is"
+            ],
+            [
+              "hex",
+              "Open a file in a hex editor and tell its real type from the first bytes"
             ]
           ],
           "why": "Optional. Forensics and malware triage are blue-team specialities. The basics make your SOC lab and incident tickets much stronger.",
@@ -1279,7 +1359,7 @@
             ],
             [
               "se",
-              "Tell phishing, spear phishing, whaling, vishing, smishing, pretexting, tailgating and watering-hole attacks apart"
+              "Tell phishing, spear phishing, whaling, vishing, smishing, spam versus spim, pretexting, impersonation, shoulder surfing, dumpster diving, tailgating, watering-hole, drive-by and typosquatting attacks apart"
             ],
             [
               "pw",
@@ -1703,6 +1783,10 @@
             [
               "ssrf",
               "Use an SSRF to reach an internal service"
+            ],
+            [
+              "csrf",
+              "Exploit a CSRF and a directory traversal bug in a lab, and say how each is fixed"
             ]
           ],
           "why": "Injection, broken access control and SSRF cause most serious web findings. Doing them by hand teaches you why the tools work.",
@@ -1841,6 +1925,11 @@
             [
               "HackTricks",
               "https://book.hacktricks.wiki/",
+              "Reference"
+            ],
+            [
+              "WADComs",
+              "https://wadcoms.github.io/",
               "Reference"
             ]
           ]
@@ -2334,7 +2423,7 @@
     ],
     [
       "win",
-      "Windows & Active Directory basics",
+      "Windows & Active Directory",
       [
         "soc",
         "grc"
@@ -2525,6 +2614,7 @@
       "f4"
     ],
     "win": [
+      "win1",
       "d3",
       "p2",
       "p3"

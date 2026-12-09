@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.15.0 · 2026-12-09
+- Windows gets its own step. "Windows fundamentals" (file system, users and UAC, processes and services, registry, PowerShell, networking, Defender and hardening, Windows versus Windows Server) joins Phase 1 right after Linux. The Phase 2 milestone is renamed "Active Directory basics and Windows event logs", with the same checks, so your progress carries over.
+- Coverage re-check: added checks for PKI, key exchange and TLS (vocabulary 1), log sources and the Diamond Model (vocabulary 2), CSRF and directory traversal (web attacks in depth), and hex editors (forensics tools). Widened a few checks to name host and network IDS/IPS, isolation, CIDR and the default gateway, more social engineering types, and more sandboxes. Added WADComs to the Active Directory resources.
+
 ## 3.14.0 · 2026-12-09
 - Full topic coverage. Three new "security vocabulary" milestones (crypto, identity and network terms; defender controls and frameworks; common attacks, malware, wireless and rules of engagement) and a cloud basics milestone join the required path. Ten optional breadth topics (IT basics, network design, command-line network tools, secure protocols and Wi-Fi, forensics tools, GRC and resilience, more languages, exploit frameworks and reverse engineering, the cert landscape, deeper cloud) sit at the end of their phase, tagged Optional. They never block a phase, a rank or Today's step.
 - Every milestone has a "Learn this topic" panel: Learning, Done and Skip status, a short explanation written for Lab Log, free resources we picked, and Explain, Teach me and Quiz me. With no AI connected, those buttons show Lab Log's own notes built from the milestone's checks. Marking a topic as Learning makes it Today's step.
