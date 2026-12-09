@@ -235,6 +235,77 @@ h4.skg{margin:16px 0 2px;font-size:13px;letter-spacing:.04em;text-transform:uppe
 .seg button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:40px;font-weight:600;cursor:pointer;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:860px){.roles{grid-template-columns:1fr}}
+/* jobs as a game: role doors are boss gates, skills are a loadout, applications are missions. Colours reuse the Path zones. */
+.r-grc{--zc:light-dark(#0b8a8a,#3fd0c9)}.r-soc{--zc:light-dark(#1240e0,#6d8cff)}.r-vuln{--zc:light-dark(#c8325c,#ff6f95)}
+.jhud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.jhud button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;text-align:left;color:var(--ink);
+ background:radial-gradient(color-mix(in srgb,var(--mute) 20%,transparent) 1px,transparent 1.4px) 0 0/14px 14px,var(--card);transition:transform .25s var(--e-spring),border-color .2s}
+.jhud button:hover{border-color:var(--co)}.jhud button:active{transform:scale(.97)}
+.jhud b{font:500 22px/1.1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}.jhud span{font-size:12px;color:var(--mute);line-height:1.25}
+.jhud .alert{border-color:var(--red)}.jhud .alert b{color:var(--red)}.jhud .lit b{color:var(--co)}
+.boss{position:relative;display:flex;flex-direction:column;gap:10px;overflow:hidden;border-top:3px solid var(--zc)}
+.boss .bh{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.boss .bh svg{width:44px;height:44px;overflow:visible}.boss .bh polygon{fill:color-mix(in srgb,var(--zc) 16%,var(--card));stroke:var(--zc);stroke-width:2}.boss .bh path{fill:none;stroke:var(--zc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.boss.ready .bh polygon{fill:var(--zc)}.boss.ready .bh path{stroke:#fff}
+.boss .bk{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--zc)}
+.boss p{font-size:13.5px;color:var(--mute);margin:0;line-height:1.45}
+.gm{position:relative;display:flex;gap:3px;height:14px;margin-top:auto;flex:none}.boss .bh+p{margin-bottom:8px}
+.gm i{flex:1;border-radius:3px;background:color-mix(in srgb,var(--line) 90%,transparent)}
+.gm i.p{background:var(--zc)}.gm i.u{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--heat) 70%,transparent) 0 3px,transparent 3px 6px);outline:1px solid color-mix(in srgb,var(--heat) 60%,transparent);outline-offset:-1px}
+.gm .mk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
+.gm .mk::after{content:"70%";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:600 10px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:1px}
+.boss .bs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.boss .big{font:500 28px/1 "JetBrains Mono",monospace;color:var(--zc)}
+.lock{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border:1.5px solid color-mix(in srgb,var(--mute) 45%,transparent);color:var(--mute);white-space:nowrap}
+.lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.boss.ready .lock{background:var(--zc);border-color:var(--zc);color:#fff}
+.boss.ready{border-color:var(--zc);animation:gateglow 2.4s var(--e-out) infinite}
+.boss .gap{font-size:12.5px;color:var(--mute);margin:0}.boss .gap b{color:var(--heat)}
+.seg button .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:700 11px "JetBrains Mono",monospace}
+/* loadout */
+.ldh{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:0 0 6px;border-radius:14px;background:radial-gradient(color-mix(in srgb,var(--mute) 20%,transparent) 1px,transparent 1.4px) 0 0/14px 14px,color-mix(in srgb,var(--co) 7%,var(--card));border:1px solid var(--line)}
+.ldh>b{flex:none;white-space:nowrap;font:500 26px/1 "JetBrains Mono",monospace;color:var(--co)}.ldh .msg{font-size:13px;line-height:1.35}
+.ldk{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:12px;color:var(--mute)}.ldk span{display:inline-flex;align-items:center;gap:6px}
+.ldk svg{width:14px;height:15px}
+h4.skg .pips{display:inline-flex;gap:3px;margin-left:auto;margin-right:8px;align-self:center}h4.skg .pips i{width:10px;height:6px;border-radius:2px;background:var(--line)}h4.skg .pips i.p{background:var(--co)}h4.skg .pips i.u{background:var(--heat)}
+.slot{align-items:center}
+.sx{position:relative;flex:none;width:28px;height:30px;align-self:flex-start;margin-top:-2px}
+.sx input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.sx svg,.ldk svg{display:block;overflow:visible}.sx svg{width:28px;height:30px;pointer-events:none}
+.sx polygon,.ldk polygon{fill:var(--card);stroke:color-mix(in srgb,var(--mute) 50%,transparent);stroke-width:2;stroke-dasharray:3 3;transition:fill .25s,stroke .25s}
+.sx path,.ldk path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.s-pr polygon,.ldk .k-pr polygon{fill:var(--co);stroke:var(--co);stroke-dasharray:none}
+.s-un polygon,.ldk .k-un polygon{fill:color-mix(in srgb,var(--heat) 22%,var(--card));stroke:var(--heat);stroke-dasharray:none}.s-un path,.ldk .k-un path{stroke:var(--heat)}
+.sx:has(input:focus-visible) polygon{stroke:var(--co);stroke-width:3.5}
+.s-pr .sx svg{animation:nodepop .5s var(--e-spring)}
+.slot .sn{font-weight:500}.s-pr .sn{font-weight:600}
+.rts{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;align-self:flex-start;max-width:9em}
+.rt{font:700 10px/1 "JetBrains Mono",monospace;letter-spacing:.03em;padding:3px 5px;border-radius:5px;color:var(--zc,var(--mute));background:color-mix(in srgb,var(--zc,var(--mute)) 14%,transparent)}
+/* missions */
+.mtrack{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:2px 0 6px;text-align:center}
+.mtrack::before{content:"";position:absolute;left:12.5%;right:12.5%;top:22px;border-top:3px solid var(--line)}
+.mtrack>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute)}
+.mtrack svg{width:44px;height:44px;overflow:visible}.mtrack polygon{fill:var(--card);stroke:color-mix(in srgb,var(--mute) 45%,transparent);stroke-width:2.5}
+.mtrack text{font:600 16px "JetBrains Mono",monospace;fill:var(--mute)}
+.mtrack .on polygon{fill:color-mix(in srgb,var(--co) 16%,var(--card));stroke:var(--co);stroke-width:3}.mtrack .on text{fill:var(--co)}.mtrack .on{color:var(--ink);font-weight:600}
+.mtrack .win polygon{fill:var(--heat);stroke:var(--heat)}.mtrack .win text{fill:#fff}
+.mclosed{text-align:center;font-size:12px;color:var(--mute);margin:0 0 12px}
+.mnew{margin:10px 0 4px;padding:12px;border:1px dashed var(--line);border-radius:14px}.mnew .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--co);margin-bottom:8px}
+.mis{position:relative;margin-top:10px;padding:12px 14px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.mis::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mc,var(--line))}
+.mis.st1{--mc:var(--mute)}.mis.st2{--mc:var(--co)}.mis.st3{--mc:var(--ice)}.mis.st4{--mc:var(--heat)}.mis.st0{--mc:var(--line)}
+.mis.st0 .mco{color:var(--mute)}.mis .mco{font:600 16px "Space Grotesk",sans-serif}.mis .mrl{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:-2px}
+.mis select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
+.mst{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0 4px}
+.mst span{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute)}.mst span::before{content:"";height:5px;border-radius:3px;background:var(--line)}
+.mst .p::before{background:var(--mc)}.mst .c{color:var(--ink);font-weight:600}
+.mis small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.mis details{grid-column:1/-1}.mis details .two{margin:8px 0}
+.mdue{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font-weight:700}
+.mis.late{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}.mis.late::before{background:var(--red)}
+.mis.late .mdue{animation:duepulse 2s ease-in-out infinite}@keyframes duepulse{50%{opacity:.55}}
+@media(max-width:860px){.jhud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mtrack svg{width:38px;height:38px}.mtrack::before{top:19px}.rts{max-width:6.5em}.boss .big{font-size:24px}.boss .bh+p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 
 /* me */
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -673,12 +744,13 @@ details.more summary,.link{border-radius:6px}
   </section>
 
   <section class="view" data-view="jobs">
-   <p class="msg" style="margin:-8px 0 14px">Pentest roles come later. These three are the realistic first doors, ordered by how fast you can get in. Your Medicare and HIPAA background is a real edge. A role says "apply now" when 70% of its skills have proof.</p>
+   <p class="msg" style="margin:-8px 0 14px">Pentest roles come later. These three are the realistic first doors, ordered by how fast you can get in. Your Medicare and HIPAA background is a real edge. Each door is a gate: it opens, and says "apply now", when 70% of its skills have proof.</p>
+   <div class="jhud" id="jHud"></div>
    <div class="roles" id="roles"></div>
-   <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Skills</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="writeups" aria-pressed="false">Writeups</button><button type="button" data-seg="apps" aria-pressed="false">Applications</button><button type="button" data-seg="career" aria-pressed="false">Career</button><button type="button" data-seg="interview" aria-pressed="false">Interview</button></div>
-   <div class="card" data-pane="skills"><p class="msg" style="margin:0 0 6px">Tick a skill and attach proof: a logged session, a writeup, a project or a link. Only skills with proof count toward readiness. +30 XP each.</p><div id="skills"></div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="cvCopy">Copy CV skills</button><span class="msg" id="cvMsg" role="status"></span></div><textarea id="cvTxt" class="hide" readonly rows="8" aria-label="Your CV skills, grouped" style="margin-top:8px"></textarea></div>
+   <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Loadout</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="writeups" aria-pressed="false">Writeups</button><button type="button" data-seg="apps" aria-pressed="false">Missions<span class="cnt hide" id="dueN"></span></button><button type="button" data-seg="career" aria-pressed="false">Career</button><button type="button" data-seg="interview" aria-pressed="false">Interview</button></div>
+   <div class="card" data-pane="skills"><div id="skills"></div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="cvCopy">Copy CV skills</button><span class="msg" id="cvMsg" role="status"></span></div><textarea id="cvTxt" class="hide" readonly rows="8" aria-label="Your CV skills, grouped" style="margin-top:8px"></textarea></div>
    <div class="card hide" data-pane="folio"><form class="mini" id="pf"><input id="pTitle" placeholder="Project or writeup title" aria-label="Project title" required><input id="pLink" placeholder="https://github.com/… (optional)" aria-label="Project link"><button class="btn ghost" type="submit">Add project</button></form><div class="ideas" id="ideas"></div><div id="projects"></div></div>
-   <div class="card hide" data-pane="apps"><div class="pipe" id="pipe"></div><form class="mini" id="af"><input id="aCo" placeholder="Company" aria-label="Company" required><input id="aRole" placeholder="Role, e.g. SOC Analyst I" aria-label="Role" required><input id="aLink" placeholder="Job link (optional)" aria-label="Job link"><button class="btn ghost" type="submit">Add application</button></form><div id="apps"></div></div>
+   <div class="card hide" data-pane="apps"><div id="pipe"></div><form class="mini mnew" id="af"><div class="k">New mission</div><input id="aCo" placeholder="Company" aria-label="Company" required><input id="aRole" placeholder="Role, e.g. SOC Analyst I" aria-label="Role" required><input id="aLink" placeholder="Job link (optional)" aria-label="Job link"><button class="btn ghost" type="submit">Add mission</button></form><div id="apps"></div></div>
    <div class="card hide" data-pane="writeups"><p class="msg" style="margin:0 0 12px">Turn a session or milestone into a short writeup: what you did, what you found, what you learned, what you'd improve. It starts filled from your notes (inside Claude, Claude can also draft it). Edit every line, publish it on GitHub, then paste the link here.</p>
     <form class="row" id="wuNew"><select id="wuSrc" aria-label="Write up from" style="flex:1 1 16em"></select><button class="btn" type="submit">Start a writeup</button></form><div id="wuList" style="margin-top:12px"></div></div>
    <div class="stack hide" data-pane="interview" id="ivPane">
@@ -814,7 +886,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.18.1';
+const APP_VERSION='3.19.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -1506,21 +1578,41 @@ function examBank(pid){const B=EXAM_Q[pid]||[],x=exams[pid]||{},asked=x.asked||{
  exams={...exams,[pid]:{...x,asked:{...asked,...Object.fromEntries(pick.map(i=>['q'+i,(+asked['q'+i]||0)+1]))}}};saveEx();
  return pick.map(i=>({q:B[i][0],listen:B[i][1],kind:B[i][2]||''}))}
 function renderJobs(){
- $('roles').innerHTML=ROLES.map(r=>{const p=roleReady(r.id),c=roleClaimed(r.id),gap=roleSk(r.id).filter(k=>career[k[0]]&&!skProven(k[0])).length;return `<div class="card role${p>=70?' ready':''}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="row" style="justify-content:space-between"><span class="big">${p}%</span><span class="msg">${p>=70?'Apply now':'Apply at 70%'}</span></div><div class="bar" style="margin-top:8px;display:flex"><i style="width:${p}%"></i><i class="claim" style="width:${c-p}%"></i></div><div class="msg" style="margin-top:6px;font-size:13px">${gap?gap+' ticked skill'+(gap>1?'s need':' needs')+' proof to count':'Counts skills with proof'}</div></div>`}).join('');
- const skRow=([id,l,r])=>{const on=!!career[id],from=skFrom(id);return `<label class="ms${on?' done':''}"><input type="checkbox" data-sk="${id}" ${on?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${esc(l)}${on?pfLine('sk',id,cproof,{need:1,rm:1}):from?`<span class="pf"><span class="need">Suggested:</span> you finished "${esc(from.label)}". Tick it and add proof.</span>`:''}</span><small>${r.length===3?'all roles':r.length?r.map(x=>x.toUpperCase()).join(' · '):'optional'}</small></label>`};
- $('skills').innerHTML=SKILL_GROUPS.map(([g,ids])=>{const rows=ids.map(i=>SKILLS.find(k=>k[0]===i)).filter(Boolean);return rows.length?`<h4 class="skg">${esc(g)} <span class="num">${rows.filter(k=>skProven(k[0])).length}/${rows.length}</span></h4>`+rows.map(skRow).join(''):''}).join('');
+ const HEXP='22,2 40,12 40,32 22,42 4,32 4,12',RIC={grc:'M15 15h14M15 21h14M15 27h9M13 10h18v24H13z',soc:'M8 22c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10S12 29 8 22zM22 18a4 4 0 1 1 0 8a4 4 0 1 1 0-8',vuln:'M22 10v6M22 28v6M10 22h6M28 22h6M22 14a8 8 0 1 1 0 16a8 8 0 1 1 0-16'};
+ const LOCK='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0'+'V7"/></svg>',OPEN='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0"/></svg>';
+ const proven=SKILLS.filter(k=>skProven(k[0])).length,best=ROLES.map(r=>[r,roleReady(r.id)]).sort((x,y)=>y[1]-x[1])[0],act=apps.filter(a=>a.status!=='Saved'&&a.status!=='Rejected'&&a.status!=='Offer').length,dueN=apps.filter(fuDue).length;
+ $('jHud').innerHTML=`<button type="button" data-seg-go="skills" class="${proven?'lit':''}"><b>${proven}<small style="font-size:13px;color:var(--mute)">/${SKILLS.length}</small></b><span>skills proven</span></button><button type="button" data-seg-go="skills"><b>${best[1]}%</b><span>closest door: ${esc({grc:'Compliance',soc:'SOC',vuln:'Vuln / AppSec'}[best[0].id]||best[0].t)}</span></button><button type="button" data-seg-go="apps" class="${act?'lit':''}"><b>${act}</b><span>missions in play</span></button><button type="button" data-seg-go="apps" class="${dueN?'alert':''}"><b>${dueN}</b><span>${dueN?'follow-up'+(dueN>1?'s':'')+' due':'follow-ups due'}</span></button>`;
+ $('dueN').textContent=dueN;$('dueN').classList.toggle('hide',!dueN);
+ $('roles').innerHTML=ROLES.map((r,ri)=>{const sk=roleSk(r.id),n=sk.length,pc=sk.filter(k=>skProven(k[0])).length,p=roleReady(r.id),gap=sk.filter(k=>career[k[0]]&&!skProven(k[0])).length,ok=p>=70;
+  let need=0;while(Math.round((pc+need)/n*100)<70&&need<n)need++;
+  const seg=[...sk].sort((x,y)=>(skProven(y[0])?2:career[y[0]]?1:0)-(skProven(x[0])?2:career[x[0]]?1:0)).map(k=>`<i class="${skProven(k[0])?'p':career[k[0]]?'u':''}"></i>`).join('');
+  return `<div class="card role boss r-${esc(r.id)}${ok?' ready':''}"><div class="bh"><svg viewBox="0 0 44 44" aria-hidden="true"><polygon points="${HEXP}"/><path d="${RIC[r.id]||RIC.soc}"/></svg><div><div class="bk">Door ${ri+1}${ri===0?' · fastest':''}</div><h3>${esc(r.t)}</h3></div></div><p>${esc(r.d)}</p>
+   <div class="gm" role="img" aria-label="${pc} of ${n} skills proven, gate opens at 70%">${seg}<span class="mk" style="left:calc(70% - 1px)"></span></div>
+   <div class="bs"><span class="big">${p}%</span><span class="lock">${ok?OPEN+'Open · apply now':LOCK+'Locked · '+need+' to go'}</span></div>
+   <p class="gap">${gap?`<b>${gap} ticked skill${gap>1?'s need':' needs'} proof</b> to count`:`${pc} of ${n} skills proven${ok?'. The gate is open.':'. Prove '+need+' more to open it.'}`}</p></div>`}).join('');
+ const HX='<polygon points="14,1.5 26,8 26,22 14,28.5 2,22 2,8"/>',CK='<path d="M9 15.5l3.5 3.5L19 11"/>',UN='<path d="M14 9v7M14 20.5v.5"/>';
+ const rtag=r=>r.length===3?'<span class="rt">ALL</span>':r.length?r.map(x=>`<span class="rt r-${esc(x)}">${esc(x.toUpperCase())}</span>`).join(''):'<span class="rt">OPT</span>';
+ const skRow=([id,l,r])=>{const on=!!career[id],pr=skProven(id),from=skFrom(id);return `<label class="ms slot ${pr?'s-pr':on?'s-un':'s-no'}"><span class="sx"><input type="checkbox" data-sk="${id}" ${on?'checked':''} ${canWrite?'':'disabled'}><svg viewBox="0 0 28 30" aria-hidden="true">${HX}${pr?CK:on?UN:''}</svg></span><span style="flex:1"><span class="sn">${esc(l)}</span>${on?pfLine('sk',id,cproof,{need:1,rm:1}):from?`<span class="pf"><span class="need">Suggested:</span> you finished "${esc(from.label)}". Tick it and add proof.</span>`:''}</span><span class="rts" title="${r.length?'Counts for '+r.map(x=>x.toUpperCase()).join(', '):'Optional'}">${rtag(r)}</span></label>`};
+ const unv=SKILLS.filter(k=>career[k[0]]&&!skProven(k[0])).length;
+ $('skills').innerHTML=`<div class="ldh"><b>${proven}/${SKILLS.length}</b><div class="msg">Your loadout. Tick a skill and attach proof (a logged session, a writeup, a project or a link) to lock it in. Only proven skills open doors. +30 XP each.${unv?` <b style="color:var(--heat)">${unv} ticked without proof.</b>`:''}</div></div>
+  <div class="ldk" aria-hidden="true"><span class="k-pr"><svg viewBox="0 0 28 30">${HX}${CK}</svg>Proven</span><span class="k-un"><svg viewBox="0 0 28 30">${HX}${UN}</svg>Ticked, needs proof</span><span><svg viewBox="0 0 28 30">${HX}</svg>Empty slot</span><span><span class="rt r-grc">GRC</span> <span class="rt r-soc">SOC</span> <span class="rt r-vuln">VULN</span> the doors it opens</span></div>`
+  +SKILL_GROUPS.map(([g,ids])=>{const rows=ids.map(i=>SKILLS.find(k=>k[0]===i)).filter(Boolean);return rows.length?`<h4 class="skg">${esc(g)} <span class="pips" aria-hidden="true">${rows.map(k=>`<i class="${skProven(k[0])?'p':career[k[0]]?'u':''}"></i>`).join('')}</span><span class="num">${rows.filter(k=>skProven(k[0])).length}/${rows.length}</span></h4>`+rows.map(skRow).join(''):''}).join('');
  const have=new Set(projects.map(p=>p.title));
  $('ideas').innerHTML=IDEAS.filter(i=>!have.has(i)).map(i=>`<button type="button" data-idea="${esc(i)}">+ ${esc(i)}</button>`).join('');
  const sel=(list,v,attr,id)=>`<select ${attr}="${esc(id)}" aria-label="Status">${list.map(s=>`<option${s===v?' selected':''}>${s}</option>`).join('')}</select>`;
  const lk=(u,t)=>u&&/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
  $('projects').innerHTML=projects.length?projects.map(p=>`<div class="item"><b>${lk(p.link,p.title)}</b>${sel(PST,p.status,'data-ps',p.id)}<small>${p.status==='Done'?'Shipped · put it on your resume':'Ship it for +150 XP'} · <button class="link del" data-pd="${esc(p.id)}" type="button">Remove</button></small></div>`).join(''):'<div class="empty">No projects yet. Tap an idea above.</div>';
- $('pipe').innerHTML=AST.map(s=>`<div><b>${apps.filter(a=>a.status===s).length}</b>${s}</div>`).join('');
+ const STG=['Saved','Applied','Interview','Offer'],stI=a=>a.status==='Rejected'?0:STG.indexOf(a.status)+1;
+ $('pipe').innerHTML=`<div class="mtrack" role="list" aria-label="Missions by stage">${STG.map((st,i)=>{const n=apps.filter(a=>a.status===st).length;return `<div role="listitem" aria-label="${st}: ${n}" class="${n?(i===3?'win':'on'):''}"><svg viewBox="0 0 44 44" aria-hidden="true"><polygon points="22,2 40,12 40,32 22,42 4,32 4,12"/><text x="22" y="27.5" text-anchor="middle">${n}</text></svg><span aria-hidden="true">${st}</span></div>`}).join('')}</div><p class="mclosed">${apps.filter(a=>a.status==='Rejected').length} closed (rejected). Every no is practice for the next one.</p>`;
  const ae=document.activeElement;if(!(ae&&$('apps').contains(ae)&&ae.matches('input,textarea'))){const aOpen=new Set($$('#apps details[open]').map(d=>d.dataset.a));
- $('apps').innerHTML=apps.length?apps.map(a=>{const ap=appliedOf(a),due=fuDue(a),id=esc(a.id),fu=a.followUp&&a.status!=='Offer'&&a.status!=='Rejected';
-  return `<div class="item"><b>${lk(a.link,a.company)}</b>${sel(AST,a.status,'data-as',a.id)}<small>${esc(a.role)} · ${ap?'applied '+esc(ap):'saved '+esc(String(a.createdAt||a.date).slice(0,10))}${fu?` · <span class="${due?'due':''}">follow up ${esc(a.followUp)}${due?' (due)':''}</span>`:''}${a.notes?' · has notes':''} · <button class="link del" data-ad="${id}" type="button">Remove</button></small>
+ const ord=apps.map((a,i)=>[a,i]).sort((x,y)=>(fuDue(y[0])-fuDue(x[0]))||((x[0].status==='Rejected')-(y[0].status==='Rejected'))||(x[1]-y[1])).map(x=>x[0]);
+ $('apps').innerHTML=apps.length?ord.map(a=>{const ap=appliedOf(a),due=fuDue(a),id=esc(a.id),fu=a.followUp&&a.status!=='Offer'&&a.status!=='Rejected',si=stI(a);
+  return `<div class="mis st${si}${due?' late':''}"><b class="mco">${lk(a.link,a.company)}</b>${sel(AST,a.status,'data-as',a.id)}<div class="mrl">${esc(a.role)}</div>
+  <div class="mst" aria-label="Stage: ${esc(a.status)}">${STG.map((st,i)=>`<span class="${si>i?'p':''}${si===i+1?' c':''}">${si===0&&i===0?'Closed':st}</span>`).join('')}</div>
+  <small>${ap?'Applied '+esc(ap):'Saved '+esc(String(a.createdAt||a.date).slice(0,10))}${fu?` · ${due?`<span class="mdue">Follow-up due ${esc(a.followUp)}</span>`:'Next check-in '+esc(a.followUp)}`:''}${a.notes?' · has notes':''} · <button class="link del" data-ad="${id}" type="button">Remove</button></small>
   <details data-a="${id}" ${aOpen.has(a.id)?'open':''}><summary class="link">Dates and notes</summary><div class="two"><div><label for="aAp-${id}">Applied on</label><input id="aAp-${id}" type="date" data-af="applied" value="${esc(ap)}"></div><div><label for="aFu-${id}">Follow up on</label><input id="aFu-${id}" type="date" data-af="followUp" value="${esc(a.followUp||'')}"></div>
    <div style="grid-column:1/-1"><label for="aN-${id}">Notes</label><textarea id="aN-${id}" data-af="notes" placeholder="Contact, salary range, what they asked, next step">${esc(a.notes||'')}</textarea></div></div>
-   <div class="row"><button class="btn ghost" type="button" data-asave="${id}">Save</button>${fu?`<button class="link" type="button" data-afu="${id}">Followed up: remind me in a week</button>`:''}</div></details></div>`}).join(''):'<div class="empty">Nothing yet. Save roles you want, even before you are ready.</div>'}
+   <div class="row"><button class="btn ghost" type="button" data-asave="${id}">Save</button>${fu?`<button class="link" type="button" data-afu="${id}">Followed up: remind me in a week</button>`:''}</div></details></div>`}).join(''):'<div class="empty">No missions yet. Save roles you want, even before a door is open.</div>'}
  renderInterview();
 }
 function renderMe(S,got){

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.19.0 · 2026-12-09
+- The Jobs tab plays like the rest of the game. A status strip up top shows skills proven, your closest door, missions in play and follow-ups due; tap any of them to jump to that section.
+- The three roles are now doors with a gate meter: one segment per skill (filled when proven, striped when ticked without proof) and a 70% line. Each door says Locked and how many proven skills are left, and opens with "Apply now" at 70%. Same readiness rule as before.
+- Skills is now your Loadout: each skill is a hex slot (proven, needs proof, or empty), with pips per group and tags for the doors it opens. Ticking, proof and Copy CV skills work as before.
+- Applications are now Missions: a stage track (Saved, Applied, Interview, Offer) with counts, a stage bar on every mission, and overdue follow-ups pinned to the top in red. The tab shows a badge when a follow-up is due. Your saved applications, dates and notes are unchanged.
+
 ## 3.18.1 · 2026-12-09
 - Fixed: lessons written by Teach me were not being saved inside Claude, so a lesson was written again each time you opened it. Lessons, your answers, "done" ticks and your place in the course now stick. "Rewrite this lesson" is the only thing that writes a lesson again.
 
