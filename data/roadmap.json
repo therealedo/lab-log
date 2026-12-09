@@ -17,7 +17,8 @@
     "New concept: 'proof' flag on a milestone means it produces a CV piece. Proof milestones should feed the journey/CV view.",
     "v3: every milestone has \"can\" (what you must be able to do, as [key, text]; keys are stable, append only), and learning milestones have \"h\" (minimum hours) and \"s\" (minimum sessions on different days). Phases have \"tasks\": hands-on exit challenges with pass criteria.",
     "v4: optional breadth milestones (\"opt\": true, ids x1-x10) never count toward a phase, rank or Today's step. Every milestone has \"why\" (our own explanation) and most have \"links\" ([title, url, kind], free resources we picked). New required milestones v1, v2, v3, cl1. \"skill_groups\" orders the Career skills into CV sections. Topic status (learning, skip) lives in progress/roadmap.topics.",
-    "v4.1: Windows fundamentals (win1) joins Phase 1 after Linux; d3 is relabelled to Active Directory and event logs with the same id and checks. Appended checks: v1 pki, v2 logs and diamond, o1 csrf, x5 hex."
+    "v4.1: Windows fundamentals (win1) joins Phase 1 after Linux; d3 is relabelled to Active Directory and event logs with the same id and checks. Appended checks: v1 pki, v2 logs and diamond, o1 csrf, x5 hex.",
+    "v4.2: new required Phase 4 milestones o3 to o8 (common services, web recon, shells and file transfers, password attacks, pivoting, common applications), ordered with the HTB Penetration Tester path. x10 is now required. Appended checks: d6 cvss, o1 sqlmap/xss/lfi/cmdi/xxe/verb, p3 llmnr/spray/acl/dcsync, w3 process. d3 users and ps, x7 msf and crack keep their keys with reworded text. New skill \"pentest\"."
   ],
   "phases": [
     {
@@ -78,7 +79,7 @@
             ],
             [
               "Linux Journey",
-              "https://linuxjourney.com/",
+              "https://labex.io/linuxjourney",
               "Course"
             ]
           ]
@@ -125,8 +126,8 @@
           "why": "Most companies run Windows. SOC analysts read Windows logs all day, and pentests spend much of their time on Windows hosts and Active Directory. Learn to move around it as easily as you move around Linux.",
           "links": [
             [
-              "Windows Fundamentals rooms (TryHackMe)",
-              "https://tryhackme.com/",
+              "Windows Fundamentals module (TryHackMe)",
+              "https://tryhackme.com/module/windows-fundamentals",
               "Lab"
             ],
             [
@@ -259,7 +260,7 @@
           "links": [
             [
               "MDN: An overview of HTTP",
-              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
               "Docs"
             ],
             [
@@ -611,7 +612,7 @@
       "t": "Defend and assess",
       "d": "The skills the three entry roles share, plus your healthcare edge",
       "weeks": "11-28",
-      "hours": 106,
+      "hours": 113,
       "exit": "You have a HIPAA risk assessment and a home SOC lab investigation published, and you can talk through both in an interview.",
       "m": [
         {
@@ -703,17 +704,58 @@
           ]
         },
         {
+          "id": "x10",
+          "label": "GRC around you: auditors, stakeholders and resilience",
+          "h": 3,
+          "s": 2,
+          "can": [
+            [
+              "audit",
+              "Explain what an auditor checks and what evidence they ask for"
+            ],
+            [
+              "stake",
+              "Say what HR, legal, compliance and management each need from an incident report"
+            ],
+            [
+              "back",
+              "Explain the 3-2-1 backup rule, RPO and RTO, and why offline backups matter against ransomware"
+            ],
+            [
+              "bc",
+              "Explain business continuity versus disaster recovery"
+            ],
+            [
+              "std",
+              "Name the other frameworks you may meet: NIST RMF, PCI DSS, SOC 2, GDPR, and what each covers"
+            ]
+          ],
+          "why": "Knowing who reads your work, and what an auditor wants, makes your reports land. It also fills in the GRC side of your healthcare background. For the healthcare compliance role, this is everyday work.",
+          "links": [
+            [
+              "NIST Cybersecurity Framework",
+              "https://www.nist.gov/cyberframework",
+              "Docs"
+            ],
+            [
+              "CIS Controls",
+              "https://www.cisecurity.org/controls",
+              "Reference"
+            ]
+          ]
+        },
+        {
           "id": "d3",
           "label": "Active Directory basics and Windows event logs: domains, groups, Group Policy, logons",
           "res": [
-            "HTB Academy: Windows Fundamentals, Introduction to Active Directory"
+            "HTB Academy: Introduction to Active Directory, Windows Event Logs & Finding Evil"
           ],
           "h": 8,
           "s": 4,
           "can": [
             [
               "users",
-              "Create local users and groups and set NTFS permissions on a folder"
+              "Build a small lab domain (one domain controller, one joined client), create domain users and groups, and set share and NTFS permissions on a domain share"
             ],
             [
               "ev",
@@ -725,7 +767,7 @@
             ],
             [
               "ps",
-              "Use PowerShell to list processes, services and network connections"
+              "Query the domain with PowerShell: Get-ADUser, Get-ADGroupMember and Get-GPO, and say what each result tells an attacker or a defender"
             ]
           ],
           "why": "Active Directory is how companies manage Windows users and machines, and Windows event logs are what a SOC reads to spot an attack. This builds on Windows fundamentals from Phase 1.",
@@ -823,8 +865,8 @@
           "why": "When something goes wrong, a clear process and a clear ticket matter more than clever tricks. Phishing is also the most common way in, so this is a core entry-level skill.",
           "links": [
             [
-              "NIST SP 800-61: Incident Handling Guide",
-              "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+              "NIST SP 800-61r3: Incident response",
+              "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
               "Docs"
             ],
             [
@@ -843,8 +885,8 @@
           "id": "d6",
           "label": "Vulnerability scanning: Nmap and one scanner, then rank and explain the findings",
           "res": [
-            "HTB Academy: Network Enumeration with Nmap",
-            "Nessus Essentials (free)"
+            "HTB Academy: Network Enumeration with Nmap, Vulnerability Assessment",
+            "OpenVAS (free) or Nessus Essentials (30-day licence)"
           ],
           "h": 8,
           "s": 4,
@@ -864,6 +906,10 @@
             [
               "rank",
               "Rank the findings by real risk and explain the top 3 in plain English"
+            ],
+            [
+              "cvss",
+              "Score one finding with CVSS, then check it against EPSS and the CISA Known Exploited Vulnerabilities list, and say how that changes its priority"
             ]
           ],
           "why": "Scanning finds problems, judgement ranks them. Employers want people who can say which three findings matter and why, not people who paste a 400-line report.",
@@ -874,17 +920,32 @@
               "Docs"
             ],
             [
-              "Nessus Essentials",
+              "OpenVAS (Greenbone Community Edition)",
+              "https://greenbone.github.io/docs/latest/",
+              "Tool"
+            ],
+            [
+              "Nessus Essentials (30-day licence, 5 IPs)",
               "https://www.tenable.com/products/nessus/nessus-essentials",
               "Tool"
+            ],
+            [
+              "CVSS (FIRST)",
+              "https://www.first.org/cvss/",
+              "Reference"
+            ],
+            [
+              "CISA Known Exploited Vulnerabilities",
+              "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "Reference"
             ]
           ]
         },
         {
           "id": "v2",
           "label": "Security vocabulary 2: defender controls, frameworks and detection terms",
-          "h": 8,
-          "s": 4,
+          "h": 12,
+          "s": 6,
           "can": [
             [
               "ctrl",
@@ -998,7 +1059,7 @@
           "links": [
             [
               "flaws.cloud",
-              "https://flaws.cloud/",
+              "http://flaws.cloud/",
               "Lab"
             ],
             [
@@ -1169,48 +1230,6 @@
               "Tool"
             ]
           ]
-        },
-        {
-          "id": "x10",
-          "label": "GRC around you: auditors, stakeholders and resilience",
-          "opt": true,
-          "h": 3,
-          "s": 2,
-          "can": [
-            [
-              "audit",
-              "Explain what an auditor checks and what evidence they ask for"
-            ],
-            [
-              "stake",
-              "Say what HR, legal, compliance and management each need from an incident report"
-            ],
-            [
-              "back",
-              "Explain the 3-2-1 backup rule, RPO and RTO, and why offline backups matter against ransomware"
-            ],
-            [
-              "bc",
-              "Explain business continuity versus disaster recovery"
-            ],
-            [
-              "std",
-              "Name the other frameworks you may meet: NIST RMF, PCI DSS, SOC 2, GDPR, and what each covers"
-            ]
-          ],
-          "why": "Optional. Knowing who reads your work, and what an auditor wants, makes your reports land. It also fills in the GRC side of your healthcare background.",
-          "links": [
-            [
-              "NIST Cybersecurity Framework",
-              "https://www.nist.gov/cyberframework",
-              "Docs"
-            ],
-            [
-              "CIS Controls",
-              "https://www.cisecurity.org/controls",
-              "Reference"
-            ]
-          ]
         }
       ],
       "tasks": [
@@ -1263,7 +1282,7 @@
       "t": "Get hired",
       "d": "Web security proof piece, CV, applications. Overlaps with the end of phase 2",
       "weeks": "24-44",
-      "hours": 86,
+      "hours": 88,
       "exit": "A role is at 70% readiness, your portfolio is public, and you are sending tailored applications every week.",
       "m": [
         {
@@ -1292,8 +1311,8 @@
           "why": "The OWASP Top 10 is the shared language of web security. Being able to explain each one and find it in a lab is the standard entry test for AppSec and pentest roles.",
           "links": [
             [
-              "OWASP Top 10",
-              "https://owasp.org/Top10/",
+              "OWASP Top 10:2025",
+              "https://top10.owasp.org/",
               "Reference"
             ],
             [
@@ -1346,8 +1365,8 @@
         {
           "id": "v3",
           "label": "Security vocabulary 3: common attacks, malware, wireless and rules of engagement",
-          "h": 6,
-          "s": 3,
+          "h": 8,
+          "s": 4,
           "can": [
             [
               "net",
@@ -1394,8 +1413,8 @@
               "Reference"
             ],
             [
-              "Penetration Testing Execution Standard",
-              "http://www.pentest-standard.org/",
+              "Penetration Testing Execution Standard (PTES)",
+              "https://pentest-standard.readthedocs.io/",
               "Reference"
             ],
             [
@@ -1437,8 +1456,8 @@
               "Reference"
             ],
             [
-              "OWASP Top 10",
-              "https://owasp.org/Top10/",
+              "OWASP Top 10:2025",
+              "https://top10.owasp.org/",
               "Reference"
             ]
           ]
@@ -1680,11 +1699,230 @@
     {
       "id": "ph4",
       "t": "Offensive core",
-      "d": "Keep studying after the job lands: enumeration, web attacks, privilege escalation, AD",
-      "weeks": "45-90",
-      "hours": 230,
+      "d": "Keep studying after the job lands: the Penetration Tester path, from enumeration to pivoting and Active Directory",
+      "weeks": "45-110",
+      "hours": 320,
       "exit": "You can take an easy box from scan to root alone, with your own methodology notes.",
       "m": [
+        {
+          "id": "o3",
+          "label": "Footprinting and attacking common services: FTP, SMB, NFS, DNS, SMTP, SNMP, SQL, RDP, WinRM",
+          "h": 16,
+          "s": 6,
+          "can": [
+            [
+              "ftp",
+              "Enumerate FTP and SMB: anonymous access, shares, versions, and download what is exposed"
+            ],
+            [
+              "nfs",
+              "List and mount an NFS share, and say what no_root_squash means"
+            ],
+            [
+              "mail",
+              "Enumerate DNS (zone transfer, subdomains), SMTP users and IMAP/POP3 by hand"
+            ],
+            [
+              "snmp",
+              "Walk SNMP with a community string and pull users, processes and software from it"
+            ],
+            [
+              "sql",
+              "Log in to MySQL and MSSQL with found credentials, list databases, and run a command through MSSQL where allowed"
+            ],
+            [
+              "remote",
+              "Spot RDP, WinRM, SSH and IPMI, try found credentials against them, and say what each gives you"
+            ],
+            [
+              "nse",
+              "Use Nmap scripts (NSE) for a service, and confirm what a script reports by hand"
+            ]
+          ],
+          "why": "Most footholds come from a service that is exposed or misconfigured, not from a clever exploit. Knowing how to question each common service by hand is the core of the HTB Footprinting and Attacking Common Services modules, and of every internal test.",
+          "links": [
+            [
+              "Nmap Scripting Engine",
+              "https://nmap.org/book/nse.html",
+              "Docs"
+            ],
+            [
+              "NetExec wiki",
+              "https://www.netexec.wiki/",
+              "Docs"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ],
+            [
+              "Hack The Box Academy",
+              "https://academy.hackthebox.com/",
+              "Course"
+            ]
+          ]
+        },
+        {
+          "id": "o4",
+          "label": "Web recon and fuzzing: passive information gathering, subdomains, vhosts, ffuf",
+          "h": 8,
+          "s": 4,
+          "can": [
+            [
+              "passive",
+              "Gather what is public before touching a target: WHOIS, DNS records, certificate transparency, search engine dorks and archived pages"
+            ],
+            [
+              "sub",
+              "Find subdomains and virtual hosts, and explain the difference"
+            ],
+            [
+              "fp",
+              "Fingerprint a web stack: server, framework, CMS and versions"
+            ],
+            [
+              "dirs",
+              "Fuzz directories, files and extensions with ffuf and a SecLists wordlist, filtering out the noise"
+            ],
+            [
+              "params",
+              "Fuzz for hidden GET and POST parameters and values"
+            ],
+            [
+              "brute",
+              "Brute-force a login form with Hydra or ffuf in a lab, and say why you would not do it blindly on a real test"
+            ]
+          ],
+          "why": "Web targets hide most of their attack surface. Recon and fuzzing find the forgotten admin page, the dev subdomain and the hidden parameter where the bug lives.",
+          "links": [
+            [
+              "ffuf",
+              "https://github.com/ffuf/ffuf",
+              "Tool"
+            ],
+            [
+              "SecLists",
+              "https://github.com/danielmiessler/SecLists",
+              "Tool"
+            ],
+            [
+              "crt.sh certificate search",
+              "https://crt.sh/",
+              "Tool"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ]
+          ]
+        },
+        {
+          "id": "o5",
+          "label": "Shells, payloads, file transfers and Metasploit",
+          "h": 12,
+          "s": 5,
+          "can": [
+            [
+              "shells",
+              "Explain bind versus reverse shells, catch one with netcat, and upgrade it to a full TTY"
+            ],
+            [
+              "web",
+              "Use a web shell, and say why it is noisy and how to clean it up"
+            ],
+            [
+              "venom",
+              "Build a payload with msfvenom for Linux and Windows and catch it"
+            ],
+            [
+              "msf",
+              "Search, configure and run a Metasploit module, and use Meterpreter to look around"
+            ],
+            [
+              "dl",
+              "Move a file onto Linux and Windows targets three ways (HTTP, SMB, base64 or PowerShell) and check its hash"
+            ],
+            [
+              "ul",
+              "Get a file off a target, and say which methods defenders log"
+            ]
+          ],
+          "why": "Every attack ends with a shell and some tools to move. Without solid shells and file transfers you get stuck right after the foothold. CPTS allows Metasploit, so learn it properly alongside the manual way.",
+          "links": [
+            [
+              "Metasploit docs",
+              "https://docs.metasploit.com/",
+              "Docs"
+            ],
+            [
+              "Reverse shell generator",
+              "https://www.revshells.com/",
+              "Tool"
+            ],
+            [
+              "PayloadsAllTheThings",
+              "https://github.com/swisskyrepo/PayloadsAllTheThings",
+              "Reference"
+            ],
+            [
+              "LOLBAS",
+              "https://lolbas-project.github.io/",
+              "Reference"
+            ]
+          ]
+        },
+        {
+          "id": "o6",
+          "label": "Password attacks: cracking, spraying and credential hunting",
+          "h": 12,
+          "s": 5,
+          "can": [
+            [
+              "crack",
+              "Crack hashes with hashcat or John, choosing the right mode, wordlist and rules"
+            ],
+            [
+              "net",
+              "Attack a network login (SSH, SMB, RDP or WinRM) with Hydra or NetExec, staying under the lockout"
+            ],
+            [
+              "hunt",
+              "Hunt for credentials on Linux and Windows: config files, history, scripts, browsers, saved creds"
+            ],
+            [
+              "dump",
+              "Dump hashes from SAM, LSASS and, in a lab domain, NTDS.dit, and say which tool and rights each needs"
+            ],
+            [
+              "pth",
+              "Use a hash or ticket instead of a password (pass-the-hash, pass-the-ticket)"
+            ],
+            [
+              "files",
+              "Crack a protected file or SSH key with the *2john tools"
+            ]
+          ],
+          "why": "Weak, reused and stored passwords open more doors than exploits do. Most HTB boxes and every AD path rely on finding, cracking or reusing a credential.",
+          "links": [
+            [
+              "hashcat wiki",
+              "https://hashcat.net/wiki/",
+              "Docs"
+            ],
+            [
+              "NetExec wiki",
+              "https://www.netexec.wiki/",
+              "Docs"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ]
+          ]
+        },
         {
           "id": "w3",
           "label": "Personal enumeration methodology note",
@@ -1702,6 +1940,10 @@
             [
               "use",
               "You follow it on a new box without other notes"
+            ],
+            [
+              "process",
+              "Name the stages of a pentest (pre-engagement, information gathering, vulnerability assessment, exploitation, post-exploitation, lateral movement, reporting) and what you hand over at each"
             ]
           ],
           "why": "A written checklist for the first hour on a box stops you freezing or skipping steps, and it grows with every box you do.",
@@ -1715,54 +1957,19 @@
               "Nmap reference guide",
               "https://nmap.org/book/man.html",
               "Docs"
-            ]
-          ]
-        },
-        {
-          "id": "a_easy",
-          "label": "10 easy boxes solo, any platform",
-          "target": 10,
-          "source": "log",
-          "can": [
-            [
-              "solo",
-              "Log each box as \"Lab / box / CTF\", difficulty Easy, help \"None, solo\". It counts itself"
-            ]
-          ],
-          "why": "Solving boxes alone is where theory turns into skill. Use any platform. Easy boxes build the habit of enumerating properly.",
-          "links": [
-            [
-              "TryHackMe",
-              "https://tryhackme.com/",
-              "Lab"
             ],
             [
-              "Hack The Box Academy",
-              "https://academy.hackthebox.com/",
-              "Course"
-            ],
-            [
-              "VulnHub",
-              "https://www.vulnhub.com/",
-              "Lab"
-            ],
-            [
-              "picoCTF",
-              "https://picoctf.org/",
-              "Lab"
-            ],
-            [
-              "pwn.college",
-              "https://pwn.college/",
-              "Course"
+              "Penetration Testing Execution Standard (PTES)",
+              "https://pentest-standard.readthedocs.io/",
+              "Reference"
             ]
           ]
         },
         {
           "id": "o1",
-          "label": "Web attacks in depth: injection, auth, access control, file upload, SSRF",
-          "h": 20,
-          "s": 8,
+          "label": "Web attacks in depth: SQLi, XSS, file inclusion, command injection, upload, access control, SSRF",
+          "h": 40,
+          "s": 16,
           "can": [
             [
               "sqli",
@@ -1787,6 +1994,30 @@
             [
               "csrf",
               "Exploit a CSRF and a directory traversal bug in a lab, and say how each is fixed"
+            ],
+            [
+              "sqlmap",
+              "Run sqlmap on a request saved from Burp, and read what it found and how"
+            ],
+            [
+              "xss",
+              "Find a stored and a reflected XSS, and use one to steal a session cookie in a lab"
+            ],
+            [
+              "lfi",
+              "Use a local file inclusion to read files, then turn it into code execution (log poisoning or a wrapper)"
+            ],
+            [
+              "cmdi",
+              "Exploit a command injection, including one with a filter you have to bypass"
+            ],
+            [
+              "xxe",
+              "Read a local file through an XXE in an XML upload or request"
+            ],
+            [
+              "verb",
+              "Bypass a check with HTTP verb tampering, and say how each of these bugs is fixed"
             ]
           ],
           "why": "Injection, broken access control and SSRF cause most serious web findings. Doing them by hand teaches you why the tools work.",
@@ -1800,14 +2031,65 @@
               "PayloadsAllTheThings",
               "https://github.com/swisskyrepo/PayloadsAllTheThings",
               "Reference"
+            ],
+            [
+              "OWASP Web Security Testing Guide",
+              "https://owasp.org/www-project-web-security-testing-guide/",
+              "Reference"
+            ]
+          ]
+        },
+        {
+          "id": "o8",
+          "label": "Attacking common applications: WordPress, Tomcat, Jenkins and other CMS and dev tools",
+          "h": 10,
+          "s": 4,
+          "can": [
+            [
+              "cms",
+              "Enumerate a WordPress, Joomla or Drupal site (users, plugins, versions) and exploit a weak one"
+            ],
+            [
+              "tomcat",
+              "Get code execution through Tomcat manager or Jenkins script console with found credentials"
+            ],
+            [
+              "other",
+              "Find what is attackable in GitLab, Splunk or a monitoring tool, and where it keeps secrets"
+            ],
+            [
+              "shot",
+              "Screenshot and sort a large list of web apps quickly to choose what to test first"
+            ],
+            [
+              "cve",
+              "Find a public exploit for a version, read it, and run it safely"
+            ]
+          ],
+          "why": "Companies run the same off-the-shelf apps, and a default password or an old plugin on one of them is a classic way in. Spotting them fast saves hours.",
+          "links": [
+            [
+              "WPScan",
+              "https://github.com/wpscanteam/wpscan",
+              "Tool"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ],
+            [
+              "Hack The Box Academy",
+              "https://academy.hackthebox.com/",
+              "Course"
             ]
           ]
         },
         {
           "id": "p1",
           "label": "Linux privilege escalation",
-          "h": 12,
-          "s": 6,
+          "h": 20,
+          "s": 8,
           "can": [
             [
               "enum",
@@ -1830,7 +2112,7 @@
           "links": [
             [
               "GTFOBins",
-              "https://gtfobins.github.io/",
+              "https://gtfobins.org/",
               "Reference"
             ],
             [
@@ -1848,8 +2130,8 @@
         {
           "id": "p2",
           "label": "Windows privilege escalation",
-          "h": 12,
-          "s": 6,
+          "h": 20,
+          "s": 8,
           "can": [
             [
               "enum",
@@ -1888,10 +2170,101 @@
           ]
         },
         {
+          "id": "a_easy",
+          "label": "10 easy boxes solo, any platform",
+          "target": 10,
+          "source": "log",
+          "can": [
+            [
+              "solo",
+              "Log each box as \"Lab / box / CTF\", difficulty Easy, help \"None, solo\". It counts itself"
+            ]
+          ],
+          "why": "Solving boxes alone is where theory turns into skill. Use any platform. Easy boxes build the habit of enumerating properly.",
+          "links": [
+            [
+              "TryHackMe",
+              "https://tryhackme.com/",
+              "Lab"
+            ],
+            [
+              "Hack The Box machines",
+              "https://app.hackthebox.com/machines",
+              "Lab"
+            ],
+            [
+              "VulnHub",
+              "https://www.vulnhub.com/",
+              "Lab"
+            ],
+            [
+              "CyLab Security Academy (picoCTF)",
+              "https://cylabacademy.org/",
+              "Lab"
+            ],
+            [
+              "pwn.college",
+              "https://pwn.college/",
+              "Course"
+            ]
+          ]
+        },
+        {
+          "id": "o7",
+          "label": "Pivoting, tunneling and port forwarding",
+          "h": 12,
+          "s": 5,
+          "can": [
+            [
+              "ssh",
+              "Forward a port locally, remotely and dynamically (SOCKS) with SSH, and use proxychains through it"
+            ],
+            [
+              "tool",
+              "Pivot into a second network with ligolo-ng or chisel"
+            ],
+            [
+              "win",
+              "Forward a port from a Windows host (netsh or plink)"
+            ],
+            [
+              "map",
+              "Discover hosts in the new network from the pivot, and keep a diagram of the route"
+            ],
+            [
+              "double",
+              "Reach a third network through two pivots in a lab"
+            ]
+          ],
+          "why": "Real networks are segmented, and the interesting hosts are behind the one you compromised first. Pivoting is a large part of the CPTS exam and of any internal test.",
+          "links": [
+            [
+              "ligolo-ng",
+              "https://github.com/nicocha30/ligolo-ng",
+              "Tool"
+            ],
+            [
+              "chisel",
+              "https://github.com/jpillora/chisel",
+              "Tool"
+            ],
+            [
+              "ired.team notes",
+              "https://www.ired.team/",
+              "Reference"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ]
+          ]
+        },
+        {
           "id": "p3",
           "label": "Active Directory enumeration and attacks",
-          "h": 20,
-          "s": 8,
+          "h": 40,
+          "s": 14,
           "can": [
             [
               "enum",
@@ -1908,6 +2281,22 @@
             [
               "da",
               "Take a lab domain from a low user to Domain Admin and explain each step"
+            ],
+            [
+              "llmnr",
+              "Capture a hash with LLMNR/NBT-NS poisoning (Responder) and crack it"
+            ],
+            [
+              "spray",
+              "Check the lockout policy, then run a careful password spray"
+            ],
+            [
+              "acl",
+              "Follow an ACL abuse path that BloodHound shows (for example GenericAll or WriteDACL)"
+            ],
+            [
+              "dcsync",
+              "Explain DCSync, run it in a lab once you hold the rights, and say why it means the domain is lost"
             ]
           ],
           "why": "Active Directory is the heart of nearly every company network. Many internal tests are won or lost on how well you can map and abuse a domain.",
@@ -1931,6 +2320,11 @@
               "WADComs",
               "https://wadcoms.github.io/",
               "Reference"
+            ],
+            [
+              "Responder",
+              "https://github.com/lgandx/Responder",
+              "Tool"
             ]
           ]
         },
@@ -1948,9 +2342,9 @@
           "why": "Medium boxes force you to chain steps and get stuck. Learning to get unstuck with only a hint is the real skill.",
           "links": [
             [
-              "Hack The Box Academy",
-              "https://academy.hackthebox.com/",
-              "Course"
+              "Hack The Box machines",
+              "https://app.hackthebox.com/machines",
+              "Lab"
             ],
             [
               "TryHackMe",
@@ -1974,14 +2368,14 @@
         },
         {
           "id": "x7",
-          "label": "Exploit frameworks, password cracking and reverse engineering basics",
+          "label": "Exploit development and reverse engineering basics",
           "opt": true,
           "h": 10,
           "s": 4,
           "can": [
             [
               "msf",
-              "Search, configure and run a Metasploit module, and say why many exams limit it"
+              "Optional extra after Shells and payloads: write or adapt a simple Metasploit module, and say why OSCP limits Metasploit while CPTS allows it"
             ],
             [
               "manual",
@@ -1989,7 +2383,7 @@
             ],
             [
               "crack",
-              "Crack hashes with hashcat or John, choosing the right mode and wordlist"
+              "Optional extra after Password attacks: write a custom hashcat rule and a targeted wordlist for one organisation"
             ],
             [
               "bof",
@@ -2004,7 +2398,7 @@
               "Misuse a built-in system tool (living off the land) and say how a defender would spot it"
             ]
           ],
-          "why": "Optional. Exploit frameworks speed up tests, and a little reverse engineering explains how exploits really work. Many exams restrict Metasploit, so learn the manual way too.",
+          "why": "Optional. Buffer overflows and reverse engineering are not on CPTS, but they help on harder boxes and for OSCP. Metasploit and password cracking themselves are required milestones in Phase 4.",
           "links": [
             [
               "Metasploit docs",
@@ -2013,7 +2407,7 @@
             ],
             [
               "Ghidra",
-              "https://ghidra-sre.org/",
+              "https://github.com/NationalSecurityAgency/ghidra",
               "Tool"
             ],
             [
@@ -2074,10 +2468,43 @@
       "id": "ph5",
       "t": "Pentester transition",
       "d": "Reports, specialisation and the move into an offensive role",
-      "weeks": "90+",
+      "weeks": "110+",
       "hours": null,
       "exit": "You can run a full test and write the report, which is what pentest leads hire on.",
       "m": [
+        {
+          "id": "t1",
+          "label": "Finish a multi-machine lab or network end to end",
+          "h": 30,
+          "s": 10,
+          "can": [
+            [
+              "chain",
+              "Compromise at least 3 machines in one network, chaining access"
+            ],
+            [
+              "pivot",
+              "Pivot through one machine to reach another network"
+            ],
+            [
+              "notes",
+              "Notes good enough to rebuild the attack path a week later"
+            ]
+          ],
+          "why": "Real networks have several machines. Chaining access and pivoting is a different skill from owning one box.",
+          "links": [
+            [
+              "HTB Academy: Attacking Enterprise Networks",
+              "https://academy.hackthebox.com/",
+              "Course"
+            ],
+            [
+              "TryHackMe",
+              "https://tryhackme.com/",
+              "Lab"
+            ]
+          ]
+        },
         {
           "id": "c2",
           "label": "Write a full practice pentest report",
@@ -2110,42 +2537,9 @@
               "Reference"
             ],
             [
-              "Penetration Testing Execution Standard",
-              "http://www.pentest-standard.org/",
+              "Penetration Testing Execution Standard (PTES)",
+              "https://pentest-standard.readthedocs.io/",
               "Reference"
-            ]
-          ]
-        },
-        {
-          "id": "t1",
-          "label": "Finish a multi-machine lab or network end to end",
-          "h": 30,
-          "s": 10,
-          "can": [
-            [
-              "chain",
-              "Compromise at least 3 machines in one network, chaining access"
-            ],
-            [
-              "pivot",
-              "Pivot through one machine to reach another network"
-            ],
-            [
-              "notes",
-              "Notes good enough to rebuild the attack path a week later"
-            ]
-          ],
-          "why": "Real networks have several machines. Chaining access and pivoting is a different skill from owning one box.",
-          "links": [
-            [
-              "Hack The Box Academy",
-              "https://academy.hackthebox.com/",
-              "Course"
-            ],
-            [
-              "TryHackMe",
-              "https://tryhackme.com/",
-              "Lab"
             ]
           ]
         },
@@ -2308,7 +2702,7 @@
           "links": [
             [
               "flaws2.cloud",
-              "https://flaws2.cloud/",
+              "http://flaws2.cloud/",
               "Lab"
             ],
             [
@@ -2590,6 +2984,11 @@
       "exploit",
       "Exploit frameworks, password cracking & reverse engineering",
       []
+    ],
+    [
+      "pentest",
+      "Penetration testing: enumeration, exploitation, privilege escalation, pivoting",
+      []
     ]
   ],
   "skills_note": "The old 'cert' skill row is removed from readiness. Certs live in optional goals. If the user already ticked 'cert', keep the tick as a completed optional goal.",
@@ -2646,12 +3045,15 @@
       "w2",
       "w1",
       "w4",
-      "o1"
+      "o1",
+      "o4",
+      "o8"
     ],
     "scan": [
       "d6",
       "w3",
-      "v2"
+      "v2",
+      "o3"
     ],
     "cloud": [
       "cl1",
@@ -2704,13 +3106,33 @@
       "x1"
     ],
     "exploit": [
+      "o5",
+      "o6",
       "x7"
+    ],
+    "pentest": [
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7",
+      "o8",
+      "p1",
+      "p2",
+      "p3",
+      "w3"
     ]
   },
   "milestone_keywords": {
     "p1": "linux priv",
     "p2": "windows priv",
     "p3": "active directory (enum|attack)|kerberoast|bloodhound|\\bad (enum|attack)",
+    "o7": "pivot|tunnel|port forward|chisel|ligolo|proxychains",
+    "o5": "file transfer|reverse shell|bind shell|payload|msfvenom|metasploit|meterpreter",
+    "o6": "password attack|hashcat|\\bjohn\\b|hydra|credential|password spray|crack",
+    "o4": "ffuf|fuzz|subdomain|vhost|information gathering|\\brecon",
+    "o8": "common app|wordpress|joomla|drupal|tomcat|jenkins|\\bcms\\b",
+    "o3": "footprint|common services|\\bsmb\\b|\\bftp\\b|snmp|\\bnfs\\b|smtp",
     "d7": "soc lab|home soc",
     "d2": "risk assessment|risk register|\\bsra\\b",
     "w4": "assuroflow",
@@ -2758,7 +3180,7 @@
     {
       "id": "g_pentest",
       "t": "A hands-on pentest cert (HTB CPTS or OSCP)",
-      "why": "CPTS fits the HTB subscription; OSCP is the one hiring leads name most. Only after phase 4.",
+      "why": "CPTS fits the HTB subscription: it needs 100% of the Penetration Tester path, then a 10-day hands-on exam that ends in a commercial-grade report. The Phase 4 milestones follow that path. OSCP is the one hiring leads name most. Only after phase 4.",
       "when": "Phase 5"
     }
   ],
@@ -2834,6 +3256,7 @@
     [
       "Offensive, web & cloud",
       [
+        "pentest",
         "web",
         "scan",
         "exploit",
