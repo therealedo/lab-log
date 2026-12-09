@@ -2584,8 +2584,8 @@ go();render();$('ver').textContent='v'+APP_VERSION;requestAnimationFrame(()=>req
  sub('progress/exams',d=>{exams={...d}});
  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('goals').onSnapshot(s=>{goals=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
- db.collection('courses').onSnapshot(s=>{const n=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(JSON.stringify(n)===JSON.stringify(courses))return;courses=n;stFresh();render()},()=>{});
- db.collection('chats').onSnapshot(s=>{const n=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(chBusy&&chats[chBusy.id])n[chBusy.id]=chats[chBusy.id];chats=n;chLoaded=true;chList();chPaint()},()=>{});
+ db.collection('courses').onSnapshot(s=>{const n=JSON.parse(JSON.stringify(Object.fromEntries(s.docs.map(d=>[d.id,d.data()])))); /* the db hands out read-only objects: work on a copy so saved lessons stick */if(JSON.stringify(n)===JSON.stringify(courses))return;courses=n;stFresh();render()},()=>{});
+ db.collection('chats').onSnapshot(s=>{const n=JSON.parse(JSON.stringify(Object.fromEntries(s.docs.map(d=>[d.id,d.data()])))); /* read-only from the db: work on a copy */if(chBusy&&chats[chBusy.id])n[chBusy.id]=chats[chBusy.id];chats=n;chLoaded=true;chList();chPaint()},()=>{});
  db.collection('writeups').onSnapshot(s=>{writeups=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
  db.collection('apps').onSnapshot(s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));render()},()=>{});
 })();
