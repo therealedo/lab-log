@@ -467,6 +467,80 @@ details.more summary,.link{border-radius:6px}
 .phase.cur .no{box-shadow:0 0 0 5px color-mix(in srgb,var(--co) 18%,transparent)}
 .cell.today{outline-offset:1px}
 .bdg.got{box-shadow:0 6px 18px -10px color-mix(in srgb,var(--heat) 70%,transparent)}
+/* path map: zones on a circuit board. Each zone has its own trace colour (--zc). */
+.pvbar{justify-content:space-between;margin-bottom:6px}.pvbar .seg{margin:0}
+.z0{--zc:light-dark(#1240e0,#6d8cff)}.z1{--zc:light-dark(#0b8a8a,#3fd0c9)}.z2{--zc:light-dark(#b86e00,#ffb74d)}.z3{--zc:light-dark(#c8325c,#ff6f95)}.z4{--zc:light-dark(#6d3fe0,#a98bff)}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 14px;font-size:12px;color:var(--mute)}
+.mlegend span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:15px;height:15px;flex:none;overflow:visible}.lg polygon{fill:var(--card);stroke:color-mix(in srgb,var(--mute) 55%,transparent);stroke-width:1.6}
+.k-done polygon{fill:var(--co);stroke:var(--co)}.k-learn polygon{fill:color-mix(in srgb,var(--heat) 25%,var(--card));stroke:var(--heat)}.k-next polygon{stroke:var(--co)}.k-next circle{fill:var(--co)}
+.k-skip polygon{fill:none;stroke-dasharray:2.5 2}
+.lgside{width:18px;border-top:2px dashed var(--mute)}.lggate{width:18px;height:10px;border-radius:3px;border:1.5px solid var(--mute);background:repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--mute) 45%,transparent) 4px 5px)}
+.pmap{max-width:760px}
+.zone{position:relative;padding:18px 0 0;margin:0;overflow:hidden}
+.zone+.zone{margin-top:26px}
+.zone+.zone::before{content:"";position:absolute;left:50%;top:-27px;height:26px;border-left:3px solid var(--line);margin-left:-1.5px}
+.zone.fin+.zone::before{border-color:var(--zc)}
+.zh{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:0 18px}
+.zno{width:44px;height:44px}.zno polygon{fill:color-mix(in srgb,var(--zc) 16%,var(--card));stroke:var(--zc);stroke-width:2}.zno text{font:700 17px "Space Grotesk",sans-serif;fill:var(--zc)}
+.zone.cur .zno polygon,.zone.fin .zno polygon{fill:var(--zc)}.zone.cur .zno text,.zone.fin .zno text{fill:#fff}
+.zk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--zc)}
+.zh .msg{font-size:13px;margin-top:2px}.zh .zc{font-size:13px;color:var(--zc);font-weight:600}
+.zone>.bar{margin:12px 18px 0;height:6px}.zone>.bar i{background:var(--zc)}
+.zmap{position:relative;margin-top:6px;background:radial-gradient(color-mix(in srgb,var(--mute) 22%,transparent) 1px,transparent 1.4px) 0 0/18px 18px}
+.trs{position:absolute;inset:0;overflow:visible}
+.tr{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tr.on{stroke:var(--zc)}
+.tr.side{stroke-width:3;stroke-dasharray:2 8;stroke:color-mix(in srgb,var(--mute) 55%,transparent)}.tr.side.on{stroke:var(--zc)}
+.tr.flow{stroke:color-mix(in srgb,var(--zc) 35%,var(--line));stroke-dasharray:10 8;animation:trflow 1s linear infinite}
+@keyframes trflow{to{stroke-dashoffset:-18}}
+.jn{fill:var(--card);stroke:color-mix(in srgb,var(--mute) 55%,transparent);stroke-width:3}
+.node{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.node .hx{display:block;overflow:visible;transition:transform .3s var(--e-spring);filter:drop-shadow(0 3px 6px color-mix(in srgb,var(--zc) 22%,transparent))}
+.node:hover .hx{transform:scale(1.07)}.node:active .hx{transform:scale(.93)}
+.node .hb{fill:var(--card);stroke:color-mix(in srgb,var(--mute) 45%,transparent);stroke-width:2.5;transition:fill .3s,stroke .3s}
+.node .ic{fill:color-mix(in srgb,var(--mute) 70%,transparent);stroke:color-mix(in srgb,var(--mute) 70%,transparent);stroke-linecap:round;stroke-linejoin:round}
+.node text{font:600 11px "JetBrains Mono",monospace;fill:var(--zc)}
+.node .nl{font-size:12px;line-height:1.25;text-align:center;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%;text-wrap:balance}
+.node.s-done .hb{fill:var(--zc);stroke:var(--zc)}.node.s-done .ic{stroke:#fff;fill:#fff}.node.s-done .nl{color:var(--mute)}
+.node.s-learn .hb{fill:color-mix(in srgb,var(--heat) 22%,var(--card));stroke:var(--heat);stroke-width:3}.node.s-learn .ic{fill:var(--heat);stroke:var(--heat)}
+.node.s-next .hb{fill:color-mix(in srgb,var(--zc) 14%,var(--card));stroke:var(--zc);stroke-width:3}.node.s-next .ic{fill:var(--zc)}.node.s-next .nl,.node.s-learn .nl{font-weight:700}
+.node.s-open .hb{stroke:color-mix(in srgb,var(--zc) 55%,var(--line))}.node.s-open .ic{fill:color-mix(in srgb,var(--zc) 60%,var(--mute))}
+.node.s-skip .hb{stroke-dasharray:5 4;fill:transparent}.node.s-skip .nl{color:var(--mute)}
+.node.s-ahead{opacity:.62}.node.s-ahead .hb{fill:color-mix(in srgb,var(--line) 45%,var(--card))}.node.s-ahead .nl{color:var(--mute)}
+.node.sm .nl{font-size:11.5px;color:var(--mute)}.node.sm .hb{stroke-dasharray:none}.node.sm.s-skip .hb{stroke-dasharray:4 3}
+.node .rg{fill:none;stroke:var(--zc);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:hexring 2.4s var(--e-out) infinite;opacity:0}
+.node.s-learn .rg{stroke:var(--heat);animation-duration:3.2s}
+@keyframes hexring{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.45);opacity:0}}
+.node .here{position:absolute;top:-17px;padding:1px 8px;border-radius:99px;background:var(--zc);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap;z-index:1;animation:herebob 2.4s ease-in-out infinite}
+@keyframes herebob{50%{transform:translateY(-3px)}}
+.node .cvb{position:absolute;top:-2px;left:50%;margin-left:14px;font:700 9px/1 Inter,sans-serif;padding:3px 4px;border-radius:5px;background:color-mix(in srgb,var(--heat) 85%,#000 0%);color:#fff}
+.node:focus-visible{outline:none}.node:focus-visible .hb{stroke:var(--co);stroke-width:4}
+.sideq{position:absolute;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.gate{position:absolute;left:14px;right:14px;height:60px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:14px;cursor:pointer;text-align:left;color:var(--ink);
+ border:2px solid color-mix(in srgb,var(--mute) 40%,transparent);background:linear-gradient(var(--card),var(--card)) padding-box,var(--card);
+ background-image:repeating-linear-gradient(90deg,transparent 0 22px,color-mix(in srgb,var(--mute) 16%,transparent) 22px 24px),repeating-linear-gradient(0deg,transparent 0 13px,color-mix(in srgb,var(--mute) 16%,transparent) 13px 15px);
+ transition:transform .25s var(--e-spring),border-color .3s,box-shadow .3s}
+.gate:hover{transform:translateY(-1px)}.gate:active{transform:scale(.98)}
+.gate .door{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--mute) 18%,var(--card))}
+.gate .door svg{width:22px;height:22px;fill:var(--mute);stroke:var(--mute);stroke-linecap:round}
+.gate .gt{display:flex;flex-direction:column;min-width:0}.gate b{font:600 15px "Space Grotesk",sans-serif}.gate small{font-size:12px;color:var(--mute);line-height:1.3}
+.gate.g-part{border-color:color-mix(in srgb,var(--zc) 45%,var(--line))}
+.gate.g-ready{border-color:var(--zc);box-shadow:0 0 0 0 color-mix(in srgb,var(--zc) 45%,transparent);animation:gateglow 2.4s var(--e-out) infinite}
+.gate.g-ready .door{background:color-mix(in srgb,var(--zc) 20%,var(--card))}.gate.g-ready .door svg{fill:var(--zc);stroke:var(--zc)}
+@keyframes gateglow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--zc) 40%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+.gate.g-ok{border-color:var(--zc);background:color-mix(in srgb,var(--zc) 10%,var(--card))}.gate.g-ok .door{background:var(--zc)}.gate.g-ok .door svg{fill:#fff;stroke:#fff}
+.node.pop .hx{animation:nodepop .6s var(--e-spring)}.gate.pop{animation:nodepop .6s var(--e-spring)}
+@keyframes nodepop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:none}}
+.pmap.enter .node .hx,.pmap.enter .gate{animation:nodein .55s var(--e-spring) backwards;animation-delay:calc(min(var(--i,0),14) * 45ms + 80ms)}
+.pmap.enter .node .nl{animation:rise .5s var(--e-out) backwards;animation-delay:calc(min(var(--i,0),14) * 45ms + 140ms)}
+.pmap.enter .tr.on:not(.side):not(.flow){stroke-dasharray:1400;animation:trdraw 1.2s var(--e-out) backwards}
+@keyframes nodein{from{transform:scale(.4);opacity:0}}
+@keyframes trdraw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+#mapOv .sheet header{align-items:flex-start;gap:12px}.mapk{font-size:12px;font-weight:600;margin-bottom:4px}
+.mapms .ms{border-top:0;padding-top:0}.mapms .ms .mt{display:none}.mapms .ms .tag:first-of-type{margin-left:0}
+.mapnav{justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.mapnav .btn{min-height:40px;padding:0 14px}
+@media(max-width:480px){.zh{padding:0 14px}.zone>.bar{margin:12px 14px 0}.mlegend{gap:4px 10px}}
 </style>
 </head>
 <body>
@@ -534,7 +608,10 @@ details.more summary,.link{border-radius:6px}
     <ol style="margin:0 0 8px;padding-left:20px"><li>Practice each item. Tap the ones you practiced when you log a session, or tick them here.</li><li>Reach the minimum practice it shows, for example 10 hours over 5 study days. Hours count when you log a session on that milestone.</li><li>Tick the milestone and attach proof: a session note, a writeup, a repo or a link you could show in an interview.</li></ol>
     <p style="margin:0 0 8px">Counted milestones (writeups, boxes, applications, people) tick themselves when the count is reached. +100 XP per milestone.</p>
     <p style="margin:0">Each phase ends with an exit check: a hands-on challenge you do in your lab, with proof, and an oral exam of 8 questions from a rotating bank. The exam is practice you can take any time. The phase counts as proven when both are passed.</p></div></details>
-   <div id="phases"></div>
+   <div class="row pvbar"><div class="seg" id="pvSeg" role="group" aria-label="Path view"><button type="button" data-pv="map" aria-pressed="true">Map</button><button type="button" data-pv="list" aria-pressed="false">List</button></div></div>
+   <div id="pmapWrap"><div class="mlegend" aria-label="Map key"><span class="k-done"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Done</span><span class="k-learn"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Learning</span><span class="k-next"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/><circle cx="8" cy="8" r="2.4"/></svg>Up next</span><span class="k-open"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Not started</span><span class="k-skip"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Skipped</span><span><i class="lgside"></i>Optional side quest</span><span><i class="lggate"></i>Exit check gate</span></div>
+    <div id="pmap" class="pmap"></div></div>
+   <div id="phases" class="hide"></div>
   </section>
 
   <section class="view" data-view="jobs">
@@ -609,6 +686,7 @@ details.more summary,.link{border-radius:6px}
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <button class="fab" type="button" data-open="log" aria-label="Log a session"><svg><use href="#i-plus"/></svg></button>
 
+<div class="ov" id="mapOv" role="dialog" aria-modal="true" aria-labelledby="mapH"><div class="sheet"><header><div><div class="msg mapk" id="mapK"></div><h2 id="mapH"></h2></div><button class="x" id="mapX" type="button" data-map="close" aria-label="Close">×</button></header><div id="mapBody"></div><div class="row mapnav"><button class="btn ghost" id="mapPrev" type="button" data-map="prev">‹ Previous</button><button class="btn ghost" id="mapNext" type="button" data-map="next">Next ›</button></div></div></div>
 <div class="ov" id="exOv" role="dialog" aria-modal="true" aria-labelledby="exH"><div class="sheet"><header><h2 id="exH">Oral exam</h2><span class="row" style="gap:12px"><span class="num msg" id="exT"></span><button class="x" type="button" data-ex="close" aria-label="Close">×</button></span></header><div id="exBody"></div></div></div>
 <div class="ov" id="logOv" role="dialog" aria-modal="true" aria-labelledby="logH"><div class="sheet">
  <div id="logBody"><header><h2 id="logH">Log a session</h2><button class="x" type="button" data-close aria-label="Close">×</button></header>
@@ -677,7 +755,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.15.0';
+const APP_VERSION='3.16.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -943,7 +1021,7 @@ function go(){let h=location.hash.slice(1);if(SEG_ALIAS[h]){setSeg(SEG_ALIAS[h])
  document.documentElement.style.setProperty('--vdx',(vi(view)>vi(was)?28:vi(view)<vi(was)?-28:0)+'px');
  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
  $$('[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('vTitle').textContent=$('mbT').textContent={home:'Today',quiz:'Recall drill',path:'Your path',jobs:'First cyber job',me:'You'}[view];if(was!==view)scrollTo(0,0);railInd()}
+ $('vTitle').textContent=$('mbT').textContent={home:'Today',quiz:'Recall drill',path:'Your path',jobs:'First cyber job',me:'You'}[view];if(was!==view)scrollTo(0,0);if(view==='path'&&was!=='path'&&pathView==='map'&&typeof mapEnter==='function')mapEnter();railInd()}
 addEventListener('hashchange',go);
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-tab]');if(t&&t.dataset.tab===view&&location.hash.slice(1)===view){ev.preventDefault();scrollTo({top:0,behavior:calm()?'auto':'smooth'})}});
 $('mbar').addEventListener('click',()=>scrollTo({top:0,behavior:calm()?'auto':'smooth'}));
@@ -1037,36 +1115,105 @@ async function fillQuestions(){
 function pfLine(scope,id,map,o){const ps=(Array.isArray(map[id])?map[id]:[]).map((p,i)=>[p,i]).filter(x=>proofOk(x[0]));
  if(!ps.length&&!o.need)return '';
  return `<span class="pf">${ps.map(([p,i])=>{const l=proofLabel(p);return `<span>${l.href?`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`:esc(l.t)}${o.rm&&canWrite?`<button class="link del" type="button" data-pfx="${scope}:${id}:${i}" aria-label="Remove this proof">×</button>`:''}</span>`}).join(' · ')}${ps.length?'':'<span class="need">No proof yet.</span>'}${o.need&&canWrite?`<button class="link" type="button" data-pfadd="${scope}:${id}">${ps.length?'+ Add more':'Add proof'}</button>`:''}</span>`}
-function renderPath(){
- $('goals').innerHTML=goals.length?goals.map(g=>`<div class="goal${g.status==='Done'?' done':''}"><input type="checkbox" data-gd="${esc(g.id)}" ${g.status==='Done'?'checked':''} aria-label="Done: ${esc(g.title)}"><div><b>${esc(g.title)}</b><small>${esc(g.kind||'Goal')}${g.due?' · target '+esc(g.due):''}${g.doneAt?' · done '+esc(g.doneAt):''}</small></div><button class="link del" type="button" data-gx="${esc(g.id)}">Remove</button></div>`).join(''):'<div class="msg" style="padding:6px 0">No goals yet. Certs are optional: add one only if it helps the role you want.</div>';
- const haveG=new Set(goals.map(g=>g.title));$('gSugg').innerHTML=GOAL_SUGG.map((g,i)=>haveG.has(g.t)?'':`<button type="button" data-gs="${i}" title="${esc(g.why)}">+ ${esc(g.t)} (${esc(g.when)})</button>`).join('');
- let curSet=false;const mm=msMins(),open=new Set($$('#phases details.phase[open]').map(d=>d.dataset.i)),openC=new Set($$('#phases details.can[open]').map(d=>d.dataset.c));openX=new Set($$('#phases details.exitck[open]').map(d=>d.dataset.x));openT=new Set($$('#phases details.topic[open]').map(d=>d.dataset.t));const first=!$('phases').children.length;
- $('phases').innerHTML=PHASES.map((p,pi)=>{let n=0;const items=p.m.map(m=>{const ok=msDone(m);if(ok&&!m.opt)n++;
+function msRow(m,mm,openC,force){const ok=msDone(m);
   const tag=(m.proof?'<span class="tag">CV proof</span>':'')+(m.opt?'<span class="tag opt">Optional</span>':'')+(!ok&&topics[m.id]?`<span class="tag st">${topics[m.id]==='skip'?'Skipped':'Learning'}</span>`:'');
   const res=m.res||(mm[m.id]&&!m.h)?`<small style="display:block;margin:2px 0 0;white-space:normal">${[mm[m.id]&&!m.h?hrs(mm[m.id])+' logged':'',m.res?'Try: '+esc(m.res.join(' · ')):''].filter(Boolean).join(' · ')}</small>`:'';
   const N=m.target?null:msNeed(m),pf=m.target?(m.proof?pfLine('ms',m.id,rproof,{}):''):pfLine('ms',m.id,rproof,{need:ok||N.ready,rm:1});
   const wu=canWrite&&(m.proof||WU_MS.includes(m.id))?`<button class="link" type="button" data-wu-ms="${m.id}" style="display:block;font-size:13px">${WU_MS.includes(m.id)?'Write one':'Write it up'}</button>`:'';
   const lbl=`<span class="mt">${esc(m.label)}</span>${tag}`;
-  if(m.target){const body=`<span style="flex:1">${lbl}${res}${m.can?`<small class="req">Counts when: ${esc(m.can.map(c=>c[1]).join('. '))}.</small>`:''}${pf}${wu}${topicHtml(m,ok)}</span>`;
+  if(m.target){const body=`<span style="flex:1">${lbl}${res}${m.can?`<small class="req">Counts when: ${esc(m.can.map(c=>c[1]).join('. '))}.</small>`:''}${pf}${wu}${topicHtml(m,ok,force)}</span>`;
   if(m.source)return `<div class="ms auto${ok?' done':''}"><input type="checkbox" disabled ${ok?'checked':''} aria-label="${esc(m.label)}">${body}<span class="n num">${Math.min(msCount(m),m.target)}/${m.target}</span></div>`;
   return `<div class="ms auto${ok?' done':''}"><input type="checkbox" disabled ${ok?'checked':''} aria-label="${esc(m.label)}">${body}<span class="row" style="gap:6px;flex:none"><button class="link" type="button" data-cnt="${m.id}" data-d="-1" aria-label="Minus one">−</button><span class="num">${Math.min(msCount(m),m.target)}/${m.target}</span><button class="link" type="button" data-cnt="${m.id}" data-d="1" aria-label="Plus one">+</button></span></div>`}
   const req=ok?'':`<span class="req">${reqHtml(m,N)}</span>`;
-  const can=N.cs.length?`<details class="can" data-c="${m.id}" ${openC.has(m.id)?'open':''}><summary class="link">Done when you can · ${N.cs.filter(c=>c.ok).length}/${N.cs.length}</summary>${N.cs.map(c=>{const f=ckFrom(c.id);
+  const can=N.cs.length?`<details class="can" data-c="${m.id}" ${force||openC.has(m.id)?'open':''}><summary class="link">Done when you can · ${N.cs.filter(c=>c.ok).length}/${N.cs.length}</summary>${N.cs.map(c=>{const f=ckFrom(c.id);
    return `<label class="ck"><input type="checkbox" data-ck="${c.id}" ${c.ok?'checked':''} ${f||!canWrite?'disabled':''}><span>${esc(c.t)}${f?`<small>Practiced in a session on ${esc(f.date)}</small>`:''}</span></label>`}).join('')}</details>`:'';
-  return `<div class="ms${ok?' done':''}"><input type="checkbox" data-ms="${m.id}" aria-label="Done: ${esc(m.label)}" ${ok?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${lbl}${res}${req}${can}${pf}${wu}${topicHtml(m,ok)}</span></div>`}).map((h,mi)=>(p.m[mi].opt&&!p.m[mi-1]?.opt?'<div class="optsep">Optional breadth · these never block the phase</div>':'')+h).join('');
+  return `<div class="ms${ok?' done':''}"><input type="checkbox" data-ms="${m.id}" aria-label="Done: ${esc(m.label)}" ${ok?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${lbl}${res}${req}${can}${pf}${wu}${topicHtml(m,ok,force)}</span></div>`}
+function renderPath(){
+ $('goals').innerHTML=goals.length?goals.map(g=>`<div class="goal${g.status==='Done'?' done':''}"><input type="checkbox" data-gd="${esc(g.id)}" ${g.status==='Done'?'checked':''} aria-label="Done: ${esc(g.title)}"><div><b>${esc(g.title)}</b><small>${esc(g.kind||'Goal')}${g.due?' · target '+esc(g.due):''}${g.doneAt?' · done '+esc(g.doneAt):''}</small></div><button class="link del" type="button" data-gx="${esc(g.id)}">Remove</button></div>`).join(''):'<div class="msg" style="padding:6px 0">No goals yet. Certs are optional: add one only if it helps the role you want.</div>';
+ const haveG=new Set(goals.map(g=>g.title));$('gSugg').innerHTML=GOAL_SUGG.map((g,i)=>haveG.has(g.t)?'':`<button type="button" data-gs="${i}" title="${esc(g.why)}">+ ${esc(g.t)} (${esc(g.when)})</button>`).join('');
+ let curSet=false;const mm=msMins(),open=new Set($$('#phases details.phase[open]').map(d=>d.dataset.i)),openC=new Set($$('#phases details.can[open]').map(d=>d.dataset.c));openX=new Set($$('#phases details.exitck[open]').map(d=>d.dataset.x));openT=new Set($$('#phases details.topic[open]').map(d=>d.dataset.t));const first=!$('phases').children.length;
+ $('phases').innerHTML=PHASES.map((p,pi)=>{let n=0;const items=p.m.map(m=>{if(msDone(m)&&!m.opt)n++;return msRow(m,mm,openC)}).map((h,mi)=>(p.m[mi].opt&&!p.m[mi-1]?.opt?'<div class="optsep">Optional breadth · these never block the phase</div>':'')+h).join('');
   const fin=n===REQ(p).length,cur=!fin&&!curSet;if(cur)curSet=true;const isOpen=first?cur:open.has(String(pi))||cur;
   return `<details class="card phase${cur?' cur':''}${fin?' fin':''}" data-i="${pi}" ${isOpen?'open':''}><summary><span class="no">${fin?'✓':pi+1}</span><div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}${cur?' · you are here':''}</div><div class="msg num" style="font-size:12px">Weeks ${esc(p.weeks)}${p.hours?' · ~'+p.hours+' h':''}</div></div><span class="num msg">${exitOk(p.id)?'✓ ':''}${n}/${REQ(p).length}</span></summary>
    <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/REQ(p).length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div>${examRow(p,pi)}</details>`}).join('');
+ if(pathView==='map')renderMap();renderMapSheet();
 }
+/* Path map (v3.16): an original "circuit board" quest map drawn from PHASES. Each phase is a zone, each required
+   milestone a hex node on a trace that lights up as you finish nodes, optional topics hang off a dashed side branch,
+   and every zone ends at a firewall gate (the exit check). Tapping a node opens the same row as the list, with
+   "Learn this topic" open. View choice is per device (localStorage lablog.pathView); no db shape changes. */
+let pathView=(()=>{try{return localStorage.getItem('lablog.pathView')==='list'?'list':'map'}catch(e){return 'map'}})(),mapSel=null,mapPrev=null;
+const HEX=(r,c)=>{const h=r*Math.sqrt(3)/2;return [[c,c-r],[c+h,c-r/2],[c+h,c+r/2],[c,c+r],[c-h,c+r/2],[c-h,c-r/2]].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')};
+const MAP_IC={done:'<path d="M6.5 12.5l3.8 3.8 7.2-8.3" fill="none" stroke-width="2.6"/>',learn:'<path d="M9 6.8l8.2 5.2L9 17.2z" stroke="none"/>',skip:'<path d="M6 7l5 5-5 5M12.5 7l5 5-5 5" fill="none" stroke-width="2.2"/>',open:'<circle cx="12" cy="12" r="3.2" stroke="none"/>',ahead:'<circle cx="12" cy="12" r="3" fill="none" stroke-width="2"/>',next:'<circle cx="12" cy="12" r="4" stroke="none"/>'};
+const MAP_ST={done:'Done',learn:'Learning',skip:'Skipped',open:'Not started',ahead:'Ahead',next:'Up next'};
+function mapCur(){const i=PHASES.findIndex(p=>!REQ(p).every(msDone));return i<0?PHASES.length:i}
+function mapState(m,pi,cur){if(msDone(m))return 'done';const t=topics[m.id];return t==='skip'?'skip':t==='learning'?'learn':pi>cur?'ahead':'open'}
+function mapNextId(cur){const p=PHASES[cur];if(!p)return null;const R=REQ(p).filter(m=>!msDone(m)&&topics[m.id]!=='skip');return (R.find(m=>topics[m.id]==='learning')||R[0])?.id||null}
+/* rounded orthogonal path through points */
+function mapPath(P,r=14){let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const [x,y]=P[i];if(i===P.length-1){d+=` L${x} ${y}`;break}
+ const [px,py]=P[i-1],[nx,ny]=P[i+1],a=Math.min(r,Math.hypot(x-px,y-py)/2,Math.hypot(nx-x,ny-y)/2),ux=Math.sign(x-px),uy=Math.sign(y-py),vx=Math.sign(nx-x),vy=Math.sign(ny-y);
+ d+=` L${x-ux*a} ${y-uy*a} Q${x} ${y} ${x+vx*a} ${y+vy*a}`}return d}
+function mapGate(p){const x=exams[p.id]||{},n=(x.task?.passed?1:0)+(x.passed?1:0);return {n,ok:exitOk(p.id),ready:REQ(p).every(msDone)}}
+function renderMap(){const el=$('pmap');if(!el)return;const W=Math.round(el.clientWidth);if(!W){el.dataset.w='';return}el.dataset.w=W;
+ const cur=mapCur(),nx=mapNextId(cur),C=W<440?3:4,M=28,cw=(W-2*M)/C,RH=128,R=28,OR=22,prev=mapPrev,now={},pop=[];
+ el.innerHTML=PHASES.map((p,pi)=>{const main=REQ(p),opt=p.m.filter(m=>m.opt),nd=main.filter(msDone).length,G=mapGate(p);
+  const pos=main.map((m,i)=>{const r=Math.floor(i/C),c=i%C,cc=r%2?C-1-c:c;return {m,x:M+cw*(cc+.5),y:44+r*RH,r}});
+  const last=pos[pos.length-1],dir=last.r%2?-1:1,ex=dir>0?W-M/2:M/2,ySide=last.y+150,yH=(opt.length?ySide+96:last.y+100),yG=yH+24,H=yG+64+30,xc=W/2;
+  const ops=opt.map((m,j)=>({m,x:dir>0?W-M-cw*(j+.5):M+cw*(j+.5),y:ySide}));
+  const st=m=>{const s=mapState(m,pi,cur);return m.id===nx&&s!=='learn'?'next':s};
+  const lit=m=>msDone(m);let segs='';
+  segs+=`<path class="tr${pi<=cur?' on':''}" d="M${pos[0].x} 0 V${pos[0].y}"/>`;
+  for(let i=0;i<pos.length-1;i++){const a=pos[i],b=pos[i+1],P=a.r===b.r?[[a.x,a.y],[b.x,b.y]]:[[a.x,a.y],[a.r%2?M/2:W-M/2,a.y],[a.r%2?M/2:W-M/2,b.y],[b.x,b.y]];
+   segs+=`<path class="tr${lit(a.m)?' on':''}${lit(a.m)&&b.m.id===nx?' flow':''}" d="${mapPath(P)}"/>`}
+  segs+=`<path class="tr${G.ready?' on':''}${G.ready&&!G.ok?' flow':''}" d="${mapPath([[last.x,last.y],[ex,last.y],[ex,yH],[xc,yH],[xc,yG]])}"/>`;
+  if(ops.length)segs+=`<path class="tr side${ops.some(o=>lit(o.m))?' on':''}" d="M${ex} ${ySide} H${ops[ops.length-1].x}"/><circle class="jn" cx="${ex}" cy="${ySide}" r="4.5"/>`;
+  segs+=`<path class="tr${G.ok?' on':''}" d="M${xc} ${yG+60} V${H}"/>`;
+  const node=(o,small)=>{const m=o.m,s=st(m),r=small?OR:R,sz=r*2+6,lab=s==='done'?'':m.target&&!msDone(m)?`<text x="${sz/2}" y="${sz/2+4}" text-anchor="middle">${Math.min(msCount(m),m.target)}/${m.target}</text>`:'';
+   now[m.id]=s;if(prev&&prev[m.id]&&prev[m.id]!=='done'&&s==='done')pop.push(m.id);
+   const ic=lab&&s!=='skip'?lab:`<svg class="ic" viewBox="0 0 24 24" x="${sz/2-(small?9:11)}" y="${sz/2-(small?9:11)}" width="${small?18:22}" height="${small?18:22}">${MAP_IC[s]}</svg>`;
+   return `<button type="button" class="node s-${s}${small?' sm':''}${m.proof?' pf':''}" style="left:${o.x.toFixed(1)}px;top:${(o.y-r-3).toFixed(1)}px;width:${Math.min(cw-4,small?104:120).toFixed(0)}px;--i:${pi*3+Math.round(o.y/RH)}" data-node="${m.id}" aria-label="${esc(m.label)}. ${MAP_ST[s]}${m.opt?'. Optional side quest':''}">
+    ${m.id===nx?'<span class="here" aria-hidden="true">You are here</span>':''}<svg class="hx" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true">${s==='next'||s==='learn'?`<polygon class="rg" points="${HEX(r,sz/2)}"/>`:''}<polygon class="hb" points="${HEX(r,sz/2)}"/>${ic}</svg>${m.proof&&!small?'<span class="cvb" aria-hidden="true">CV</span>':''}
+    <span class="nl">${esc(m.label)}</span></button>`};
+  const gs=G.ok?'ok':G.ready?'ready':G.n?'part':'shut';now['gate:'+p.id]=gs;if(prev&&prev['gate:'+p.id]&&prev['gate:'+p.id]!=='ok'&&gs==='ok')pop.push('gate:'+p.id);
+  const gate=`<button type="button" class="gate g-${gs}" style="top:${yG}px" data-gate="${pi}" aria-label="Exit check for ${esc(p.t)}: ${G.ok?'passed':G.n+' of 2 passed'}"><span class="door" aria-hidden="true"><svg viewBox="0 0 24 24">${G.ok?'<path d="M7 11V8a5 5 0 0 1 9.6-2" fill="none" stroke-width="2.2"/><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="none"/>':'<path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke-width="2.2"/><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="none"/>'}</svg></span><span class="gt"><b>${G.ok?'Gate open':'Firewall · exit check'}</b><small>${G.ok?'Challenge and oral exam passed':G.ready?'Ready. Pass the exit check to open it':G.n+' of 2 · hands-on challenge + oral exam'}</small></span></button>`;
+  return `<section class="zone card z${pi}${pi===cur?' cur':''}${G.ok?' fin':''}" aria-label="Zone ${pi+1}: ${esc(p.t)}">
+   <div class="zh"><svg class="zno" viewBox="0 0 44 44" aria-hidden="true"><polygon points="${HEX(20,22)}"/><text x="22" y="28" text-anchor="middle">${G.ok?'✓':pi+1}</text></svg><div><div class="zk">Zone ${pi+1}${pi===cur?' · you are here':''}</div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}</div></div><span class="num zc">${nd}/${main.length}</span></div>
+   <div class="bar"><i style="width:${Math.round(nd/main.length*100)}%"></i></div>
+   <div class="zmap" style="height:${H}px"><svg class="trs" width="${W}" height="${H}" aria-hidden="true">${segs}</svg>
+    ${pos.map(o=>node(o)).join('')}${ops.length?`<span class="sideq" style="top:${ySide-52}px;${dir>0?'right':'left'}:${M}px">Side quests · optional</span>`:''}${ops.map(o=>node(o,1)).join('')}${gate}</div></section>`}).join('');
+ if(prev&&loaded&&view==='path'&&pathView==='map')requestAnimationFrame(()=>pop.forEach(id=>{const b=el.querySelector(id.startsWith('gate:')?`[data-gate="${PHASES.findIndex(p=>'gate:'+p.id===id)}"]`:`[data-node="${id}"]`);if(b){b.classList.add('pop');burst(b)}}));
+ mapPrev=now}
+function mapNav(){return PHASES.flatMap((p,pi)=>[...REQ(p).map(m=>({k:'ms',id:m.id,pi})),...p.m.filter(m=>m.opt).map(m=>({k:'ms',id:m.id,pi})),{k:'gate',pi}])}
+function renderMapSheet(){const ov=$('mapOv');if(!mapSel||!ov.classList.contains('on'))return;const cur=mapCur(),p=PHASES[mapSel.pi],B=$('mapBody'),top=B.closest('.sheet').scrollTop;
+ if(mapSel.k==='gate'){const G=mapGate(p),mm=msMins();$('mapK').textContent=`Zone ${mapSel.pi+1} · ${p.t}`;$('mapH').textContent=G.ok?'Gate open':'Firewall · exit check';
+  B.innerHTML=`<p class="msg" style="margin:0 0 8px"><b>Done when:</b> ${esc(p.exit)}</p><p class="msg" style="margin:0 0 4px">${esc(paceTxt(p,mm))}</p>${G.ready||G.ok?'':`<p class="msg" style="margin:0">${REQ(p).filter(m=>!msDone(m)).length} required node(s) still open in this zone. You can practise the exit check any time.</p>`}${examRow(p,mapSel.pi,1)}`}
+ else{const m=msById(mapSel.id),s=mapState(m,mapSel.pi,cur);$('mapK').textContent=`Zone ${mapSel.pi+1} · ${p.t} · ${m.opt?'Side quest · ':''}${MAP_ST[m.id===mapNextId(cur)&&s!=='learn'?'next':s]}`;$('mapH').textContent=m.label;
+  B.innerHTML=`<div class="mapms">${msRow(m,msMins(),new Set(),1)}</div>`}
+ const N=mapNav(),i=N.findIndex(x=>x.k===mapSel.k&&(x.k==='gate'?x.pi===mapSel.pi:x.id===mapSel.id));$('mapPrev').disabled=i<=0;$('mapNext').disabled=i>=N.length-1;
+ B.closest('.sheet').scrollTop=top}
+function openMapSheet(sel){mapSel=sel;const ov=$('mapOv');ov._from=document.activeElement;ovShow(ov);renderMapSheet();$('mapX').focus({preventScroll:true})}
+function closeMapSheet(){const ov=$('mapOv');ovHide(ov);const f=ov._from;if(f&&document.contains(f))f.focus({preventScroll:true});else{const b=mapSel&&$('pmap').querySelector(mapSel.k==='gate'?`[data-gate="${mapSel.pi}"]`:`[data-node="${mapSel.id}"]`);if(b)b.focus({preventScroll:true})}}
+function setPathView(v,anim){pathView=v;try{localStorage.setItem('lablog.pathView',v)}catch(e){}
+ $$('#pvSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===v));$('pmapWrap').classList.toggle('hide',v!=='map');$('phases').classList.toggle('hide',v!=='list');
+ if(v==='map'){renderMap();if(anim)mapEnter()}}
+function mapEnter(){const el=$('pmap');if(calm()||!el)return;el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');clearTimeout(el._e);el._e=setTimeout(()=>el.classList.remove('enter'),1600)}
+$('pvSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-pv]');if(b&&b.dataset.pv!==pathView)setPathView(b.dataset.pv,1)});
+$('pmap').addEventListener('click',ev=>{const n=ev.target.closest('[data-node]'),g=ev.target.closest('[data-gate]');
+ if(n){const id=n.dataset.node;openMapSheet({k:'ms',id,pi:PHASES.findIndex(p=>p.m.some(m=>m.id===id))})}else if(g)openMapSheet({k:'gate',pi:+g.dataset.gate})});
+$('mapOv').addEventListener('click',ev=>{const b=ev.target.closest('[data-map]');if(ev.target===$('mapOv')||b?.dataset.map==='close'){closeMapSheet();return}
+ if(b){const N=mapNav(),i=N.findIndex(x=>x.k===mapSel.k&&(x.k==='gate'?x.pi===mapSel.pi:x.id===mapSel.id)),t=N[i+(b.dataset.map==='next'?1:-1)];if(t){mapSel=t;renderMapSheet();$('mapBody').closest('.sheet').scrollTop=0}}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ovOn($('mapOv'))&&!['exOv','pfOv','wuOv','logOv'].some(i=>ovOn($(i))))closeMapSheet()});
+if('ResizeObserver' in window){let rw=0;new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w&&w!==rw){rw=w;if(pathView==='map')renderMap()}}).observe($('pmap'))}
+const onPath=(t,f)=>['phases','mapBody'].forEach(i=>$(i).addEventListener(t,f));
 /* Topic panel on every milestone: status (progress/roadmap.topics: learning | skip; done is the milestone tick),
    our own explanation (m.why), free resources (m.links) and Explain / Teach me / Quiz me. With no AI connected
    the three buttons show Lab Log's own notes built from the milestone's "can" lines. */
 let openT=new Set();const TP_OUT={},TP_BUSY=new Set();
 const TP_MODES=[['explain','Explain'],['teach','Teach me'],['quiz','Quiz me']];
-function topicHtml(m,ok){const st=ok?'done':topics[m.id]||'',o=TP_OUT[m.id],busy=TP_BUSY.has(m.id);
+function topicHtml(m,ok,force){const st=ok?'done':topics[m.id]||'',o=TP_OUT[m.id],busy=TP_BUSY.has(m.id);
  const sb=(k,l)=>`<button type="button" class="tpb${st===k?' on':''}" data-tp="${m.id}:${k}" aria-pressed="${st===k}" ${canWrite?'':'disabled'}>${l}</button>`;
  const links=(m.links||[]).filter(([,u])=>/^https?:\/\//.test(u));
- return `<details class="topic" data-t="${m.id}" ${openT.has(m.id)?'open':''}><summary class="link">Learn this topic</summary>
+ return `<details class="topic" data-t="${m.id}" ${force||openT.has(m.id)?'open':''}><summary class="link">Learn this topic</summary>
  <div class="tpst" role="group" aria-label="Topic status">${sb('learning','Learning')}${sb('done','Done')}${sb('skip','Skip')}</div>
  ${m.why?`<p class="tpwhy">${esc(m.why)}</p>`:''}
  <div class="tpbox"><div class="k">Learn with ${ai?esc(AIN()):'Lab Log'}</div><div class="row" style="gap:8px">${TP_MODES.map(([k,l])=>`<button type="button" class="tpb${o?.mode===k?' on':''}" data-tpai="${m.id}:${k}" ${busy?'disabled':''}>${l}</button>`).join('')}</div>
@@ -1088,7 +1235,7 @@ async function tpAsk(m,mode){const p=phaseOf(m.id),can=(m.can||[]).map(c=>'- '+c
  const r=await ai.json(`${base}\nWrite 4 quiz questions that check the list above: at least 2 practical ("what command…", "what would you look for…"), each with a short model answer. Reply as JSON: {"qs":[{"q":"question","a":"model answer"}]}`,{modelTier:'quick',cache:false});
  const qs=(Array.isArray(r?.qs)?r.qs:[]).filter(x=>x&&x.q);if(!qs.length)throw aiFail('empty');
  return `<p class="msg" style="margin:0 0 6px">Answer out loud first, then open the answer.</p>${qs.map((x,i)=>`<details class="tpq"><summary>${i+1}. ${esc(x.q)}</summary><p>${esc(x.a||'')}</p></details>`).join('')}`}
-$('phases').addEventListener('click',async ev=>{const b=ev.target.closest('[data-tp],[data-tpai]');if(!b)return;ev.preventDefault();
+onPath('click',async ev=>{const b=ev.target.closest('[data-tp],[data-tpai]');if(!b)return;ev.preventDefault();
  if(b.dataset.tp){if(!db||!canWrite)return;const [id,k]=b.dataset.tp.split(':'),m=msById(id);if(!m)return;
   if(k==='done'){if(msDone(m)){toast('Already done. Untick it in the list to undo.');return}
    const cb=b.closest('.ms')?.querySelector('input[data-ms]');if(cb){cb.click();return}
@@ -1108,13 +1255,13 @@ const EXAM_N=8,EXAM_PASS=Math.ceil(EXAM_N*.8);let openX=new Set();
 const exitOk=pid=>{const x=exams[pid]||{};return !!x.passed&&!!x.task?.passed};
 const taskOf=pid=>{const p=PHASES.find(x=>x.id===pid),T=exams[pid]?.task;return T&&(p.tasks||[]).find(t=>t.id===T.id)||null};
 const taskPf=pid=>{const T=exams[pid]?.task;return {[pid]:T&&T.proof?[T.proof]:[]}};
-function examRow(p,pi){const x=exams[p.id]||{},last=(x.attempts||[]).slice(-1)[0],T=x.task||{},cur=taskOf(p.id),done=exitOk(p.id);
+function examRow(p,pi,force){const x=exams[p.id]||{},last=(x.attempts||[]).slice(-1)[0],T=x.task||{},cur=taskOf(p.id),done=exitOk(p.id);
  const hands=T.passed?`<p class="msg" style="margin:10px 0 0"><b>1. Hands-on challenge:</b> ✓ ${esc(cur?.t||'Challenge')}, passed on ${esc(T.passed)}.</p>${pfLine('ex',p.id,taskPf(p.id),{})}`
   :`<p class="msg" style="margin:10px 0 6px"><b>1. Hands-on challenge.</b> Pick one and do it in your lab. Tick each line only if it is true, then attach proof.</p>
    <div class="chips">${(p.tasks||[]).map(t=>`<button type="button" class="chip mchip" data-xt="${p.id}:${t.id}" aria-pressed="${cur===t}" ${canWrite?'':'disabled'}>${esc(t.t)}</button>`).join('')}</div>
    ${cur?`<p class="msg" style="margin:10px 0 0">${esc(cur.d)}</p>${cur.c.map(([k,t])=>`<label class="ck"><input type="checkbox" data-xc="${p.id}:${k}" ${T.c?.[k]?'checked':''} ${canWrite?'':'disabled'}><span>${esc(t)}</span></label>`).join('')}${pfLine('ex',p.id,taskPf(p.id),{need:1,rm:1})}`:''}`;
  const oral=`<p class="msg" style="margin:14px 0 6px"><b>2. Oral exam.</b> ${x.passed?'✓ Passed on '+esc(x.passed)+'.':last?`Last try: ${+last.ok||0} of ${+last.n||0}. Pass with ${EXAM_PASS} of ${EXAM_N}.`:`${ai?AIN()+' asks '+EXAM_N+' questions built from this phase and your notes':EXAM_N+' questions drawn from a bank of '+(EXAM_Q[p.id]||[]).length}, several of them practical. Pass with ${EXAM_PASS} of ${EXAM_N} answers at 3/5 or better.`}</p><div class="row"><button class="btn ghost" type="button" data-exam="${pi}">${x.passed?'Retake the oral exam':'Take the oral exam'}</button></div>`;
- return `<details class="exitck" data-x="${p.id}" ${openX.has(p.id)?'open':''}><summary class="link">${done?'✓ Exit check passed':'Exit check: a hands-on challenge and an oral exam'}</summary>${hands}${oral}</details>`}
+ return `<details class="exitck" data-x="${p.id}" ${force||openX.has(p.id)?'open':''}><summary class="link">${done?'✓ Exit check passed':'Exit check: a hands-on challenge and an oral exam'}</summary>${hands}${oral}</details>`}
 function taskCheck(pid){const x=exams[pid]||{},T=x.task,t=taskOf(pid);if(!T||T.passed||!t)return false;
  if(!t.c.every(([k])=>T.c?.[k])||!T.proof||!proofOk(T.proof))return false;
  exams={...exams,[pid]:{...x,task:{...T,passed:ymd(new Date())}}};toast('Hands-on challenge passed. '+(x.passed?'Exit check complete.':'The oral exam is next.'));return true}
@@ -1316,7 +1463,7 @@ $('aiOut').addEventListener('click',ev=>{const b=ev.target.closest('#aiDone');if
 let msBusy=Promise.resolve();const saveRoad=()=>{const snap={done:{...done},counts:{...counts},proof:{...rproof},checks:{...checks},topics:{...topics}};msBusy=msBusy.then(()=>db&&db.doc('progress/roadmap').set(snap)).catch(()=>{})};
 const msToast=(m,r0)=>{const sk=SKILLS.filter(k=>(SKILL_MS[k[0]]||[]).includes(m.id)&&!career[k[0]]).map(k=>k[1]),r=rankAt();
  toast(r>r0?'New rank: '+RANKS[r]+'. '+PHASES[r-1].t+' is done.':'+100 XP · milestone done'+(sk.length?'. Claim '+sk.join(', ')+' in Jobs.':''))};
-$('phases').addEventListener('change',ev=>{const t=ev.target,ck=t.dataset?.ck,xc=t.dataset?.xc;if(!db)return;
+onPath('change',ev=>{const t=ev.target,ck=t.dataset?.ck,xc=t.dataset?.xc;if(!db)return;
  if(ck){checks={...checks,[ck]:t.checked?ymd(new Date()):false};render();saveRoad();return}
  if(xc){const [pid,k]=xc.split(':'),x=exams[pid]||{},T=x.task||{};exams={...exams,[pid]:{...x,task:{...T,c:{...(T.c||{}),[k]:t.checked?ymd(new Date()):false}}}};taskCheck(pid);saveEx();render();return}
  const id=t.dataset?.ms;if(!id)return;const m=MS.find(x=>x.id===id),r0=rankAt();
@@ -1324,7 +1471,7 @@ $('phases').addEventListener('change',ev=>{const t=ev.target,ck=t.dataset?.ck,xc
   if(!N.ready){t.checked=false;const d=t.closest('.ms')?.querySelector('details.can');if(d)d.open=true;toast(notYet(m,N));return}
   if(!N.pf){t.checked=false;openProof({scope:'ms',id});return}}
  done={...done,[id]:ev.target.checked?ymd(new Date()):false};if(ev.target.checked)msToast(m,r0);render();saveRoad()});
-$('phases').addEventListener('click',ev=>{const xt=ev.target.closest('[data-xt]');if(xt&&db){const [pid,tid]=xt.dataset.xt.split(':'),x=exams[pid]||{};
+onPath('click',ev=>{const xt=ev.target.closest('[data-xt]');if(xt&&db){const [pid,tid]=xt.dataset.xt.split(':'),x=exams[pid]||{};
   if(x.task?.id!==tid){exams={...exams,[pid]:{...x,task:{id:tid,c:{}}}};saveEx();render()}return}
  const b=ev.target.closest('[data-cnt]');if(!b||!db)return;ev.preventDefault();const id=b.dataset.cnt,m=MS.find(x=>x.id===id),was=msDone(m),r0=rankAt(),d=+b.dataset.d;
  if(m.proof&&d>0){openProof({scope:'ms',id});return}
@@ -1595,7 +1742,7 @@ $('ivMock').addEventListener('click',()=>{const role=IV_ROLES.find(r=>r[0]===$('
  if(!ai){startOral({kind:'mock',title:'Mock interview',ctx:{role:role[1]},bank:bankMock(role[0])});return}
  const stories=(iv.stories||[]).map(s=>`- ${s.title}: ${String(s.short||'').slice(0,300)}`).join('\n')||'(none yet)';
  startOral({kind:'mock',title:'Mock interview',ctx:{role:role[1]},ask:`You are interviewing a candidate for an entry-level ${role[1]} role. ${WHO}\nTheir projects:\n${projects.map(p=>`- ${p.title} (${p.status})`).join('\n')||'(none yet)'}\nTheir prepared stories:\n${stories}\nTheir recent study notes:\n${noteLines(entries)}\nWrite 5 questions for a 20-minute first-round interview, in this order: 1 opener about them and why security; 2 technical questions at entry level for this role, preferring topics from their notes; 1 probe into one of their projects or stories that checks they really did the work (if they have none, a hands-on scenario instead); 1 behavioral or "what would you do" question. Reply with JSON only: {"questions":[{"q": string, "kind": "opener"|"technical"|"project"|"behavioral"|"scenario", "listen": string (what a good answer covers, one sentence)}]}`})});
-$('phases').addEventListener('click',ev=>{const b=ev.target.closest('[data-exam]');if(!b)return;const p=PHASES[+b.dataset.exam];
+onPath('click',ev=>{const b=ev.target.closest('[data-exam]');if(!b)return;const p=PHASES[+b.dataset.exam];
  if(!ai){startOral({kind:'exam',title:'Oral exam · '+p.t,ctx:{pid:p.id,t:p.t,exit:p.exit},bank:examBank(p.id)});return}
  const tk=taskOf(p.id),tdone=exams[p.id]?.task?.passed;
  startOral({kind:'exam',n:EXAM_N,title:'Oral exam · '+p.t,ctx:{pid:p.id,t:p.t,exit:p.exit},ask:`You are the examiner at the end of the "${p.t}" phase (${p.d}) of a self-taught cybersecurity roadmap toward a first security job. ${WHO}\nExit test for this phase: "${p.exit}"\nMilestones in this phase:\n${p.m.map(m=>'- '+m.label).join('\n')}\nThe candidate's recent study notes:\n${noteLines(entries)}\nWrite ${EXAM_N} oral exam questions that check the exit test, the way a senior colleague would in a conversation: specific, answerable out loud in one or two minutes, no trivia and no multiple choice. Cover different milestones. At least 3 are practical: "show me exactly what you would type or click" or a short scenario to work through step by step. One asks them to explain a process step by step. One asks about their own work in this phase${tk?`, preferably their hands-on exit challenge "${tk.t}"${tdone?' (they marked it passed)':''}`:''}. Reply with JSON only: {"questions":[{"q": string, "listen": string (what a passing answer covers, one sentence)}]}`})});
@@ -1963,7 +2110,7 @@ function localDb(){const KEY='lablog.localdb';let store={};const load=()=>{try{s
  return {collection:col,doc:docRef}}
 
 /* ---------- data ---------- */
-swipeClose($('logOv'),closeLog);swipeClose($('pfOv'),closeProof);swipeClose($('wuOv'),closeWu);swipeClose($('exOv'),closeOral);
+swipeClose($('logOv'),closeLog);swipeClose($('pfOv'),closeProof);swipeClose($('wuOv'),closeWu);swipeClose($('exOv'),closeOral);swipeClose($('mapOv'),closeMapSheet);setPathView(pathView);
 go();render();$('ver').textContent='v'+APP_VERSION;requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 (async()=>{
  const st=$('status');const timer=setTimeout(()=>{if(!loaded){st.textContent='Can\'t reach your log yet.';document.documentElement.classList.remove('boot')}},10000);
