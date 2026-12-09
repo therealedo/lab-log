@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.19.0 · 2026-12-09
+- The Jobs tab plays like the rest of the game. A status strip up top shows skills proven, your closest door, missions in play and follow-ups due; tap any of them to jump to that section.
+- The three roles are now doors with a gate meter: one segment per skill (filled when proven, striped when ticked without proof) and a 70% line. Each door says Locked and how many proven skills are left, and opens with "Apply now" at 70%. Same readiness rule as before.
+- Skills is now your Loadout: each skill is a hex slot (proven, needs proof, or empty), with pips per group and tags for the doors it opens. Ticking, proof and Copy CV skills work as before.
+- Applications are now Missions: a stage track (Saved, Applied, Interview, Offer) with counts, a stage bar on every mission, and overdue follow-ups pinned to the top in red. The tab shows a badge when a follow-up is due. Your saved applications, dates and notes are unchanged.
+
 ## 3.18.0 · 2026-12-09
 - Teach me is now a real course. For each milestone, Claude (or your own AI on the web version) plans 4 to 7 short lessons around the milestone's "Done when you can" checks. Each lesson is written live the first time you open it: the idea, the real commands with what their output means, a walkthrough you can follow in your lab, and the gotchas. It ends with a three-question check and a hands-on lab task, with the matching checks to tick on the Path and a "Log this as a session" button that fills in the milestone and checks. Lessons are kept, so the course resumes where you left off, on any device inside Claude, or in this browser on the web version. "Rewrite this lesson" and "Start over" are there when a lesson misses.
 - Explain, Teach me and Quiz me open in a study panel instead of inside the milestone. On a wide screen it docks to the right and the page stays usable beside it; on a tablet it slides in from the side; on a phone it is a full sheet you swipe down to close. Explain now answers follow-up questions, and "Explain it another way" gives a fresh angle. Code blocks have a Copy button.
