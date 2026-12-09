@@ -434,7 +434,7 @@ body.pub .mbar{display:none}
 @keyframes sheetin{from{transform:translateY(100%)}}
 @keyframes sheetout{from{transform:translateY(var(--from,0px))}to{transform:translateY(100%)}}
 @media(min-width:861px){@keyframes sheetin{from{transform:translateY(18px) scale(.97)}}@keyframes sheetout{to{transform:translateY(10px) scale(.98)}}}
-body:has(.ov.on){overflow:hidden}
+body:has(.ov.on:not(.side)){overflow:hidden}@media(max-width:1179px){body:has(.ov.side.on){overflow:hidden}}
 .grab{display:none}
 @media(max-width:860px){
  .sheet{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
@@ -444,6 +444,64 @@ body:has(.ov.on){overflow:hidden}
  .ob .grab{display:none}
 }
 .ob.on .sheet{animation:fadein .5s var(--e-out)}
+/* study panel (v3.18): Explain, Course and Quiz beside the page */
+.cbar{height:6px;border-radius:99px;background:var(--zone);overflow:hidden;margin-top:10px}.cbar i{display:block;height:100%;border-radius:inherit;background:var(--co);transition:width .6s var(--e-out)}
+.cbar.big{height:8px;margin-top:14px}
+.ov.side .sheet{display:flex;flex-direction:column;overflow:hidden;width:min(560px,100%)}
+.ov.side header{margin-bottom:10px}.ov.side h2{font-size:19px;line-height:1.2}
+.sttabs{margin:0 0 12px;flex:none}.sttabs button{flex:1}
+#stBody{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px -22px;padding:2px 22px 28px;font-size:15px;line-height:1.6;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){#stBody{scroll-behavior:auto}}
+@media(max-width:860px){.ov.side .sheet{height:94vh;height:94dvh;max-height:none}#stBody{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
+@keyframes sidein{from{transform:translateX(100%)}}@keyframes sideout{from{transform:none}to{transform:translateX(100%)}}
+@media(min-width:861px){
+ .ov.side{justify-content:flex-end;align-items:stretch}
+ .ov.side .sheet{height:100%;max-height:none;border-radius:22px 0 0 22px;width:min(540px,92vw)}
+ .ov.side.on .sheet{animation:sidein .45s var(--e-sheet)}.ov.side.out .sheet{animation:sideout .23s var(--e-in) forwards}
+}
+@media(min-width:1180px){
+ .ov.side{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+ .ov.side .sheet{pointer-events:auto;width:min(500px,38vw);border-radius:0;border-left:1px solid var(--line);box-shadow:-18px 0 48px -28px light-dark(rgba(16,24,48,.35),rgba(0,0,0,.8))}
+ html.stdock main{padding-right:calc(min(500px,38vw) + 28px);transition:padding .45s var(--e-sheet)}
+}
+.stcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--zone) 35%,var(--card))}
+.stnote{margin:12px 0 0;font-size:13px}
+.stmd>:first-child{margin-top:0}.stmd p{margin:10px 0 0}.stmd ul,.stmd ol,.stcard ul,.stcard ol{margin:8px 0 0;padding-left:22px}.stmd li{margin:4px 0}
+.stmd code,.stsec code,.mcq code{font:13px/1.4 "JetBrains Mono",ui-monospace,monospace;background:var(--zone);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
+.mdh{font:600 16px/1.3 "Space Grotesk",system-ui,sans-serif;margin:18px 0 0;letter-spacing:-.01em}.stmd .mdh:first-child{margin-top:0}
+.stmd .tip{border-left:3px solid var(--heat);padding:6px 0 6px 12px;background:color-mix(in srgb,var(--heat) 8%,transparent);border-radius:0 10px 10px 0}
+.code{position:relative;margin:10px 0 0}.code pre{max-height:none;padding:14px 14px 14px;background:light-dark(#0f1424,#060912);color:#e6edf7}.code pre code{background:none;padding:0;color:inherit;font-size:13px}
+.cpy{position:absolute;top:6px;right:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#cfd8ea;border-radius:8px;font-size:12px;padding:4px 9px;cursor:pointer;min-height:28px}
+.cpy:hover{background:rgba(255,255,255,.16)}
+.caret{display:inline-block;width:8px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--co);border-radius:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.skel{display:grid;gap:10px;padding:4px 0}.skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--zone) 25%,color-mix(in srgb,var(--co) 12%,var(--zone)) 50%,var(--zone) 75%);background-size:300% 100%;animation:shim 1.4s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-200% 0}}
+.stqa{margin-top:14px}.stq{margin:0 0 6px;font-weight:600;padding:8px 12px;border-radius:12px 12px 4px 12px;background:color-mix(in srgb,var(--co) 10%,var(--card));width:fit-content;max-width:90%;margin-left:auto}
+.stask{margin-top:16px}.stask .btn{flex:none}
+.stfoot{margin-top:14px;justify-content:space-between}
+.sthero .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--co)}.sthero h3{margin:6px 0 0;font-size:20px}.sthero p{margin:8px 0 0}
+.stfeat{list-style:none;padding:0!important;margin:12px 0 16px!important;display:grid;gap:6px;font-size:14px}.stfeat li::before{content:"✓";color:var(--co);font-weight:700;margin-right:8px}
+.lsns{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;counter-reset:none}
+.lsn{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s var(--e-out)}
+.lsn:hover{border-color:color-mix(in srgb,var(--co) 55%,var(--line))}.lsn:active{transform:scale(.985)}
+.lsn .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font:600 13px "JetBrains Mono",monospace}
+.lsn.done .no{background:var(--co);border-color:var(--co);color:#fff}.lsn.here{border-color:var(--co);box-shadow:var(--ring)}.lsn.here .no{border-color:var(--co);color:var(--co)}
+.lsn .lt{flex:1;display:grid;gap:2px}.lsn .lt b{font-weight:600;line-height:1.35}.lsn small{color:var(--mute);font-size:13px;line-height:1.4}
+.lsn .lc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--zone);color:var(--mute);line-height:1.5}.tag.ok{background:color-mix(in srgb,var(--co) 14%,var(--card));color:var(--co)}
+.lsn .lm{flex:none;display:grid;justify-items:end;gap:4px;font-size:12px;color:var(--mute);white-space:nowrap}.lsn .new{color:var(--heat);font-weight:700}
+.lnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lh{font-size:20px;margin:0}.lbody{margin-top:14px}
+.stsec{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px}.sth{margin:0 0 6px;font:600 15px "Space Grotesk",system-ui,sans-serif;color:var(--co)}
+.stsec.lab{border-color:color-mix(in srgb,var(--heat) 45%,var(--line));background:color-mix(in srgb,var(--heat) 5%,var(--card))}.stsec.lab .sth{color:var(--heat)}.stsec ol{padding-left:22px;margin:8px 0 0}
+.mcq{margin-top:12px}.mcq>p{margin:0;font-weight:600}.opts{display:grid;gap:6px;margin-top:8px}
+.opt{text-align:left;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background-color .2s,transform .3s var(--e-spring)}
+.opt:hover:not(:disabled){border-color:var(--co)}.opt:disabled{cursor:default}.mcq.answered .opt:not(.right):not(.wrong){opacity:.55}
+.opt.right{border-color:#2fbf71;background:color-mix(in srgb,#2fbf71 14%,var(--card))}.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.opt.pop{animation:okpop .5s var(--e-spring)}@keyframes okpop{40%{transform:scale(1.03)}}
+.mcq .why{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.lend{margin-top:18px}.lend .btn{flex:1}
+#stBody.enter>*{animation:rise .4s var(--e-out) backwards}#stBody.enter>:nth-child(2){animation-delay:.04s}#stBody.enter>:nth-child(3){animation-delay:.08s}#stBody.enter>:nth-child(n+4){animation-delay:.12s}
 .win .xp{text-shadow:0 8px 30px color-mix(in srgb,var(--co) 45%,transparent)}
 .win>*{animation:rise .5s var(--e-out) backwards}.win>:nth-child(2){animation-delay:.12s}.win>:nth-child(3){animation-delay:.2s}.win>:nth-child(n+4){animation-delay:.28s}
 .win>.xp{animation:pop .6s var(--e-spring)}
@@ -688,6 +746,7 @@ details.more summary,.link{border-radius:6px}
 
 <div class="ov" id="mapOv" role="dialog" aria-modal="true" aria-labelledby="mapH"><div class="sheet"><header><div><div class="msg mapk" id="mapK"></div><h2 id="mapH"></h2></div><button class="x" id="mapX" type="button" data-map="close" aria-label="Close">×</button></header><div id="mapBody"></div><div class="row mapnav"><button class="btn ghost" id="mapPrev" type="button" data-map="prev">‹ Previous</button><button class="btn ghost" id="mapNext" type="button" data-map="next">Next ›</button></div></div></div>
 <div class="ov" id="exOv" role="dialog" aria-modal="true" aria-labelledby="exH"><div class="sheet"><header><h2 id="exH">Oral exam</h2><span class="row" style="gap:12px"><span class="num msg" id="exT"></span><button class="x" type="button" data-ex="close" aria-label="Close">×</button></span></header><div id="exBody"></div></div></div>
+<div class="ov side" id="stOv" role="dialog" aria-modal="true" aria-labelledby="stH"><div class="sheet"><header><div><div class="msg mapk" id="stK"></div><h2 id="stH"></h2></div><button class="x" id="stX" type="button" data-st="close" aria-label="Close">×</button></header><div class="seg sttabs" id="stTabs" role="tablist" aria-label="Study mode"><button type="button" role="tab" data-stt="explain">Explain</button><button type="button" role="tab" data-stt="course">Course</button><button type="button" role="tab" data-stt="quiz">Quiz</button></div><div id="stBody" role="tabpanel" aria-labelledby="stH"></div></div></div>
 <div class="ov" id="logOv" role="dialog" aria-modal="true" aria-labelledby="logH"><div class="sheet">
  <div id="logBody"><header><h2 id="logH">Log a session</h2><button class="x" type="button" data-close aria-label="Close">×</button></header>
  <form class="qf" id="f" autocomplete="off">
@@ -755,7 +814,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.17.0';
+const APP_VERSION='3.18.0';
 const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
@@ -1206,51 +1265,224 @@ $('pmap').addEventListener('click',ev=>{const n=ev.target.closest('[data-node]')
  if(n){const id=n.dataset.node;openMapSheet({k:'ms',id,pi:PHASES.findIndex(p=>p.m.some(m=>m.id===id))})}else if(g)openMapSheet({k:'gate',pi:+g.dataset.gate})});
 $('mapOv').addEventListener('click',ev=>{const b=ev.target.closest('[data-map]');if(ev.target===$('mapOv')||b?.dataset.map==='close'){closeMapSheet();return}
  if(b){const N=mapNav(),i=N.findIndex(x=>x.k===mapSel.k&&(x.k==='gate'?x.pi===mapSel.pi:x.id===mapSel.id)),t=N[i+(b.dataset.map==='next'?1:-1)];if(t){mapSel=t;renderMapSheet();$('mapBody').closest('.sheet').scrollTop=0}}});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ovOn($('mapOv'))&&!['exOv','pfOv','wuOv','logOv'].some(i=>ovOn($(i))))closeMapSheet()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ovOn($('mapOv'))&&!['exOv','pfOv','wuOv','logOv','stOv'].some(i=>ovOn($(i))))closeMapSheet()});
 if('ResizeObserver' in window){let rw=0;new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w&&w!==rw){rw=w;if(pathView==='map')renderMap()}}).observe($('pmap'))}
 const onPath=(t,f)=>['phases','mapBody'].forEach(i=>$(i).addEventListener(t,f));
 /* Topic panel on every milestone: status (progress/roadmap.topics: learning | skip; done is the milestone tick),
    our own explanation (m.why), free resources (m.links) and Explain / Teach me / Quiz me. With no AI connected
    the three buttons show Lab Log's own notes built from the milestone's "can" lines. */
-let openT=new Set();const TP_OUT={},TP_BUSY=new Set();
-const TP_MODES=[['explain','Explain'],['teach','Teach me'],['quiz','Quiz me']];
-function topicHtml(m,ok,force){const st=ok?'done':topics[m.id]||'',o=TP_OUT[m.id],busy=TP_BUSY.has(m.id);
+let openT=new Set();
+const TP_MODES=[['explain','Explain'],['course','Teach me'],['quiz','Quiz me']];
+function topicHtml(m,ok,force){const st=ok?'done':topics[m.id]||'',c=courses[m.id],cp=c&&coursePct(c);
  const sb=(k,l)=>`<button type="button" class="tpb${st===k?' on':''}" data-tp="${m.id}:${k}" aria-pressed="${st===k}" ${canWrite?'':'disabled'}>${l}</button>`;
- const links=(m.links||[]).filter(([,u])=>/^https?:\/\//.test(u));
+ const links=(m.links||[]).filter(([,u])=>/^https?:\/\//.test(u)),nx=c&&nextLesson(c);
  return `<details class="topic" data-t="${m.id}" ${force||openT.has(m.id)?'open':''}><summary class="link">Learn this topic</summary>
  <div class="tpst" role="group" aria-label="Topic status">${sb('learning','Learning')}${sb('done','Done')}${sb('skip','Skip')}</div>
  ${m.why?`<p class="tpwhy">${esc(m.why)}</p>`:''}
- <div class="tpbox"><div class="k">Learn with ${ai?esc(AIN()):'Lab Log'}</div><div class="row" style="gap:8px">${TP_MODES.map(([k,l])=>`<button type="button" class="tpb${o?.mode===k?' on':''}" data-tpai="${m.id}:${k}" ${busy?'disabled':''}>${l}</button>`).join('')}</div>
- ${ai?'':`<p class="msg" style="font-size:13px;margin:6px 0 0">${esc(noAi())} Until then, these buttons show Lab Log's own notes.</p>`}
- <div class="tpout" aria-live="polite">${busy?'<p class="msg">Thinking…</p>':o?o.html:''}</div></div>
+ <div class="tpbox"><div class="k">Learn with ${ai?esc(AIN()):'Lab Log'}</div><div class="row" style="gap:8px">${TP_MODES.map(([k,l])=>`<button type="button" class="tpb${k==='course'&&c?' on':''}" data-tpai="${m.id}:${k}">${k==='course'&&c?(cp.d>=cp.n?'Course ✓':`Course · ${cp.d}/${cp.n}`):l}</button>`).join('')}</div>
+ ${c?`<div class="cbar" aria-hidden="true"><i style="width:${Math.round(cp.d/Math.max(1,cp.n)*100)}%"></i></div><p class="msg" style="font-size:13px;margin:6px 0 0">${nx?`Next: lesson ${c.lessons.indexOf(nx)+1}, ${esc(nx.t)}`:'Course complete. Keep it for review, or quiz yourself.'}</p>`
+  :ai?'':`<p class="msg" style="font-size:13px;margin:6px 0 0">${esc(noAi())} Until then, Lab Log gives you its own guided course and notes.</p>`}</div>
  ${links.length?`<div class="tpbox"><div class="k">Free resources</div><ul class="tpres">${links.map(([t,u,k])=>`<li><span class="kind">${esc(k||'Link')}</span><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`:''}
  </details>`}
-function tpLocal(m,mode){const cs=(m.can||[]).map(c=>c[1]),L=(m.links||[])[0];
- if(mode==='explain')return `<p>${esc(m.why||'')}</p>${cs.length?`<p class="msg" style="margin:8px 0 4px">You know it when you can:</p><ul>${cs.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}`;
- if(mode==='teach')return `<ol>${cs.map(c=>`<li>${esc(c)}. Practise it in your lab until you can do it without notes.</li>`).join('')}<li>Log each session and tick the line under "Done when you can".</li></ol>${L?`<p class="msg">Start with: <a href="${esc(L[1])}" target="_blank" rel="noopener">${esc(L[0])}</a></p>`:''}`;
- return `<p class="msg" style="margin:0 0 6px">Answer each one out loud, without notes. Open it when you're done to see the target.</p>${cs.map((c,i)=>`<details class="tpq"><summary>${i+1}. Without notes: ${esc(c.charAt(0).toLowerCase()+c.slice(1))}?</summary><p class="msg">Could you do it fully? If yes, tick it under "Done when you can". If not, that's your next session.</p></details>`).join('')}`}
-async function tpAsk(m,mode){const p=phaseOf(m.id),can=(m.can||[]).map(c=>'- '+c[1]).join('\n');
- const base=`You are a patient tutor for a self-taught beginner working toward a first cybersecurity job, with penetration testing as the long-term goal. Topic: "${m.label}" (phase "${p?.t||''}" of their own study path).\nWhat they must be able to do:\n${can}\nUse plain English and short sentences. Only teach legal practice in their own lab or on training platforms.`;
- if(mode==='explain'){const r=await ai.json(`${base}\nExplain the topic in 120 to 180 words: what it is, one everyday analogy, and why it matters in a junior security job. Reply as JSON: {"paras":["paragraph", "..."]}`,{modelTier:'quick',cache:false});
-  const ps=(Array.isArray(r?.paras)?r.paras:[r?.text]).filter(Boolean).map(String);if(!ps.length)throw aiFail('empty');return ps.map(t=>`<p>${esc(t)}</p>`).join('')}
- if(mode==='teach'){const r=await ai.json(`${base}\nWrite a short hands-on lesson of 4 or 5 steps that covers the list above, using free tools. Each step says what to do and what they should see. End with one exercise to try without help. Reply as JSON: {"steps":[{"t":"step title","d":"what to do"}],"exercise":"..."}`,{modelTier:'default',cache:false});
-  const st=(Array.isArray(r?.steps)?r.steps:[]).filter(x=>x&&x.t);if(!st.length)throw aiFail('empty');
-  return `<ol>${st.map(x=>`<li><b>${esc(x.t)}</b> ${esc(x.d||'')}</li>`).join('')}</ol>${r.exercise?`<p><b>Try it:</b> ${esc(r.exercise)}</p>`:''}`}
- const r=await ai.json(`${base}\nWrite 4 quiz questions that check the list above: at least 2 practical ("what command…", "what would you look for…"), each with a short model answer. Reply as JSON: {"qs":[{"q":"question","a":"model answer"}]}`,{modelTier:'quick',cache:false});
- const qs=(Array.isArray(r?.qs)?r.qs:[]).filter(x=>x&&x.q);if(!qs.length)throw aiFail('empty');
- return `<p class="msg" style="margin:0 0 6px">Answer out loud first, then open the answer.</p>${qs.map((x,i)=>`<details class="tpq"><summary>${i+1}. ${esc(x.q)}</summary><p>${esc(x.a||'')}</p></details>`).join('')}`}
-onPath('click',async ev=>{const b=ev.target.closest('[data-tp],[data-tpai]');if(!b)return;ev.preventDefault();
+onPath('click',ev=>{const b=ev.target.closest('[data-tp],[data-tpai]');if(!b)return;ev.preventDefault();
  if(b.dataset.tp){if(!db||!canWrite)return;const [id,k]=b.dataset.tp.split(':'),m=msById(id);if(!m)return;
   if(k==='done'){if(msDone(m)){toast('Already done. Untick it in the list to undo.');return}
    const cb=b.closest('.ms')?.querySelector('input[data-ms]');if(cb){cb.click();return}
    toast('This one ticks itself when the count is reached.');return}
   topics={...topics,[id]:topics[id]===k?'':k};if(!topics[id])delete topics[id];render();saveRoad();
   toast(topics[id]==='learning'?'Marked as learning. Today\'s step points here.':topics[id]==='skip'?(m.opt?'Skipped. It stays optional.':'Skipped for now. The phase still needs it.'):'Status cleared.');return}
- const [id,mode]=b.dataset.tpai.split(':'),m=msById(id);if(!m||TP_BUSY.has(id))return;
- if(!ai){TP_OUT[id]={mode,html:tpLocal(m,mode)};render();return}
- TP_BUSY.add(id);render();
- try{TP_OUT[id]={mode,html:await tpAsk(m,mode)}}catch(e){TP_OUT[id]={mode,html:`<p class="msg">${esc(aiErr(e))} Here are Lab Log's own notes instead.</p>`+tpLocal(m,mode)}}
- finally{TP_BUSY.delete(id);render()}});
+ const [id,mode]=b.dataset.tpai.split(':');if(msById(id))openStudy(id,mode,b)});
+
+/* ---------- Study panel (v3.18): Explain, Course and Quiz for one milestone ----------
+   A side panel on a wide screen (docked, the page stays usable), a drawer on a tablet, a full sheet on a phone.
+   Courses live in courses/{milestoneId}: {v, ms, kind:'ai'|'local', title, intro, lessons:[{id,t,goal,can:[key],mins}],
+   les:{[lessonId]:{md, quiz:[{q,opts,a,why}], lab:{t,steps,proof,mins}, ans:{[i]:choice}, done:date, at}}, cur, at}.
+   Lessons are written live (streamed) the first time they are opened and kept, so a course resumes on any device.
+   With no AI connected, the course is built from the milestone's "can" checks and resources. */
+let courses={};const ST={id:null,tab:'explain',lesson:null},EXP={},QZ={},GEN={},CS_Q={};
+const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,"")+"…":t};
+const stDock=()=>matchMedia('(min-width:1180px)').matches;
+const coursePct=c=>({d:(c.lessons||[]).filter(l=>c.les?.[l.id]?.done).length,n:(c.lessons||[]).length});
+const nextLesson=c=>(c.lessons||[]).find(l=>!c.les?.[l.id]?.done)||null;
+function aiText(prompt,onText,o={}){
+ if(typeof ai==='function')return ai(prompt,{...o,cache:false,onText:x=>onText(String(x?.text||''))}).then(r=>{const t=String(r?.text||'');if(!t.trim())throw aiFail('empty');return t});
+ if(ai?.stream)return ai.stream(prompt,onText,o);return Promise.reject(aiFail('empty'))}
+/* a small, safe Markdown subset: everything is escaped first; links only to https */
+function mdIn(t){return String(t).split(/(`[^`\n]+`)/).map((x,i)=>i%2?`<code>${esc(x.slice(1,-1))}</code>`
+ :esc(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')).join('')}
+function md(src){const L=String(src||'').replace(/\r/g,'').split('\n'),o=[];let i=0,list=null,para=[];
+ const endP=()=>{if(para.length){o.push('<p>'+mdIn(para.join(' '))+'</p>');para=[]}},endL=()=>{if(list){o.push(`</${list}>`);list=null}};
+ while(i<L.length){const l=L[i],f=l.match(/^\s*```\s*([\w+-]*)/);
+  if(f){endP();endL();const b=[];i++;while(i<L.length&&!/^\s*```/.test(L[i]))b.push(L[i++]);i++;
+   o.push(`<div class="code"><button type="button" class="cpy" data-cpy aria-label="Copy code">Copy</button><pre><code>${esc(b.join('\n'))}</code></pre></div>`);continue}
+  const h=l.match(/^#{1,4}\s+(.*)/);if(h){endP();endL();o.push(`<h4 class="mdh">${mdIn(h[1])}</h4>`);i++;continue}
+  const q=l.match(/^>\s?(.*)/);if(q){endP();endL();o.push(`<p class="tip">${mdIn(q[1])}</p>`);i++;continue}
+  const b=l.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.*)/);
+  if(b){endP();const k=b[1]?'ol':'ul';if(list!==k){endL();o.push(`<${k}>`);list=k}o.push(`<li>${mdIn(b[2])}</li>`);i++;continue}
+  if(!l.trim()){endP();endL();i++;continue}
+  endL();para.push(l.trim());i++}
+ endP();endL();return o.join('')}
+const lessonVis=t=>String(t).split(/\n?\s*={3}\s*CHECK\s*={3}/)[0].replace(/\n=+[A-Z\s]*=*\s*$/,'');
+/* live text: keep the newest stream in GEN and paint it at most once a frame */
+function live(key,t){GEN[key]=t;if(live.q)return;live.q=requestAnimationFrame(()=>{live.q=0;
+ for(const el of $$('#stBody [data-live]')){const g=GEN[el.dataset.live];if(g!=null)el.innerHTML=md(el.dataset.cut?lessonVis(g):g)+'<span class="caret" aria-hidden="true"></span>'}})}
+const skel=n=>`<div class="skel" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="width:${[92,78,85,60,88,70][i%6]}%"></i>`).join('')}</div>`;
+const tutor=m=>{const p=phaseOf(m.id);return `You are a patient, practical tutor for a self-taught learner. Right now they are working through the Hack The Box Academy Penetration Tester path toward the CPTS exam, and they keep a study tracker. Topic: "${m.label}" (phase "${p?.t||''}" of their path).\nWhat they must be able to do for this milestone:\n${(m.can||[]).map(c=>'- ['+c[0]+'] '+c[1]).join('\n')}\nUse plain English and short sentences. Only teach legal practice in their own lab or on training platforms such as HTB Academy, Hack The Box, TryHackMe or PortSwigger labs.`};
+
+/* panel open / close */
+function openStudy(id,tab,from){const ov=$('stOv'),was=ovOn(ov);if(!was)ov._from=from||document.activeElement;
+ if(ST.id!==id)ST.lesson=null;ST.id=id;ST.tab=tab||'explain';
+ if(ST.tab==='course'&&courses[id]&&!ST.lesson){const c=courses[id],n=c.les?.[c.cur]&&!c.les[c.cur].done?c.lessons.find(l=>l.id===c.cur):null;ST.lesson=(n||nextLesson(c))?.id||null}
+ ov.setAttribute('aria-modal',String(!stDock()));if(!was){ovShow(ov);document.documentElement.classList.toggle('stdock',stDock())}
+ stRender(true);if(!was)setTimeout(()=>$('stX').focus({preventScroll:true}),40)}
+function closeStudy(){const ov=$('stOv');ovHide(ov);document.documentElement.classList.remove('stdock');const f=ov._from;if(f&&document.contains(f))f.focus({preventScroll:true})}
+matchMedia('(min-width:1180px)').addEventListener?.('change',()=>{const ov=$('stOv');if(ovOn(ov)){ov.setAttribute('aria-modal',String(!stDock()));document.documentElement.classList.toggle('stdock',stDock())}});
+
+function stRender(top){const m=msById(ST.id);if(!m)return;const p=phaseOf(m.id),pi=PHASES.indexOf(p);
+ $('stK').textContent=`Zone ${pi+1} · ${p?.t||''}${m.opt?' · Side quest':''}`;$('stH').textContent=m.label;
+ $$('#stTabs [data-stt]').forEach(b=>{const on=b.dataset.stt===ST.tab;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on)});
+ const bd=$('stBody');bd.innerHTML=ST.tab==='explain'?stExplain(m):ST.tab==='quiz'?stQuiz(m):stCourse(m);
+ if(top){bd.scrollTop=0;if(!calm()){bd.classList.remove('enter');void bd.offsetWidth;bd.classList.add('enter');clearTimeout(bd._e);bd._e=setTimeout(()=>bd.classList.remove('enter'),700)}}
+ if(ai&&ST.tab==='explain'&&!EXP[m.id])runExplain(m);
+ if(ai&&ST.tab==='quiz'&&!QZ[m.id])runQuiz(m);
+ if(ST.tab==='course'&&ST.lesson){const c=courses[m.id],L=c?.lessons.find(l=>l.id===ST.lesson);if(L&&c.kind==='ai'&&ai&&!c.les?.[L.id]?.md&&!GEN['l:'+m.id+':'+L.id+':busy'])runLesson(m,L)}}
+const stFresh=()=>{if(ovOn($('stOv')))stRender()};
+
+/* ---- Explain ---- */
+function stExplain(m){const x=EXP[m.id],cs=(m.can||[]).map(c=>c[1]);
+ if(!ai)return `<div class="stcard">${m.why?`<p>${esc(m.why)}</p>`:''}${cs.length?`<h4 class="mdh">You know it when you can</h4><ul>${cs.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div><p class="msg stnote">${esc(noAi())} Then ${'this tab explains the topic in plain English and answers your follow-up questions.'}</p>`;
+ const qa=(x?.qa||[]).map((q,i)=>`<div class="stqa"><p class="stq">${esc(q.q)}</p><div class="stmd" ${q.busy?`data-live="x:${m.id}:${i}"`:''}>${q.busy?md(GEN['x:'+m.id+':'+i]||'')+'<span class="caret"></span>':q.err?`<p class="msg">${esc(q.err)}</p>`:md(q.md)}</div></div>`).join('');
+ const busy=x?.busy||(x?.qa||[]).some(q=>q.busy);
+ return `<div class="stmd stcard" ${x?.busy?`data-live="x:${m.id}"`:''}>${!x||x.busy&&!GEN['x:'+m.id]?skel(6):x.busy?md(GEN['x:'+m.id])+'<span class="caret"></span>':x.err?`<p class="msg">${esc(x.err)}</p>`:md(x.md)}</div>${qa}
+ <form class="stask" data-st-ask><label for="stAskIn">Ask about this topic</label><div class="row" style="flex-wrap:nowrap"><input id="stAskIn" maxlength="300" placeholder="For example: when would I use this on an HTB box?" autocomplete="off" ${busy?'disabled':''}><button class="btn" type="submit" ${busy?'disabled':''}>Ask</button></div></form>
+ <div class="row stfoot"><button type="button" class="link" data-st="re-explain" ${busy?'disabled':''}>Explain it another way</button><button type="button" class="link" data-st="to-course">Go to the course ›</button></div>`}
+async function runExplain(m,another){const k='x:'+m.id,prev=EXP[m.id]?.md;EXP[m.id]={busy:true,qa:EXP[m.id]?.qa||[]};GEN[k]='';stFresh();
+ try{const t=await aiText(`${tutor(m)}\nExplain this topic in 180 to 260 words${another&&prev?', in a different way from the explanation below (a new analogy, a different angle)':''}. Cover: what it is, one everyday analogy, how it shows up on an HTB box or in a real pentest, and why it matters for the CPTS exam. Use Markdown: short paragraphs, at most one short bullet list, and a fenced code block only if one command really helps. No title.${another&&prev?'\nEarlier explanation:\n'+prev.slice(0,1500):''}`,t=>live(k,t),{modelTier:'quick'});
+  EXP[m.id]={...EXP[m.id],busy:false,md:t}}
+ catch(e){EXP[m.id]={...EXP[m.id],busy:false,err:aiErr(e)}}
+ delete GEN[k];if(ST.id===m.id&&ST.tab==='explain')stRender()}
+async function askFollow(m,q){const x=EXP[m.id]||(EXP[m.id]={qa:[]}),i=x.qa.length,k='x:'+m.id+':'+i;x.qa.push({q,busy:true});GEN[k]='';stRender();
+ const el=$('stBody').querySelector(`[data-live="${k}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});
+ const ctx=x.qa.slice(0,i).filter(a=>a.md).slice(-3).map(a=>`Q: ${a.q}\nA: ${a.md.slice(0,600)}`).join('\n');
+ try{x.qa[i]={q,md:await aiText(`${tutor(m)}\n${x.md?'You already explained the topic:\n'+x.md.slice(0,1200)+'\n':''}${ctx?'Earlier questions:\n'+ctx+'\n':''}Now answer the learner's question in under 200 words, in Markdown, with a command in a fenced code block if it helps. If the question is off topic or asks for help attacking systems they don't own, say so briefly and steer back.\nQuestion: ${q}`,t=>live(k,t),{modelTier:'quick'})}}
+ catch(e){x.qa[i]={q,err:aiErr(e)}}
+ delete GEN[k];if(ST.id===m.id&&ST.tab==='explain')stRender()}
+
+/* ---- Quiz ---- */
+function stQuiz(m){const z=QZ[m.id];
+ if(!ai)return tpLocalQuiz(m)+`<p class="msg stnote">${esc(noAi())} Then this tab writes new questions with model answers each time.</p>`;
+ if(!z||z.busy)return `<p class="msg">${AIN()} is writing questions from your "Done when you can" list…</p>${skel(5)}`;
+ if(z.err)return `<p class="msg">${esc(z.err)} Here are Lab Log's own questions instead.</p>`+tpLocalQuiz(m)+`<div class="row stfoot"><button class="btn ghost" type="button" data-st="re-quiz">Try again</button></div>`;
+ return `<p class="msg" style="margin:0 0 6px">Answer out loud first, then open the answer.</p>${z.qs.map((x,i)=>`<details class="tpq"><summary>${i+1}. ${esc(x.q)}</summary><div class="stmd">${md(x.a||'')}</div></details>`).join('')}
+ <div class="row stfoot"><button class="btn ghost" type="button" data-st="re-quiz">New questions</button></div>`}
+function tpLocalQuiz(m){const cs=(m.can||[]).map(c=>c[1]);
+ return `<p class="msg" style="margin:0 0 6px">Answer each one out loud, without notes. Open it when you're done to see the target.</p>${cs.map((c,i)=>`<details class="tpq"><summary>${i+1}. Without notes: ${esc(c.charAt(0).toLowerCase()+c.slice(1))}?</summary><p class="msg">Could you do it fully? If yes, tick it under "Done when you can". If not, that's your next session.</p></details>`).join('')}`}
+async function runQuiz(m){QZ[m.id]={busy:true};stFresh();
+ try{const r=await ai.json(`${tutor(m)}\nWrite 5 quiz questions that check the list above: at least 3 practical ones ("what command…", "what would you look for…", "you see this output, what next…"), each with a short model answer (Markdown allowed, commands in backticks). Reply as JSON: {"qs":[{"q":"question","a":"model answer"}]}`,{modelTier:'quick',cache:false});
+  const qs=(Array.isArray(r?.qs)?r.qs:[]).filter(x=>x&&x.q).map(x=>({q:String(x.q),a:String(x.a||'')}));if(!qs.length)throw aiFail('empty');QZ[m.id]={qs}}
+ catch(e){QZ[m.id]={err:aiErr(e)}}
+ if(ST.id===m.id&&ST.tab==='quiz')stRender()}
+
+/* ---- Course ---- */
+function localCourse(m){const cs=m.can||[],res=[...(m.res||[]),...(m.links||[]).filter(([,u])=>/^https:\/\//.test(u)).map(([t,u])=>`[${t}](${u})`)];
+ const lessons=cs.map(([k,t],i)=>({id:'c-'+k,t:clip(t,56),goal:t.length>56?t:'',can:[k],mins:m.h?Math.max(20,Math.round(m.h*60/Math.max(1,cs.length)/15)*15):30}));
+ const les={};for(const L of lessons){const t=L.goal;
+  les[L.id]={md:`## What you're aiming for\n${t}.\n## How to learn it\n1. Read or watch the part of one resource below that covers this. Stop when you can say what it does.\n2. Do it in your lab with your notes open. Write down each command and what it showed.\n3. Close your notes and do it again from memory. Time yourself.\n4. Explain it out loud in two sentences, as if to a teammate.\n${res.length?'## Resources\n'+res.slice(0,5).map(r=>'- '+r).join('\n'):''}`,
+   lab:{t:'Do it in your lab',steps:[t+'.','Do it once with notes, then once without.','Write one "learned" note when you log the session.'],proof:'A screenshot or the commands you ran, saved in your notes.',mins:L.mins},quiz:[]}}
+ return {v:1,ms:m.id,kind:'local',title:m.label,intro:m.why||'',lessons,les,cur:lessons[0]?.id||'',at:new Date().toISOString()}}
+function saveCourse(id){if(!db||!canWrite)return;const snap=JSON.parse(JSON.stringify(courses[id]||null));
+ CS_Q[id]=(CS_Q[id]||Promise.resolve()).then(()=>snap?db.doc('courses/'+id).set(snap):db.doc('courses/'+id).delete()).catch(e=>toast(e?.code==='quota_exceeded'?'Browser storage is full. Your course was not saved.':'Could not save your course. Try again.'))}
+function stCourse(m){const c=courses[m.id];
+ if(GEN['o:'+m.id])return `<p class="msg">${AIN()} is planning your course around the ${plural((m.can||[]).length,'check')} in "Done when you can"…</p>${skel(6)}`;
+ if(!c){const n=(m.can||[]).length,err=GEN['oe:'+m.id];
+  return `<div class="stcard sthero"><div class="k">Your course</div><h3>${ai?'A short course, written for you':'A guided course from your checklist'}</h3>
+  <p>${ai?`${esc(AIN())} plans a few short lessons around the ${plural(n,'check')} you need for this milestone. Each lesson is written live when you open it, with commands and examples, then a quick check and a lab task to practise for real.`:`One lesson for each of the ${plural(n,'check')} in "Done when you can": what to aim for, how to learn it, and a lab task. Connect an AI later and the lessons are written out in full.`}</p>
+  <ul class="stfeat"><li>Tied to your "Done when you can" checks</li><li>Hands-on lab task in every lesson</li><li>Your place is saved${localMode?' in this browser':' to your account'}</li></ul>
+  ${err?`<p class="msg" style="color:var(--red)">${esc(err)}</p>`:''}<div class="row"><button class="btn" type="button" data-st="build" ${canWrite?'':'disabled'}>${ai?'Build my course':'Start the course'}</button></div></div>
+  ${ai?'':`<p class="msg stnote">${esc(noAi())}</p>`}`}
+ return ST.lesson&&c.lessons.some(l=>l.id===ST.lesson)?stLesson(m,c,c.lessons.find(l=>l.id===ST.lesson)):stOutline(m,c)}
+function canTxt(m,k){return (m.can||[]).find(c=>c[0]===k)?.[1]||''}
+function stOutline(m,c){const cp=coursePct(c),nx=nextLesson(c),all=cp.d>=cp.n;
+ return `<div class="stcard sthero"><div class="k">${c.kind==='ai'?'Course by '+esc(AIN()):'Guided course'} · ${plural(cp.n,'lesson')}</div><h3>${esc(c.title||m.label)}</h3>${c.intro?`<p>${esc(c.intro)}</p>`:''}
+ <div class="cbar big" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="${cp.n}" aria-valuenow="${cp.d}"><i style="width:${Math.round(cp.d/Math.max(1,cp.n)*100)}%"></i></div><p class="msg" style="margin:6px 0 12px">${all?'Every lesson done. Now prove it in your lab and tick the checks on the Path.':cp.d+' of '+cp.n+' lessons done'}</p>
+ ${nx?`<button class="btn big" type="button" data-les="${esc(nx.id)}">${cp.d?'Continue':'Start'}: lesson ${c.lessons.indexOf(nx)+1}</button>`:''}</div>
+ <ol class="lsns">${c.lessons.map((L,i)=>{const s=c.les?.[L.id],d=!!s?.done,here=nx&&nx.id===L.id;return `<li><button type="button" class="lsn${d?' done':''}${here?' here':''}" data-les="${esc(L.id)}"><span class="no" aria-hidden="true">${d?'✓':i+1}</span><span class="lt"><b>${esc(L.t)}</b><small>${esc(L.goal||'')}</small><span class="lc">${(L.can||[]).map(k=>`<span class="tag${ckOk(ckId(m,k))?' ok':''}">${esc(clip(canTxt(m,k),40))}</span>`).join('')}</span></span><span class="lm">${s?.md?'':c.kind==='ai'?'<span class="new">New</span>':''}${+L.mins?L.mins+' min':''}</span></button></li>`}).join('')}</ol>
+ <div class="row stfoot">${c.kind==='local'&&ai?`<button type="button" class="link" data-st="rebuild">Write the full course with ${esc(AIN())}</button>`:''}<button type="button" class="link del" data-st="reset">${GEN['rs:'+m.id]?'Tap again to delete this course':'Start over'}</button></div>`}
+function stLesson(m,c,L){const i=c.lessons.indexOf(L),s=c.les?.[L.id]||{},k='l:'+m.id+':'+L.id,busy=GEN[k+':busy'],nxt=c.lessons[i+1];
+ const body=busy?`<div class="stmd" data-live="${k}" data-cut="1">${GEN[k]?md(lessonVis(GEN[k]))+'<span class="caret"></span>':skel(7)}</div>`
+  :s.md?`<div class="stmd">${md(s.md)}</div>`:s.err?`<p class="msg">${esc(s.err)}</p><div class="row"><button class="btn ghost" type="button" data-st="relesson">Try again</button></div>`
+  :ai?skel(7):`<p class="msg">${esc(noAi())}</p>`;
+ const quiz=(s.quiz||[]).length?`<section class="stsec"><h4 class="sth">Check yourself</h4>${s.quiz.map((q,qi)=>{const a=s.ans?.[qi];return `<div class="mcq${a!=null?' answered':''}"><p>${qi+1}. ${mdIn(q.q)}</p><div class="opts">${q.opts.map((o,oi)=>`<button type="button" class="opt${a!=null&&oi===q.a?' right':''}${a===oi&&oi!==q.a?' wrong':''}" data-mcq="${qi}:${oi}" ${a!=null?'disabled':''}>${mdIn(o)}</button>`).join('')}</div>${a!=null?`<p class="why">${a===q.a?'<b>Right.</b> ':'<b>Not quite.</b> '}${mdIn(q.why||'')}</p>`:''}</div>`}).join('')}</section>`:'';
+ const lab=s.lab?`<section class="stsec lab"><h4 class="sth">Lab task${+s.lab.mins?` · about ${+s.lab.mins} min`:''}</h4><p><b>${mdIn(s.lab.t||'')}</b></p><ol>${(s.lab.steps||[]).map(x=>`<li>${mdIn(x)}</li>`).join('')}</ol>${s.lab.proof?`<p class="msg"><b>Proof to keep:</b> ${mdIn(s.lab.proof)}</p>`:''}
+  ${(L.can||[]).length?`<p class="msg" style="margin:12px 0 0">When you can do it without notes, tick it on the Path:</p>${L.can.map(kk=>{const id=ckId(m,kk),f=ckFrom(id);return `<label class="ck"><input type="checkbox" data-stck="${esc(id)}" ${ckOk(id)?'checked':''} ${f||!canWrite?'disabled':''}><span>${esc(canTxt(m,kk))}${f?`<small>Practiced in a session on ${esc(f.date)}</small>`:''}</span></label>`}).join('')}`:''}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" type="button" data-st="log">Log this as a session</button></div></section>`:'';
+ const ready=!busy&&(s.md||c.kind==='local');
+ return `<div class="lnav"><button type="button" class="link" data-st="outline">‹ All lessons</button><span class="msg">Lesson ${i+1} of ${c.lessons.length}</span></div>
+ <h3 class="lh">${esc(L.t)}</h3>${L.goal?`<p class="msg" style="margin:4px 0 0">${esc(L.goal)}</p>`:''}
+ <div class="stcard lbody">${body}</div>${busy?'':quiz+lab}
+ ${ready?`<div class="row lend"><button type="button" class="btn${s.done?' ghost':''}" data-st="done">${s.done?'✓ Done · undo':'Mark lesson done'}</button>${nxt?`<button type="button" class="btn ghost" data-les="${esc(nxt.id)}">Next lesson ›</button>`:''}</div>
+ ${c.kind==='ai'&&ai?`<div class="row stfoot"><button type="button" class="link" data-st="relesson">Rewrite this lesson</button></div>`:''}`:''}`}
+async function buildCourse(m){const id=m.id;
+ if(!ai){courses={...courses,[id]:localCourse(m)};saveCourse(id);ST.lesson=null;stRender(true);render();return}
+ GEN['o:'+id]=1;delete GEN['oe:'+id];stRender(true);
+ try{const keys=(m.can||[]).map(c=>c[0]);
+  const r=await ai.json(`${tutor(m)}\nPlan a short course for this milestone: 4 to 7 lessons, from the basics to hands-on use. Every check key in the list above must be covered by at least one lesson, and each lesson should cover one to three of them. The last lesson is a small capstone lab that puts the checks together. Give each lesson a short title (under 60 characters), a one-sentence goal, the check keys it covers, and the minutes it takes including its lab task (15 to 60). Also give the course a short title and a two-sentence intro that says how it gets them closer to the CPTS exam.\nReply as JSON: {"title":"...","intro":"...","lessons":[{"t":"title","goal":"goal","can":["key"],"mins":30}]}`,{modelTier:'default',cache:false});
+  const ls=(Array.isArray(r?.lessons)?r.lessons:[]).filter(x=>x&&x.t).slice(0,8).map((x,i)=>({id:'l'+(i+1),t:String(x.t).slice(0,90),goal:String(x.goal||'').slice(0,240),can:(Array.isArray(x.can)?x.can:[]).map(String).filter(k=>keys.includes(k)),mins:Math.min(120,Math.max(5,+x.mins||30))}));
+  if(ls.length<2)throw aiFail('empty');
+  const miss=keys.filter(k=>!ls.some(l=>l.can.includes(k)));if(miss.length)ls[ls.length-1].can=[...new Set([...ls[ls.length-1].can,...miss])];
+  courses={...courses,[id]:{v:1,ms:id,kind:'ai',title:String(r.title||m.label).slice(0,120),intro:String(r.intro||'').slice(0,400),lessons:ls,les:{},cur:ls[0].id,at:new Date().toISOString()}};
+  saveCourse(id);ST.lesson=null}
+ catch(e){GEN['oe:'+id]=aiErr(e)}
+ delete GEN['o:'+id];if(ST.id===id&&ST.tab==='course')stRender(true);render()}
+function lessonPrompt(m,c,L){const i=c.lessons.indexOf(L);
+ return `${tutor(m)}\nThey are taking a short course on this milestone, "${c.title}". The lessons:\n${c.lessons.map((x,j)=>`${j+1}. ${x.t}${j===i?'  <- this one':''}`).join('\n')}\nWrite lesson ${i+1}: "${L.t}". Goal: ${L.goal}\nIt must teach these checks: ${L.can.map(k=>'"'+canTxt(m,k)+'"').join('; ')||'the goal above'}.
+Write 400 to 700 words of Markdown with these sections, using "## " headings:
+## The idea  (what it is and why it matters, with one concrete example)
+## How it works  (the real commands or steps in fenced code blocks, each followed by what the output means)
+## Walkthrough  (a short guided example they can follow in their own lab or an HTB Academy target, step by step)
+## Watch out  (two or three common mistakes or gotchas, including what trips people up on the CPTS exam)
+Don't repeat earlier lessons in depth. No title line, no intro sentence before the first heading.
+Then write a line with exactly ===CHECK=== and after it one JSON object only:
+{"quiz":[{"q":"question","opts":["a","b","c","d"],"a":0,"why":"one sentence on why the answer is right"}],"lab":{"t":"lab task title","steps":["step"],"proof":"what to save as proof","mins":20}}
+The quiz has 3 multiple-choice questions that check understanding, not trivia, with the right option in a random position. The lab task is hands-on, 3 to 6 steps, done in their own lab or on a training platform, and proves the checks above.`}
+function parseCheck(t){const j=aiJson(t),quiz=(Array.isArray(j?.quiz)?j.quiz:[]).filter(q=>q&&q.q&&Array.isArray(q.opts)&&q.opts.length>=2&&q.opts.length<=6&&Number.isInteger(+q.a)&&+q.a>=0&&+q.a<q.opts.length).slice(0,4).map(q=>({q:String(q.q),opts:q.opts.map(String),a:+q.a,why:String(q.why||'')}));
+ const l=j?.lab,lab=l&&l.t?{t:String(l.t),steps:(Array.isArray(l.steps)?l.steps:[]).map(String).slice(0,8),proof:String(l.proof||''),mins:Math.min(180,Math.max(5,+l.mins||20))}:null;return {quiz,lab}}
+async function runLesson(m,L){const c=courses[m.id],k='l:'+m.id+':'+L.id;if(!c||GEN[k+':busy'])return;GEN[k+':busy']=1;GEN[k]='';
+ const prev=c.les?.[L.id]||{};c.les={...(c.les||{}),[L.id]:{...prev,err:''}};c.cur=L.id;if(ST.id===m.id)stRender();
+ try{const t=await aiText(lessonPrompt(m,c,L),x=>live(k,x),{modelTier:'default'});
+  const parts=t.split(/\n?\s*={3}\s*CHECK\s*={3}/),body=parts[0].trim().slice(0,14000);if(body.length<80)throw aiFail('empty');
+  let ck={quiz:[],lab:null};try{ck=parseCheck(parts[1]||'')}catch(e){}
+  if(!ck.lab||!ck.quiz.length)try{ck=parseCheck(JSON.stringify(await ai.json(`${tutor(m)}\nHere is a lesson they just read:\n${body.slice(0,5000)}\nWrite its check. Reply as JSON: {"quiz":[{"q":"question","opts":["a","b","c","d"],"a":0,"why":"one sentence"}],"lab":{"t":"lab task title","steps":["step"],"proof":"what to save as proof","mins":20}} with 3 multiple-choice questions and a hands-on lab task of 3 to 6 steps that proves: ${L.can.map(x=>canTxt(m,x)).join('; ')}.`,{modelTier:'quick',cache:false})))}catch(e){}
+  const cc=courses[m.id];if(cc){cc.les={...(cc.les||{}),[L.id]:{md:body,quiz:ck.quiz,lab:ck.lab,ans:{},done:prev.done||'',at:new Date().toISOString()}};saveCourse(m.id)}}
+ catch(e){const cc=courses[m.id];if(cc)cc.les={...(cc.les||{}),[L.id]:{...prev,err:aiErr(e)}}}
+ delete GEN[k];delete GEN[k+':busy'];if(ST.id===m.id&&ST.tab==='course')stRender();render()}
+
+/* panel events */
+$('stOv').addEventListener('click',ev=>{const ov=$('stOv');if(ev.target===ov){closeStudy();return}
+ const m=msById(ST.id);if(!m)return;const t=ev.target;
+ const cp=t.closest('[data-cpy]');if(cp){const code=cp.parentElement.querySelector('code')?.textContent||'';navigator.clipboard?.writeText(code).then(()=>{cp.textContent='Copied';setTimeout(()=>{cp.textContent='Copy'},1600)},()=>{cp.textContent='Blocked'});return}
+ const tb=t.closest('[data-stt]');if(tb){ST.tab=tb.dataset.stt;if(ST.tab==='course'&&courses[m.id]&&!ST.lesson){}stRender(true);return}
+ const ls=t.closest('[data-les]');if(ls){ST.lesson=ls.dataset.les;const c=courses[m.id];if(c){c.cur=ST.lesson;saveCourse(m.id)}stRender(true);return}
+ const q=t.closest('[data-mcq]');if(q){const c=courses[m.id],s=c?.les?.[ST.lesson];if(!s)return;const [qi,oi]=q.dataset.mcq.split(':').map(Number);if(s.ans?.[qi]!=null)return;
+  s.ans={...(s.ans||{}),[qi]:oi};saveCourse(m.id);stRender();if(oi===s.quiz[qi].a&&!calm()){const r=$('stBody').querySelectorAll('.mcq')[qi]?.querySelector('.opt.right');if(r)r.classList.add('pop')}return}
+ const b=t.closest('[data-st]');if(!b)return;const a=b.dataset.st,c=courses[m.id];
+ if(a==='close')closeStudy();
+ else if(a==='re-explain'){if(ai)runExplain(m,true)}
+ else if(a==='to-course'){ST.tab='course';openStudy(m.id,'course')}
+ else if(a==='re-quiz'){if(ai)runQuiz(m)}
+ else if(a==='build'){if(canWrite)buildCourse(m)}
+ else if(a==='rebuild'){delete courses[m.id];courses={...courses};buildCourse(m)}
+ else if(a==='reset'){if(!GEN['rs:'+m.id]){GEN['rs:'+m.id]=1;stRender();setTimeout(()=>{delete GEN['rs:'+m.id];stFresh()},4000);return}
+  delete GEN['rs:'+m.id];const n={...courses};delete n[m.id];courses=n;saveCourse(m.id);ST.lesson=null;stRender(true);render();toast('Course deleted.')}
+ else if(a==='outline'){ST.lesson=null;stRender(true)}
+ else if(a==='relesson'){const L=c?.lessons.find(l=>l.id===ST.lesson);if(L&&ai)runLesson(m,L)}
+ else if(a==='done'&&c){const s=c.les?.[ST.lesson]||(c.les[ST.lesson]={});const was=!!s.done;s.done=was?'':ymd(new Date());const nx=nextLesson(c);if(!was&&nx)c.cur=nx.id;saveCourse(m.id);
+  const cp=coursePct(c);if(!was){toast(cp.d>=cp.n?'Course complete! Now prove it in your lab.':`Lesson done. ${cp.d} of ${cp.n}.`);if(cp.d>=cp.n)burst(b)}stRender();render()}
+ else if(a==='log'){const L=c?.lessons.find(l=>l.id===ST.lesson);openLog();pickMs(m.id);$('fTitle').value=('Course: '+(L?.t||m.label)).slice(0,120);
+  if(L)L.can.forEach(k=>logDid.add(ckId(m,k)));logStep();logDirty=false}});
+$('stOv').addEventListener('change',ev=>{const id=ev.target.dataset?.stck;if(!id||!db||!canWrite)return;checks={...checks,[id]:ev.target.checked?ymd(new Date()):false};saveRoad();render()});
+$('stOv').addEventListener('submit',ev=>{ev.preventDefault();const m=msById(ST.id),inp=$('stAskIn'),q=inp?.value.trim();if(!m||!q||!ai)return;askFollow(m,q.slice(0,300))});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ovOn($('stOv'))&&!['exOv','pfOv','wuOv','logOv'].some(i=>ovOn($(i)))){ev.stopImmediatePropagation();closeStudy()}},true);
 $('cvCopy').addEventListener('click',()=>{const lines=SKILL_GROUPS.map(([g,ids])=>{const l=ids.filter(skProven).map(i=>SKILLS.find(k=>k[0]===i)?.[1]).filter(Boolean);return l.length?g+': '+l.join('; '):''}).filter(Boolean);
  const ta=$('cvTxt');if(!lines.length){ta.classList.add('hide');$('cvMsg').textContent='No proven skills yet. Tick a skill and attach proof first.';return}
  const t=lines.join('\n');ta.value=t;ta.classList.remove('hide');copy(t,$('cvMsg'))});
@@ -1369,7 +1601,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest('[data-open]')){ev.p
  if(ev.target.closest('[data-close]'))closeLog();else if(ev.target===$('logOv'))softCloseLog();
  if(ev.target.closest('[data-install]'))doInstall()});
 const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
-document.addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const ov=[...$$('.ov.on:not(.out)')].pop();if(!ov)return;
+document.addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const ov=[...$$('.ov.on:not(.out)')].filter(o=>!(o.id==='stOv'&&stDock())).pop();if(!ov)return;
  const f=[...ov.querySelectorAll(FOCUSABLE)].filter(el=>el.offsetParent!==null||el===document.activeElement);if(!f.length){ev.preventDefault();return}
  const a=f[0],z=f[f.length-1],cur=document.activeElement;
  if(!ov.contains(cur)){ev.preventDefault();(ev.shiftKey?z:a).focus()}else if(ev.shiftKey&&cur===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&cur===z){ev.preventDefault();a.focus()}});
@@ -2016,14 +2248,36 @@ function aiJson(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replac
 function byoAI(c){const base=c.base.replace(/\/+$/,''),anth=c.prov==='anthropic';
  const SYS='Reply with one valid JSON object only. No prose before or after it, no markdown, no code fences.';
  const hdr=()=>anth?{'x-api-key':c.key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'}:c.key?{authorization:'Bearer '+c.key}:{};
- async function call(path,init){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),120000);let r;
+ async function raw(path,init,ac){ac=ac||new AbortController();const t=setTimeout(()=>ac.abort(),120000);let r;
   try{r=await fetch(base+path,{...init,headers:{...hdr(),...(init.headers||{})},signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'})}
   catch(e){throw aiFail(e?.name==='AbortError'?'timeout':'network')}finally{clearTimeout(t)}
-  if(r.ok)return r.json();let m='';try{const j=await r.json();m=j?.error?.message||j?.message||(typeof j?.error==='string'?j.error:'')}catch(e){}
+  if(r.ok)return r;let m='';try{const j=await r.json();m=j?.error?.message||j?.message||(typeof j?.error==='string'?j.error:'')}catch(e){}
   const st=r.status;throw aiFail(st===401||st===403?'auth':st===429?'rate_limited':st===402?'billing':st===404?'not_found':'http',m||'HTTP '+st,st)}
+ const call=async(path,init)=>(await raw(path,init)).json();
+ /* streamed text (v3.18): server-sent events from /messages or /chat/completions. A stream that stalls for 60 s is
+    dropped; a server that can't stream gets one plain request instead. */
+ async function sse(path,body,pick,onText){const ac=new AbortController();
+  const r=await raw(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)},ac);
+  if(!r.body||!/event-stream/.test(r.headers.get('content-type')||''))return null;
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='',idle;
+  const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>ac.abort(),60000)};arm();
+  try{for(;;){const {done,value}=await rd.read();if(done)break;arm();buf+=dec.decode(value,{stream:true});
+   let i;while((i=buf.indexOf('\n'))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!ln.startsWith('data:'))continue;
+    const d=ln.slice(5).trim();if(!d||d==='[DONE]')continue;let j;try{j=JSON.parse(d)}catch(e){continue}
+    if(j?.type==='error'||j?.error)throw aiFail('http',j.error?.message||'stream error');
+    const piece=pick(j);if(piece){out+=piece;onText(out)}}}}
+  catch(e){if(e?.code)throw e;throw aiFail(e?.name==='AbortError'?'timeout':'network')}finally{clearTimeout(idle)}
+  return out}
+ const TXT='Follow the format the user asks for exactly. Use Markdown only where asked.';
+ async function stream(prompt,onText,o={}){let t=null;
+  try{t=anth?await sse('/messages',{model:c.model,max_tokens:8000,system:TXT,stream:true,messages:[{role:'user',content:prompt}]},j=>j?.type==='content_block_delta'&&j.delta?.type==='text_delta'?j.delta.text:'',onText)
+   :await sse('/chat/completions',{model:c.model,stream:true,messages:[{role:'system',content:TXT},{role:'user',content:prompt}]},j=>j?.choices?.[0]?.delta?.content||'',onText)}
+  catch(e){if(e.code!=='http'||e.status!==400)throw e}
+  if(t===null){t=anth?await claude(prompt,o,TXT):await chat(prompt,TXT);onText(t)}
+  if(!String(t).trim())throw aiFail('empty');return t}
  const post=(path,body)=>call(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
- async function claude(prompt,o){
-  const plain={model:c.model,max_tokens:16000,system:SYS,messages:[{role:'user',content:prompt}]};
+ async function claude(prompt,o,sys=SYS){
+  const plain={model:c.model,max_tokens:16000,system:sys,messages:[{role:'user',content:prompt}]};
   const fb=/^claude-(opus-5-5|opus-5|sonnet-5-5|fable-5-[12])$/.test(c.model);
   /* lower effort for quick asks; server-side fallback keeps a refused answer from failing outright */
   const full={...plain,output_config:{effort:o.modelTier==='quick'?'low':'medium'},...(fb?{fallbacks:'default'}:{})};
@@ -2031,10 +2285,10 @@ function byoAI(c){const base=c.base.replace(/\/+$/,''),anth=c.prov==='anthropic'
   catch(e){if(e.code!=='http'||e.status!==400)throw e;r=await post('/messages',plain)} /* older models without effort or fallbacks */
   if(r?.stop_reason==='refusal')throw aiFail('refused');
   return (Array.isArray(r?.content)?r.content:[]).filter(b=>b.type==='text').map(b=>b.text).join('')}
- async function chat(prompt){const r=await post('/chat/completions',{model:c.model,messages:[{role:'system',content:SYS},{role:'user',content:prompt}]});
+ async function chat(prompt,sys=SYS){const r=await post('/chat/completions',{model:c.model,messages:[{role:'system',content:sys},{role:'user',content:prompt}]});
   const ch=r?.choices?.[0];if(ch?.finish_reason==='content_filter')throw aiFail('refused');
   const t=ch?.message?.content;return Array.isArray(t)?t.map(x=>x?.text||'').join(''):String(t||'')}
- return {byo:true,prov:c.prov,model:c.model,
+ return {byo:true,prov:c.prov,model:c.model,stream,
   async json(prompt,o={}){const t=anth?await claude(prompt,o):await chat(prompt);if(!t.trim())throw aiFail('empty');return aiJson(t)},
   async models(){const r=await call('/models'+(anth?'?limit=100':''),{});return (Array.isArray(r?.data)?r.data:Array.isArray(r?.models)?r.models:[]).map(m=>m?.id||m?.name).filter(Boolean).sort()}}}
 function aiUse(c,quiet){aiMem=c?{...c}:null;ai=c?byoAI(aiMem):null;aiSrc=c?'byo':'';qGenWait=0;if(!quiet)render()}
@@ -2114,7 +2368,7 @@ function localDb(){const KEY='lablog.localdb';let store={};const load=()=>{try{s
  return {collection:col,doc:docRef}}
 
 /* ---------- data ---------- */
-swipeClose($('logOv'),closeLog);swipeClose($('pfOv'),closeProof);swipeClose($('wuOv'),closeWu);swipeClose($('exOv'),closeOral);swipeClose($('mapOv'),closeMapSheet);setPathView(pathView);
+swipeClose($('logOv'),closeLog);swipeClose($('pfOv'),closeProof);swipeClose($('wuOv'),closeWu);swipeClose($('exOv'),closeOral);swipeClose($('mapOv'),closeMapSheet);swipeClose($('stOv'),closeStudy);setPathView(pathView);
 go();render();$('ver').textContent='v'+APP_VERSION;requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 (async()=>{
  const st=$('status');const timer=setTimeout(()=>{if(!loaded){st.textContent='Can\'t reach your log yet.';document.documentElement.classList.remove('boot')}},10000);
@@ -2145,6 +2399,7 @@ go();render();$('ver').textContent='v'+APP_VERSION;requestAnimationFrame(()=>req
  sub('progress/exams',d=>{exams={...d}});
  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
  db.collection('goals').onSnapshot(s=>{goals=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));render()},()=>{});
+ db.collection('courses').onSnapshot(s=>{const n=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(JSON.stringify(n)===JSON.stringify(courses))return;courses=n;stFresh();render()},()=>{});
  db.collection('writeups').onSnapshot(s=>{writeups=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
  db.collection('apps').onSnapshot(s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));render()},()=>{});
 })();
