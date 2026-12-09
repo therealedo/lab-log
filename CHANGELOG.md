@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.14.0 · 2026-12-09
+- Full topic coverage. Three new "security vocabulary" milestones (crypto, identity and network terms; defender controls and frameworks; common attacks, malware, wireless and rules of engagement) and a cloud basics milestone join the required path. Ten optional breadth topics (IT basics, network design, command-line network tools, secure protocols and Wi-Fi, forensics tools, GRC and resilience, more languages, exploit frameworks and reverse engineering, the cert landscape, deeper cloud) sit at the end of their phase, tagged Optional. They never block a phase, a rank or Today's step.
+- Every milestone has a "Learn this topic" panel: Learning, Done and Skip status, a short explanation written for Lab Log, free resources we picked, and Explain, Teach me and Quiz me. With no AI connected, those buttons show Lab Log's own notes built from the milestone's checks. Marking a topic as Learning makes it Today's step.
+- Career skills are grouped into CV sections, with eight new skills (crypto, identity and access, security concepts and frameworks, defensive controls, attack types, forensics, plus optional IT support and exploit basics). The Cloud skill now has milestones behind it. "Copy CV skills" copies your proven skills, grouped, ready to paste.
+- Phases 1 to 3 gained a required milestone or two, so a phase you had finished may show one new step to do.
+- New `tools/sync-data.py` copies `data/roadmap.json` into the page constants.
+
 ## 3.13.0 · 2026-12-08
 - The log sheet feels like the rest of the app. Its sections settle in one after another when it opens.
 - "What did you practice?" is now an easy-to-scan checklist with large rows, animated checkmarks and a count of what you picked. A new "Something else" row lets you write your own, and it is saved with the session. Your session list shows what you practiced.

@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "date": "2026-12-08",
+  "version": 4,
+  "date": "2026-12-09",
   "title": "Roadmap: first cyber job, then pentester",
   "principles": [
     "Platform-agnostic: every milestone is a skill you can demonstrate or a proof piece you can show. Any platform, course or video counts toward it.",
@@ -15,7 +15,8 @@
     "Each milestone has an optional 'res' list of suggested resources. Show them as hints only; the tick is about the skill, not the resource.",
     "New concept: optional goals (certs and exams) the user can add, remove and tick. They give XP but never block a phase.",
     "New concept: 'proof' flag on a milestone means it produces a CV piece. Proof milestones should feed the journey/CV view.",
-    "v3: every milestone has \"can\" (what you must be able to do, as [key, text]; keys are stable, append only), and learning milestones have \"h\" (minimum hours) and \"s\" (minimum sessions on different days). Phases have \"tasks\": hands-on exit challenges with pass criteria."
+    "v3: every milestone has \"can\" (what you must be able to do, as [key, text]; keys are stable, append only), and learning milestones have \"h\" (minimum hours) and \"s\" (minimum sessions on different days). Phases have \"tasks\": hands-on exit challenges with pass criteria.",
+    "v4: optional breadth milestones (\"opt\": true, ids x1-x10) never count toward a phase, rank or Today's step. Every milestone has \"why\" (our own explanation) and most have \"links\" ([title, url, kind], free resources we picked). New required milestones v1, v2, v3, cl1. \"skill_groups\" orders the Career skills into CV sections. Topic status (learning, skip) lives in progress/roadmap.topics."
   ],
   "phases": [
     {
@@ -23,7 +24,7 @@
       "t": "Foundations",
       "d": "Linux, networking, the web, Python, Git",
       "weeks": "1-10",
-      "hours": 50,
+      "hours": 56,
       "exit": "You can move around Linux without notes, explain what happens when you load a URL, and have two public repos.",
       "m": [
         {
@@ -61,6 +62,24 @@
               "bandit",
               "Clear OverTheWire Bandit levels 0 to 10 without a walkthrough"
             ]
+          ],
+          "why": "The terminal is where almost all security work happens. Every tool you will use runs there, and servers have no mouse. If you can move, search and fix permissions without thinking, every later lab goes faster.",
+          "links": [
+            [
+              "OverTheWire Bandit",
+              "https://overthewire.org/wargames/bandit/",
+              "Lab"
+            ],
+            [
+              "The Missing Semester (MIT)",
+              "https://missing.csail.mit.edu/",
+              "Course"
+            ],
+            [
+              "Linux Journey",
+              "https://linuxjourney.com/",
+              "Course"
+            ]
           ]
         },
         {
@@ -93,6 +112,24 @@
               "ports",
               "Name the common ports (22, 53, 80, 443, 445, 3389) and what runs on each"
             ]
+          ],
+          "why": "Attacks and defences both happen on the network. If you know what a handshake, a DNS lookup and a port are, packet captures stop looking like noise and start telling a story.",
+          "links": [
+            [
+              "Practical Networking",
+              "https://www.practicalnetworking.net/",
+              "Course"
+            ],
+            [
+              "Wireshark sample captures",
+              "https://wiki.wireshark.org/SampleCaptures",
+              "Lab"
+            ],
+            [
+              "Professor Messer free courses",
+              "https://www.professormesser.com/",
+              "Video"
+            ]
           ]
         },
         {
@@ -112,6 +149,19 @@
             [
               "notes",
               "A notes system (Obsidian, Notion or a git repo) with a template for labs"
+            ]
+          ],
+          "why": "A safe lab you can break and restore, plus notes you can search later, is what lets you practise attacks legally and not lose what you learn.",
+          "links": [
+            [
+              "Kali Linux docs",
+              "https://www.kali.org/docs/",
+              "Docs"
+            ],
+            [
+              "Obsidian",
+              "https://obsidian.md/",
+              "Tool"
             ]
           ]
         },
@@ -140,6 +190,82 @@
               "api",
               "Call an API with curl, sending a header and a JSON body"
             ]
+          ],
+          "why": "Most real targets are web apps. Reading a raw request and response is the base skill behind Burp, OWASP and almost every web finding you will write.",
+          "links": [
+            [
+              "MDN: An overview of HTTP",
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+              "Docs"
+            ],
+            [
+              "PortSwigger Web Security Academy",
+              "https://portswigger.net/web-security",
+              "Course"
+            ]
+          ]
+        },
+        {
+          "id": "v1",
+          "label": "Security vocabulary 1: crypto, identity and network terms",
+          "h": 6,
+          "s": 3,
+          "can": [
+            [
+              "hash",
+              "Explain encoding versus hashing versus encryption, and when each one is used"
+            ],
+            [
+              "salt",
+              "Say why passwords are salted before hashing, and why a fast hash is a bad choice for them"
+            ],
+            [
+              "keys",
+              "Explain public and private keys, and how a browser uses certificates to set up TLS"
+            ],
+            [
+              "authn",
+              "Explain authentication versus authorization with an example of each, and what MFA adds"
+            ],
+            [
+              "sso",
+              "Say what single sign-on does and name the protocols behind it (SAML, OAuth/OpenID Connect, Kerberos, RADIUS)"
+            ],
+            [
+              "terms",
+              "Explain in one sentence each: NAT, DHCP, VLAN, DMZ, VPN, proxy, loopback"
+            ],
+            [
+              "subnet",
+              "Work out the network, broadcast address and host range of a /24 and a /26 by hand, and say which ranges are private"
+            ],
+            [
+              "cia",
+              "Explain confidentiality, integrity and availability with a real example of each being broken"
+            ]
+          ],
+          "why": "Interviewers and job posts use these words constantly. If you can explain hashing, keys, authentication and the common network terms in plain English, you pass the first screen and the later topics become easier to follow.",
+          "links": [
+            [
+              "Cloudflare Learning Center",
+              "https://www.cloudflare.com/learning/",
+              "Reference"
+            ],
+            [
+              "CyberChef",
+              "https://gchq.github.io/CyberChef/",
+              "Tool"
+            ],
+            [
+              "Cryptopals challenges",
+              "https://cryptopals.com/",
+              "Lab"
+            ],
+            [
+              "Professor Messer free courses",
+              "https://www.professormesser.com/",
+              "Video"
+            ]
           ]
         },
         {
@@ -162,6 +288,14 @@
             [
               "readme",
               "Write a README that says what a project does and how to run it"
+            ]
+          ],
+          "why": "Git is how you show your work. A tidy repo with a README is the cheapest proof a hiring manager can open in ten seconds.",
+          "links": [
+            [
+              "Pro Git (free book)",
+              "https://git-scm.com/book/en/v2",
+              "Docs"
             ]
           ]
         },
@@ -188,6 +322,19 @@
               "explain",
               "You can explain every line without AI help"
             ]
+          ],
+          "why": "Writing a small tool proves you can automate and that you understand what a port scan or log parser really does, not only how to run one.",
+          "links": [
+            [
+              "Python tutorial",
+              "https://docs.python.org/3/tutorial/",
+              "Docs"
+            ],
+            [
+              "Automate the Boring Stuff",
+              "https://automatetheboringstuff.com/",
+              "Course"
+            ]
           ]
         },
         {
@@ -203,6 +350,141 @@
             [
               "pub",
               "Each one is published at a public link"
+            ]
+          ],
+          "why": "Writing down what you learned makes it stick, and it gives you public proof. Two short honest writeups beat a long list of courses on a CV."
+        },
+        {
+          "id": "x1",
+          "label": "IT basics: hardware, operating systems and troubleshooting",
+          "opt": true,
+          "h": 4,
+          "s": 2,
+          "can": [
+            [
+              "hw",
+              "Name the main parts of a computer (CPU, RAM, storage, motherboard, network card) and the symptom when each fails"
+            ],
+            [
+              "conn",
+              "Tell Ethernet, Wi-Fi, Bluetooth, NFC, infrared and USB apart, with range and a typical use"
+            ],
+            [
+              "os",
+              "Install an operating system in a VM, and compare Windows, Linux and macOS: versions, software installs, permissions"
+            ],
+            [
+              "fix",
+              "Follow a troubleshooting method on a real problem: identify, guess a cause, test, fix, verify, write it down"
+            ],
+            [
+              "suite",
+              "Name the security settings that matter in Microsoft 365, Google Workspace or iCloud (sharing, MFA, admin roles)"
+            ]
+          ],
+          "why": "Optional. Help desk basics come up in entry interviews and on small teams where security people also fix laptops. Skim it if you have never done IT support.",
+          "links": [
+            [
+              "Professor Messer free courses",
+              "https://www.professormesser.com/",
+              "Video"
+            ]
+          ]
+        },
+        {
+          "id": "x2",
+          "label": "Network design: devices, layouts, storage and virtualization",
+          "opt": true,
+          "h": 4,
+          "s": 2,
+          "can": [
+            [
+              "dev",
+              "Explain what a switch, router, firewall, access point and load balancer each do"
+            ],
+            [
+              "topo",
+              "Sketch star, mesh, ring and bus layouts, and say which one most offices use"
+            ],
+            [
+              "area",
+              "Tell LAN, WLAN, WAN and MAN apart"
+            ],
+            [
+              "svc",
+              "Explain ARP, NTP and IPAM, and why accurate time matters for logs"
+            ],
+            [
+              "store",
+              "Explain NAS versus SAN"
+            ],
+            [
+              "virt",
+              "Explain type 1 and type 2 hypervisors, host and guest, and name a platform of each (ESXi, Proxmox, VirtualBox, VMware Workstation)"
+            ]
+          ],
+          "why": "Optional. Knowing the boxes on a network diagram helps you read architecture docs and scope a test. Network+ covers this well.",
+          "links": [
+            [
+              "Practical Networking",
+              "https://www.practicalnetworking.net/",
+              "Course"
+            ],
+            [
+              "Professor Messer free courses",
+              "https://www.professormesser.com/",
+              "Video"
+            ]
+          ]
+        },
+        {
+          "id": "x3",
+          "label": "Network troubleshooting from the command line",
+          "opt": true,
+          "h": 3,
+          "s": 2,
+          "can": [
+            [
+              "reach",
+              "Check reachability and the route with ping and traceroute (tracert on Windows)"
+            ],
+            [
+              "conns",
+              "List listening ports and connections with ss or netstat, and say which process owns each"
+            ],
+            [
+              "cfg",
+              "Read your address, gateway, ARP table and routes with ip, ipconfig, arp and route"
+            ],
+            [
+              "dump",
+              "Capture traffic with tcpdump and open the file in Wireshark"
+            ],
+            [
+              "fw",
+              "Read and add a simple iptables or nftables rule"
+            ],
+            [
+              "probe",
+              "Debug a service with curl, dig or nslookup, and a quick packet test with hping or nmap"
+            ]
+          ],
+          "why": "Optional but handy. These commands answer 'is it up, is it listening, where does the traffic go' in seconds, on attack boxes and servers alike.",
+          "links": [
+            [
+              "The Missing Semester (MIT)",
+              "https://missing.csail.mit.edu/",
+              "Course"
+            ],
+            [
+              "Wireshark docs",
+              "https://www.wireshark.org/docs/",
+              "Docs"
+            ],
+            [
+              "tcpdump manual",
+              "https://www.tcpdump.org/manpages/tcpdump.1.html",
+              "Docs"
             ]
           ]
         }
@@ -261,7 +543,7 @@
       "t": "Defend and assess",
       "d": "The skills the three entry roles share, plus your healthcare edge",
       "weeks": "11-28",
-      "hours": 90,
+      "hours": 106,
       "exit": "You have a HIPAA risk assessment and a home SOC lab investigation published, and you can talk through both in an interview.",
       "m": [
         {
@@ -289,6 +571,24 @@
             [
               "csf",
               "Name the six NIST CSF 2.0 functions and map one control to each"
+            ]
+          ],
+          "why": "Healthcare is your edge. Knowing how a HIPAA risk analysis works, and how it maps onto NIST CSF, is exactly what compliance and GRC employers ask for.",
+          "links": [
+            [
+              "HHS: HIPAA Security Rule",
+              "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+              "Docs"
+            ],
+            [
+              "HHS Security Risk Assessment tool",
+              "https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool",
+              "Tool"
+            ],
+            [
+              "NIST Cybersecurity Framework",
+              "https://www.nist.gov/cyberframework",
+              "Docs"
             ]
           ]
         },
@@ -319,6 +619,19 @@
               "talk",
               "You can present it in 5 minutes without reading"
             ]
+          ],
+          "why": "This is your first big proof piece. A real risk register with owners and timelines is something you can show in an interview and talk about for five minutes.",
+          "links": [
+            [
+              "HHS Security Risk Assessment tool",
+              "https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool",
+              "Tool"
+            ],
+            [
+              "NIST Cybersecurity Framework",
+              "https://www.nist.gov/cyberframework",
+              "Docs"
+            ]
           ]
         },
         {
@@ -345,6 +658,24 @@
             [
               "ps",
               "Use PowerShell to list processes, services and network connections"
+            ]
+          ],
+          "why": "Most companies run Windows and Active Directory, and most attacks you will meet in a job or in the offensive path touch them. Event logs are also what a SOC reads all day.",
+          "links": [
+            [
+              "PowerShell docs",
+              "https://learn.microsoft.com/en-us/powershell/",
+              "Docs"
+            ],
+            [
+              "Sysinternals tools",
+              "https://learn.microsoft.com/en-us/sysinternals/",
+              "Tool"
+            ],
+            [
+              "TryHackMe",
+              "https://tryhackme.com/",
+              "Lab"
             ]
           ]
         },
@@ -375,6 +706,24 @@
               "triage",
               "Triage an alert: call it true or false positive and write down why"
             ]
+          ],
+          "why": "A SIEM is the analyst's main tool. Searching logs, writing a detection and triaging an alert is the daily work of a junior SOC role.",
+          "links": [
+            [
+              "Wazuh documentation",
+              "https://documentation.wazuh.com/",
+              "Docs"
+            ],
+            [
+              "LetsDefend",
+              "https://letsdefend.io/",
+              "Lab"
+            ],
+            [
+              "Blue Team Labs Online",
+              "https://blueteamlabs.online/",
+              "Lab"
+            ]
           ]
         },
         {
@@ -401,6 +750,24 @@
             [
               "ticket",
               "Write a short incident ticket a manager could act on"
+            ]
+          ],
+          "why": "When something goes wrong, a clear process and a clear ticket matter more than clever tricks. Phishing is also the most common way in, so this is a core entry-level skill.",
+          "links": [
+            [
+              "NIST SP 800-61: Incident Handling Guide",
+              "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+              "Docs"
+            ],
+            [
+              "MXToolbox header analyzer",
+              "https://mxtoolbox.com/EmailHeaders.aspx",
+              "Tool"
+            ],
+            [
+              "LetsDefend",
+              "https://letsdefend.io/",
+              "Lab"
             ]
           ]
         },
@@ -430,6 +797,144 @@
               "rank",
               "Rank the findings by real risk and explain the top 3 in plain English"
             ]
+          ],
+          "why": "Scanning finds problems, judgement ranks them. Employers want people who can say which three findings matter and why, not people who paste a 400-line report.",
+          "links": [
+            [
+              "Nmap reference guide",
+              "https://nmap.org/book/man.html",
+              "Docs"
+            ],
+            [
+              "Nessus Essentials",
+              "https://www.tenable.com/products/nessus/nessus-essentials",
+              "Tool"
+            ]
+          ]
+        },
+        {
+          "id": "v2",
+          "label": "Security vocabulary 2: defender controls, frameworks and detection terms",
+          "h": 8,
+          "s": 4,
+          "can": [
+            [
+              "ctrl",
+              "Explain firewall, next-gen firewall, IDS, IPS, antivirus, EDR and DLP: what each watches and what it can do"
+            ],
+            [
+              "depth",
+              "Explain defense in depth, least privilege and zero trust, and give one control for each layer"
+            ],
+            [
+              "hard",
+              "Name five hardening steps for a server or laptop (patching, removing unused services, Group Policy, host firewall, disk encryption)"
+            ],
+            [
+              "arch",
+              "Explain network segmentation, a jump server, a honeypot, a DNS sinkhole and a sandbox, and what each protects"
+            ],
+            [
+              "attck",
+              "Name the MITRE ATT&CK tactics in order, map one step of your SOC lab to a technique, and compare it with the kill chain"
+            ],
+            [
+              "frame",
+              "Say what NIST CSF, ISO 27001 and CIS Controls are for, and how they differ"
+            ],
+            [
+              "fp",
+              "Explain true and false positives and negatives, and which mistake hurts more in a SOC"
+            ],
+            [
+              "hunt",
+              "Explain threat hunting, threat intelligence and OSINT, and the difference between an IOC and a TTP"
+            ],
+            [
+              "team",
+              "Explain red, blue and purple teams, and where a pentester fits"
+            ],
+            [
+              "soar",
+              "Explain what a runbook is and how SOAR automates one"
+            ],
+            [
+              "vm",
+              "Walk through the vulnerability management cycle: discover, prioritise, fix, verify, report"
+            ]
+          ],
+          "why": "Defender and framework vocabulary is what turns a lab hobby into a CV line. These terms show up in nearly every SOC, GRC and vulnerability analyst posting.",
+          "links": [
+            [
+              "MITRE ATT&CK",
+              "https://attack.mitre.org/",
+              "Reference"
+            ],
+            [
+              "CIS Controls",
+              "https://www.cisecurity.org/controls",
+              "Reference"
+            ],
+            [
+              "ISO/IEC 27001 overview",
+              "https://www.iso.org/standard/27001",
+              "Reference"
+            ],
+            [
+              "Cloudflare Learning Center",
+              "https://www.cloudflare.com/learning/",
+              "Reference"
+            ]
+          ]
+        },
+        {
+          "id": "cl1",
+          "label": "Cloud basics: shared responsibility, identity and one misconfiguration",
+          "h": 8,
+          "s": 4,
+          "can": [
+            [
+              "models",
+              "Explain IaaS, PaaS and SaaS, and public, private and hybrid cloud, with an example of each"
+            ],
+            [
+              "shared",
+              "Explain the shared responsibility model: who secures what in each service type"
+            ],
+            [
+              "onprem",
+              "Say how running in the cloud differs from on-premises for logging, patching and access"
+            ],
+            [
+              "iam",
+              "Read a simple cloud IAM policy, say who can do what, and cut it down to least privilege"
+            ],
+            [
+              "bucket",
+              "Find and explain an exposed storage bucket in a lab such as flaws.cloud"
+            ],
+            [
+              "log",
+              "Say where cloud audit logs live and what a sign-in event looks like"
+            ]
+          ],
+          "why": "Most employers now run part of their systems in the cloud, and many breaches come from misconfigured storage or over-wide permissions. One solid lab here backs up the Cloud skill on your CV.",
+          "links": [
+            [
+              "flaws.cloud",
+              "https://flaws.cloud/",
+              "Lab"
+            ],
+            [
+              "What is cloud computing (AWS)",
+              "https://aws.amazon.com/what-is-cloud-computing/",
+              "Docs"
+            ],
+            [
+              "Wiz Cloud Security Academy",
+              "https://www.wiz.io/academy",
+              "Course"
+            ]
           ]
         },
         {
@@ -455,6 +960,19 @@
               "talk",
               "You can walk through it in 5 minutes in an interview"
             ]
+          ],
+          "why": "Attacking your own VM and finding it in the SIEM shows you understand both sides. It is the project that connects your lab work to an analyst's job.",
+          "links": [
+            [
+              "Wazuh documentation",
+              "https://documentation.wazuh.com/",
+              "Docs"
+            ],
+            [
+              "MITRE ATT&CK",
+              "https://attack.mitre.org/",
+              "Reference"
+            ]
           ]
         },
         {
@@ -466,6 +984,151 @@
             [
               "rec",
               "Each investigation records what the AI said, what you checked yourself, and where it was wrong or missed something"
+            ]
+          ],
+          "why": "AI will be in every security team. Showing that you can check its work, and catch where it is wrong, is a skill employers are starting to ask for."
+        },
+        {
+          "id": "x4",
+          "label": "Secure protocols, network access control and Wi-Fi",
+          "opt": true,
+          "h": 4,
+          "s": 2,
+          "can": [
+            [
+              "pairs",
+              "Name the secure version of each: Telnet, FTP, HTTP, LDAP, DNS, SIP/RTP, plain email (SSH, SFTP, HTTPS, LDAPS, DNSSEC or DoH, SRTP, S/MIME)"
+            ],
+            [
+              "ipsec",
+              "Explain what IPsec and a site-to-site VPN protect"
+            ],
+            [
+              "nac",
+              "Explain network access control, port security and MAC filtering, and why MAC filtering alone is weak"
+            ],
+            [
+              "wifi",
+              "Explain WPA2/WPA3 Personal versus Enterprise (802.1X, EAP, PEAP), and why WPS is risky"
+            ],
+            [
+              "watk",
+              "Explain deauthentication, rogue access point and VLAN hopping attacks, and how to spot them"
+            ],
+            [
+              "acl",
+              "Write a rule set (ACL or host firewall) that allows only what one server needs"
+            ]
+          ],
+          "why": "Optional. Security+ asks a lot about secure protocols and Wi-Fi, and internal tests often start from the wireless or a weak protocol.",
+          "links": [
+            [
+              "Cloudflare Learning Center",
+              "https://www.cloudflare.com/learning/",
+              "Reference"
+            ],
+            [
+              "Professor Messer free courses",
+              "https://www.professormesser.com/",
+              "Video"
+            ]
+          ]
+        },
+        {
+          "id": "x5",
+          "label": "Forensics and malware triage tools",
+          "opt": true,
+          "h": 6,
+          "s": 3,
+          "can": [
+            [
+              "sound",
+              "Explain order of volatility, why you hash an image, and chain of custody"
+            ],
+            [
+              "image",
+              "Image a VM disk with FTK Imager or dd and verify the hash"
+            ],
+            [
+              "autopsy",
+              "Open an image in Autopsy and recover a deleted file or browser history"
+            ],
+            [
+              "mem",
+              "Capture a VM's memory and list its processes with Volatility"
+            ],
+            [
+              "sand",
+              "Check a suspicious file or URL with VirusTotal, urlscan, any.run or a similar sandbox, and question the verdict"
+            ],
+            [
+              "whois",
+              "Look up who registered a domain or IP and how old it is"
+            ]
+          ],
+          "why": "Optional. Forensics and malware triage are blue-team specialities. The basics make your SOC lab and incident tickets much stronger.",
+          "links": [
+            [
+              "Autopsy",
+              "https://www.autopsy.com/",
+              "Tool"
+            ],
+            [
+              "Volatility 3",
+              "https://github.com/volatilityfoundation/volatility3",
+              "Tool"
+            ],
+            [
+              "CyberDefenders",
+              "https://cyberdefenders.org/",
+              "Lab"
+            ],
+            [
+              "VirusTotal",
+              "https://www.virustotal.com/",
+              "Tool"
+            ]
+          ]
+        },
+        {
+          "id": "x10",
+          "label": "GRC around you: auditors, stakeholders and resilience",
+          "opt": true,
+          "h": 3,
+          "s": 2,
+          "can": [
+            [
+              "audit",
+              "Explain what an auditor checks and what evidence they ask for"
+            ],
+            [
+              "stake",
+              "Say what HR, legal, compliance and management each need from an incident report"
+            ],
+            [
+              "back",
+              "Explain the 3-2-1 backup rule, RPO and RTO, and why offline backups matter against ransomware"
+            ],
+            [
+              "bc",
+              "Explain business continuity versus disaster recovery"
+            ],
+            [
+              "std",
+              "Name the other frameworks you may meet: NIST RMF, PCI DSS, SOC 2, GDPR, and what each covers"
+            ]
+          ],
+          "why": "Optional. Knowing who reads your work, and what an auditor wants, makes your reports land. It also fills in the GRC side of your healthcare background.",
+          "links": [
+            [
+              "NIST Cybersecurity Framework",
+              "https://www.nist.gov/cyberframework",
+              "Docs"
+            ],
+            [
+              "CIS Controls",
+              "https://www.cisecurity.org/controls",
+              "Reference"
             ]
           ]
         }
@@ -520,7 +1183,7 @@
       "t": "Get hired",
       "d": "Web security proof piece, CV, applications. Overlaps with the end of phase 2",
       "weeks": "24-44",
-      "hours": 80,
+      "hours": 86,
       "exit": "A role is at 70% readiness, your portfolio is public, and you are sending tailored applications every week.",
       "m": [
         {
@@ -544,6 +1207,19 @@
             [
               "fix",
               "Say how to fix each one you exploited"
+            ]
+          ],
+          "why": "The OWASP Top 10 is the shared language of web security. Being able to explain each one and find it in a lab is the standard entry test for AppSec and pentest roles.",
+          "links": [
+            [
+              "OWASP Top 10",
+              "https://owasp.org/Top10/",
+              "Reference"
+            ],
+            [
+              "PortSwigger Web Security Academy",
+              "https://portswigger.net/web-security",
+              "Lab"
             ]
           ]
         },
@@ -572,6 +1248,81 @@
               "intr",
               "Test a list of inputs with Intruder or a short script"
             ]
+          ],
+          "why": "Burp lets you see and change what your browser sends. Almost every web test you do will start here.",
+          "links": [
+            [
+              "Burp Suite documentation",
+              "https://portswigger.net/burp/documentation/desktop",
+              "Docs"
+            ],
+            [
+              "PortSwigger Web Security Academy",
+              "https://portswigger.net/web-security",
+              "Lab"
+            ]
+          ]
+        },
+        {
+          "id": "v3",
+          "label": "Security vocabulary 3: common attacks, malware, wireless and rules of engagement",
+          "h": 6,
+          "s": 3,
+          "can": [
+            [
+              "net",
+              "Explain man-in-the-middle, spoofing, ARP and DNS poisoning, and replay attacks, with one defence for each"
+            ],
+            [
+              "dos",
+              "Explain DoS versus DDoS, and why a DDoS is hard to stop"
+            ],
+            [
+              "se",
+              "Tell phishing, spear phishing, whaling, vishing, smishing, pretexting, tailgating and watering-hole attacks apart"
+            ],
+            [
+              "pw",
+              "Explain brute force, password spraying, credential stuffing and pass-the-hash, and how a log shows each"
+            ],
+            [
+              "mem",
+              "Explain a buffer overflow and a memory leak, and why an overflow can lead to code execution"
+            ],
+            [
+              "mal",
+              "Name the main malware types (virus, worm, trojan, ransomware, rootkit, spyware) and how each spreads"
+            ],
+            [
+              "zero",
+              "Explain zero-day, known versus unknown threats, and what an APT is"
+            ],
+            [
+              "wifi",
+              "Rank WEP, WPA, WPA2 and WPA3, and explain an evil twin attack"
+            ],
+            [
+              "roe",
+              "List what a rules-of-engagement document must say: scope, dates, contacts, allowed and forbidden actions"
+            ]
+          ],
+          "why": "This is the attack vocabulary interviewers test: the difference between phishing types, how a password attack looks in a log, what an evil twin is. It also feeds the rules and wording of a real pentest.",
+          "links": [
+            [
+              "Cloudflare Learning Center",
+              "https://www.cloudflare.com/learning/",
+              "Reference"
+            ],
+            [
+              "Penetration Testing Execution Standard",
+              "http://www.pentest-standard.org/",
+              "Reference"
+            ],
+            [
+              "MITRE ATT&CK",
+              "https://attack.mitre.org/",
+              "Reference"
+            ]
           ]
         },
         {
@@ -597,6 +1348,19 @@
               "pub",
               "A report you can share (redacted if needed)"
             ]
+          ],
+          "why": "A written review with evidence, ratings and fixes is the closest thing to a real pentest report you can make now. It is the second big proof piece on your CV.",
+          "links": [
+            [
+              "Public pentest report samples",
+              "https://github.com/juliocesarfort/public-pentesting-reports",
+              "Reference"
+            ],
+            [
+              "OWASP Top 10",
+              "https://owasp.org/Top10/",
+              "Reference"
+            ]
           ]
         },
         {
@@ -618,7 +1382,8 @@
               "res",
               "You can say what changed because of it"
             ]
-          ]
+          ],
+          "why": "Real work experience beats lab work. One written security task at your current job turns your healthcare background into a security credential."
         },
         {
           "id": "h2",
@@ -643,7 +1408,8 @@
               "rev",
               "Someone else reviewed it and you applied their feedback"
             ]
-          ]
+          ],
+          "why": "Your CV is read in seconds. Leading with proof projects and framing your Medicare years as compliance and risk work is what gets the interview."
         },
         {
           "id": "h3",
@@ -664,7 +1430,8 @@
               "linked",
               "It is linked from your CV and LinkedIn"
             ]
-          ]
+          ],
+          "why": "A public page with three proof pieces lets anyone check your skills without taking your word for it."
         },
         {
           "id": "h4",
@@ -688,7 +1455,8 @@
               "tell",
               "\"Tell me about yourself\" in under 2 minutes, without notes"
             ]
-          ]
+          ],
+          "why": "Interviews test whether you can explain your own work out loud. Practise the answers before the first real call."
         },
         {
           "id": "h7",
@@ -708,7 +1476,8 @@
               "change",
               "Make one small change yourself and push it"
             ]
-          ]
+          ],
+          "why": "Interviewers dig into your projects. If you built Lab Log, you must be able to explain every part of it and defend the choices."
         },
         {
           "id": "h5",
@@ -720,7 +1489,8 @@
               "tail",
               "Each application is tailored: the CV adjusted to the posting, and a short note on why you fit"
             ]
-          ]
+          ],
+          "why": "Tailored applications convert far better than mass applications. The count is a reminder to keep a steady weekly pace."
         },
         {
           "id": "h6",
@@ -730,6 +1500,54 @@
             [
               "talk",
               "Each talk: you asked about their path and what they look for, and wrote down one takeaway"
+            ]
+          ],
+          "why": "Many entry-level jobs come through people. Five conversations will teach you more about what employers want than any roadmap."
+        },
+        {
+          "id": "x6",
+          "label": "More languages: PowerShell, JavaScript, Bash, and reading C",
+          "opt": true,
+          "h": 6,
+          "s": 3,
+          "can": [
+            [
+              "ps",
+              "Write a PowerShell script that loops over users or files and exports a CSV"
+            ],
+            [
+              "js",
+              "Read a short JavaScript snippet and say what it does in the browser, including a fetch call"
+            ],
+            [
+              "bash",
+              "Write a Bash script with arguments, a loop and an if"
+            ],
+            [
+              "c",
+              "Read a short C function and point out where a buffer can overflow"
+            ],
+            [
+              "other",
+              "Say what Go and C++ are used for in security tools"
+            ]
+          ],
+          "why": "Optional. PowerShell runs Windows, JavaScript runs the web, and C is where memory bugs live. Reading them is enough at first.",
+          "links": [
+            [
+              "PowerShell docs",
+              "https://learn.microsoft.com/en-us/powershell/",
+              "Docs"
+            ],
+            [
+              "MDN JavaScript guide",
+              "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+              "Docs"
+            ],
+            [
+              "The Missing Semester (MIT)",
+              "https://missing.csail.mit.edu/",
+              "Course"
             ]
           ]
         }
@@ -805,6 +1623,19 @@
               "use",
               "You follow it on a new box without other notes"
             ]
+          ],
+          "why": "A written checklist for the first hour on a box stops you freezing or skipping steps, and it grows with every box you do.",
+          "links": [
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ],
+            [
+              "Nmap reference guide",
+              "https://nmap.org/book/man.html",
+              "Docs"
+            ]
           ]
         },
         {
@@ -816,6 +1647,34 @@
             [
               "solo",
               "Log each box as \"Lab / box / CTF\", difficulty Easy, help \"None, solo\". It counts itself"
+            ]
+          ],
+          "why": "Solving boxes alone is where theory turns into skill. Use any platform. Easy boxes build the habit of enumerating properly.",
+          "links": [
+            [
+              "TryHackMe",
+              "https://tryhackme.com/",
+              "Lab"
+            ],
+            [
+              "Hack The Box Academy",
+              "https://academy.hackthebox.com/",
+              "Course"
+            ],
+            [
+              "VulnHub",
+              "https://www.vulnhub.com/",
+              "Lab"
+            ],
+            [
+              "picoCTF",
+              "https://picoctf.org/",
+              "Lab"
+            ],
+            [
+              "pwn.college",
+              "https://pwn.college/",
+              "Course"
             ]
           ]
         },
@@ -845,6 +1704,19 @@
               "ssrf",
               "Use an SSRF to reach an internal service"
             ]
+          ],
+          "why": "Injection, broken access control and SSRF cause most serious web findings. Doing them by hand teaches you why the tools work.",
+          "links": [
+            [
+              "PortSwigger Web Security Academy",
+              "https://portswigger.net/web-security",
+              "Lab"
+            ],
+            [
+              "PayloadsAllTheThings",
+              "https://github.com/swisskyrepo/PayloadsAllTheThings",
+              "Reference"
+            ]
           ]
         },
         {
@@ -868,6 +1740,24 @@
             [
               "boxes",
               "Root 3 boxes through privilege escalation without a walkthrough"
+            ]
+          ],
+          "why": "After you land on a Linux box as a low user, privilege escalation is how you reach root. Most boxes and many real tests turn on one misconfiguration here.",
+          "links": [
+            [
+              "GTFOBins",
+              "https://gtfobins.github.io/",
+              "Reference"
+            ],
+            [
+              "PEASS-ng (linPEAS)",
+              "https://github.com/peass-ng/PEASS-ng",
+              "Tool"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
             ]
           ]
         },
@@ -893,6 +1783,24 @@
               "boxes",
               "Get SYSTEM on 3 boxes without a walkthrough"
             ]
+          ],
+          "why": "The Windows version of the same idea. Knowing the common service, token and credential mistakes is a big part of what internal tests look for.",
+          "links": [
+            [
+              "LOLBAS",
+              "https://lolbas-project.github.io/",
+              "Reference"
+            ],
+            [
+              "PEASS-ng (winPEAS)",
+              "https://github.com/peass-ng/PEASS-ng",
+              "Tool"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ]
           ]
         },
         {
@@ -917,6 +1825,24 @@
               "da",
               "Take a lab domain from a low user to Domain Admin and explain each step"
             ]
+          ],
+          "why": "Active Directory is the heart of nearly every company network. Many internal tests are won or lost on how well you can map and abuse a domain.",
+          "links": [
+            [
+              "BloodHound",
+              "https://github.com/SpecterOps/BloodHound",
+              "Tool"
+            ],
+            [
+              "ired.team notes",
+              "https://www.ired.team/",
+              "Reference"
+            ],
+            [
+              "HackTricks",
+              "https://book.hacktricks.wiki/",
+              "Reference"
+            ]
           ]
         },
         {
@@ -929,6 +1855,19 @@
               "hint",
               "Log each box as \"Lab / box / CTF\", difficulty Medium, help \"None\" or \"A hint\". It counts itself"
             ]
+          ],
+          "why": "Medium boxes force you to chain steps and get stuck. Learning to get unstuck with only a hint is the real skill.",
+          "links": [
+            [
+              "Hack The Box Academy",
+              "https://academy.hackthebox.com/",
+              "Course"
+            ],
+            [
+              "TryHackMe",
+              "https://tryhackme.com/",
+              "Lab"
+            ]
           ]
         },
         {
@@ -940,6 +1879,63 @@
             [
               "method",
               "Each writeup shows your method: what you tried, what failed and what worked"
+            ]
+          ],
+          "why": "Writeups are public proof and your own study notes in one. Showing what failed as well as what worked is what readers value."
+        },
+        {
+          "id": "x7",
+          "label": "Exploit frameworks, password cracking and reverse engineering basics",
+          "opt": true,
+          "h": 10,
+          "s": 4,
+          "can": [
+            [
+              "msf",
+              "Search, configure and run a Metasploit module, and say why many exams limit it"
+            ],
+            [
+              "manual",
+              "Read a public exploit, fix it if needed, and run it by hand"
+            ],
+            [
+              "crack",
+              "Crack hashes with hashcat or John, choosing the right mode and wordlist"
+            ],
+            [
+              "bof",
+              "Complete a basic stack buffer overflow in a training lab"
+            ],
+            [
+              "ghidra",
+              "Open a small binary in Ghidra and find the function that checks a password"
+            ],
+            [
+              "lol",
+              "Misuse a built-in system tool (living off the land) and say how a defender would spot it"
+            ]
+          ],
+          "why": "Optional. Exploit frameworks speed up tests, and a little reverse engineering explains how exploits really work. Many exams restrict Metasploit, so learn the manual way too.",
+          "links": [
+            [
+              "Metasploit docs",
+              "https://docs.metasploit.com/",
+              "Docs"
+            ],
+            [
+              "Ghidra",
+              "https://ghidra-sre.org/",
+              "Tool"
+            ],
+            [
+              "pwn.college",
+              "https://pwn.college/",
+              "Course"
+            ],
+            [
+              "hashcat wiki",
+              "https://hashcat.net/wiki/",
+              "Docs"
             ]
           ]
         }
@@ -1016,6 +2012,19 @@
               "pub",
               "Shared at a link, sanitized"
             ]
+          ],
+          "why": "The report is the product a pentest customer pays for. Being able to write one is what separates a candidate from a hobbyist.",
+          "links": [
+            [
+              "Public pentest report samples",
+              "https://github.com/juliocesarfort/public-pentesting-reports",
+              "Reference"
+            ],
+            [
+              "Penetration Testing Execution Standard",
+              "http://www.pentest-standard.org/",
+              "Reference"
+            ]
           ]
         },
         {
@@ -1035,6 +2044,19 @@
             [
               "notes",
               "Notes good enough to rebuild the attack path a week later"
+            ]
+          ],
+          "why": "Real networks have several machines. Chaining access and pivoting is a different skill from owning one box.",
+          "links": [
+            [
+              "Hack The Box Academy",
+              "https://academy.hackthebox.com/",
+              "Course"
+            ],
+            [
+              "TryHackMe",
+              "https://tryhackme.com/",
+              "Lab"
             ]
           ]
         },
@@ -1057,6 +2079,19 @@
               "ack",
               "It was accepted, fixed or acknowledged"
             ]
+          ],
+          "why": "One real finding, with permission, shows you can work outside a lab. It is the strongest line on a junior pentester CV.",
+          "links": [
+            [
+              "disclose.io",
+              "https://disclose.io/",
+              "Reference"
+            ],
+            [
+              "HackerOne programs",
+              "https://hackerone.com/directory/programs",
+              "Reference"
+            ]
           ]
         },
         {
@@ -1077,7 +2112,8 @@
               "share",
               "You published one piece of work in it: a writeup, a tool or a talk"
             ]
-          ]
+          ],
+          "why": "Pentest teams hire for depth in one area. Picking one and going deep makes you more useful than being average at everything."
         },
         {
           "id": "t4",
@@ -1093,7 +2129,8 @@
               "do",
               "You did at least one piece of it, with written approval"
             ]
-          ]
+          ],
+          "why": "Offensive work inside your own company is the shortest road to a pentest title. Ask, in writing, and do it with permission."
         },
         {
           "id": "t5",
@@ -1104,6 +2141,96 @@
             [
               "five",
               "At least 5 tailored applications to junior pentest or offensive roles"
+            ]
+          ],
+          "why": "Applying in the right direction, with a CV that already shows offensive proof, is the last step of this path."
+        },
+        {
+          "id": "x8",
+          "label": "Know the cert landscape",
+          "opt": true,
+          "h": 2,
+          "s": 1,
+          "can": [
+            [
+              "entry",
+              "Say what A+, Network+, Linux+, Security+ and CCNA prove, and who asks for them"
+            ],
+            [
+              "off",
+              "Compare hands-on offensive certs (eJPT, PNPT, CPTS, OSCP, GPEN, GWAPT, CREST) by cost, format and reputation"
+            ],
+            [
+              "mgmt",
+              "Say why CISSP, CISM, CISA and GSEC suit later or different roles, and why CEH has a mixed reputation"
+            ],
+            [
+              "pick",
+              "Pick at most one cert for the next 6 months and write down why"
+            ]
+          ],
+          "why": "Optional. Certs are not phase gates here, but you should know what each one signals so you spend money only where it helps the role you want.",
+          "links": [
+            [
+              "CompTIA certifications",
+              "https://www.comptia.org/certifications",
+              "Reference"
+            ],
+            [
+              "OffSec PEN-200 (OSCP)",
+              "https://www.offsec.com/courses/pen-200/",
+              "Reference"
+            ]
+          ]
+        },
+        {
+          "id": "x9",
+          "label": "Cloud deeper: infrastructure as code, containers and serverless",
+          "opt": true,
+          "h": 10,
+          "s": 4,
+          "can": [
+            [
+              "iac",
+              "Read a short Terraform file and spot an insecure setting"
+            ],
+            [
+              "svl",
+              "Explain serverless functions and their main security risks"
+            ],
+            [
+              "cont",
+              "Explain containers versus VMs and one common container misconfiguration"
+            ],
+            [
+              "three",
+              "Name the identity, storage and logging services in AWS, Azure and GCP"
+            ],
+            [
+              "share",
+              "Explain the risk of shared links in S3, Google Drive, OneDrive, Dropbox and Box"
+            ],
+            [
+              "lab",
+              "Finish flaws2.cloud or a similar cloud attack lab"
+            ]
+          ],
+          "why": "Optional. Cloud testing is a growing specialism. Infrastructure as code, containers and serverless are where most modern misconfigurations live.",
+          "links": [
+            [
+              "flaws2.cloud",
+              "https://flaws2.cloud/",
+              "Lab"
+            ],
+            [
+              "Wiz Cloud Security Academy",
+              "https://www.wiz.io/academy",
+              "Course"
+            ],
+            [
+              "Terraform docs",
+              "https://developer.hashicorp.com/terraform/docs",
+              "Docs"
             ]
           ]
         }
@@ -1314,6 +2441,66 @@
         "grc",
         "vuln"
       ]
+    ],
+    [
+      "crypto",
+      "Cryptography basics (hashing, keys, TLS)",
+      [
+        "soc",
+        "grc",
+        "vuln"
+      ]
+    ],
+    [
+      "iam",
+      "Identity & access (authN vs authZ, MFA, SSO)",
+      [
+        "soc",
+        "grc",
+        "vuln"
+      ]
+    ],
+    [
+      "concepts",
+      "Security concepts & frameworks (CIA, zero trust, ATT&CK, ISO 27001)",
+      [
+        "soc",
+        "grc",
+        "vuln"
+      ]
+    ],
+    [
+      "controls",
+      "Defensive controls & hardening (firewall, IDS/IPS, EDR, DLP)",
+      [
+        "soc",
+        "grc"
+      ]
+    ],
+    [
+      "threats",
+      "Attack types & malware (MITM, social engineering, wireless)",
+      [
+        "soc",
+        "vuln"
+      ]
+    ],
+    [
+      "forensics",
+      "Digital forensics & malware triage",
+      [
+        "soc"
+      ]
+    ],
+    [
+      "itsupport",
+      "IT support basics (hardware, OS, troubleshooting)",
+      []
+    ],
+    [
+      "exploit",
+      "Exploit frameworks, password cracking & reverse engineering",
+      []
     ]
   ],
   "skills_note": "The old 'cert' skill row is removed from readiness. Certs live in optional goals. If the user already ticked 'cert', keep the tick as a completed optional goal.",
@@ -1324,10 +2511,14 @@
     ],
     "net": [
       "f2",
-      "f5"
+      "f5",
+      "v1",
+      "x2",
+      "x3"
     ],
     "script": [
-      "f4"
+      "f4",
+      "x6"
     ],
     "git": [
       "f6",
@@ -1355,7 +2546,8 @@
     ],
     "risk": [
       "d1",
-      "d2"
+      "d2",
+      "x10"
     ],
     "vendor": [
       "h1"
@@ -1368,9 +2560,13 @@
     ],
     "scan": [
       "d6",
-      "w3"
+      "w3",
+      "v2"
     ],
-    "cloud": [],
+    "cloud": [
+      "cl1",
+      "x9"
+    ],
     "ai": [
       "d8"
     ],
@@ -1392,6 +2588,33 @@
       "f7",
       "h3",
       "o2"
+    ],
+    "crypto": [
+      "v1"
+    ],
+    "iam": [
+      "v1"
+    ],
+    "concepts": [
+      "v2"
+    ],
+    "controls": [
+      "v2",
+      "x4"
+    ],
+    "threats": [
+      "v3",
+      "x4"
+    ],
+    "forensics": [
+      "x5",
+      "d5"
+    ],
+    "itsupport": [
+      "x1"
+    ],
+    "exploit": [
+      "x7"
     ]
   },
   "milestone_keywords": {
@@ -1478,5 +2701,63 @@
     "https://careers-personifyhealth.icims.com/jobs/4819/grc-analyst-i/job",
     "https://www.pact-one.com/2026/09/hipaa-security-rule-2026-status/",
     "https://www.blackhillsinfosec.com/getting-started-in-pentesting/"
+  ],
+  "skill_groups": [
+    [
+      "Systems & scripting",
+      [
+        "linux",
+        "win",
+        "script",
+        "git",
+        "itsupport"
+      ]
+    ],
+    [
+      "Networking & fundamentals",
+      [
+        "net",
+        "crypto",
+        "iam",
+        "concepts",
+        "threats"
+      ]
+    ],
+    [
+      "Detection & response",
+      [
+        "siem",
+        "ir",
+        "phish",
+        "controls",
+        "forensics"
+      ]
+    ],
+    [
+      "Governance, risk & compliance",
+      [
+        "hipaa",
+        "risk",
+        "vendor"
+      ]
+    ],
+    [
+      "Offensive, web & cloud",
+      [
+        "web",
+        "scan",
+        "exploit",
+        "cloud"
+      ]
+    ],
+    [
+      "Professional",
+      [
+        "ai",
+        "report",
+        "talk",
+        "folio"
+      ]
+    ]
   ]
 }
