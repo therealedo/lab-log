@@ -30,6 +30,7 @@ I work full time and I have started learning security several times, then droppe
 | **Bring your own AI** | Inside Claude, the AI features use Claude directly. On the web version, anyone can connect their own AI in Me → Settings: Claude with an Anthropic API key, OpenAI, OpenRouter, a local model (Ollama or LM Studio) or any OpenAI-compatible service. The key is held in memory, or saved only encrypted under a passphrase, and never goes into the log or backups. Without one, every feature falls back to a manual version. See [Security](#security). |
 | **Your data** | Cloud sync when opened inside Claude. A browser-only tracker at `?app` on the web version. One-click JSON backup and restore either way. |
 
+<p align="center"><img src="docs/path-map-desktop.png" width="70%" alt="Path map: zones as circuit boards with hex milestone nodes, a side-quest branch and a firewall gate"> <img src="docs/path-map-phone.png" width="22%" alt="Path map on a phone"></p>
 <p align="center"><img src="docs/roadmap.png" width="49%" alt="Roadmap with phases, exit criteria and CV proof milestones"> <img src="docs/journey.png" width="49%" alt="Journey page with stats, skills practiced and timeline"></p>
 <p align="center"><img src="docs/history.png" width="49%" alt="16-week activity calendar"> <img src="docs/mobile.png" width="22%" alt="Phone layout with bottom tab bar"></p>
 

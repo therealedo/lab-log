@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.16.0 · 2026-12-09
+- The Path is now a map. Each phase is a zone on a circuit board: required milestones are hex nodes on a trace that lights up in the zone's colour as you finish them, optional topics hang off a dashed "side quests" branch, and every zone ends at a firewall gate that opens when you pass its exit check. Nodes show Done, Learning, Up next (with a "You are here" pin), Not started, Skipped and Ahead.
+- Tap a node to open its card in a sheet: the same checkbox, "Done when you can" list, proof and "Learn this topic" panel as the list, plus Previous and Next to walk the path. Tap a gate for the exit check.
+- Map and List toggle at the top of the Path. The choice is remembered on this device. Animations are skipped when the device asks for reduced motion.
 ## 3.15.0 · 2026-12-09
 - Windows gets its own step. "Windows fundamentals" (file system, users and UAC, processes and services, registry, PowerShell, networking, Defender and hardening, Windows versus Windows Server) joins Phase 1 right after Linux. The Phase 2 milestone is renamed "Active Directory basics and Windows event logs", with the same checks, so your progress carries over.
 - Coverage re-check: added checks for PKI, key exchange and TLS (vocabulary 1), log sources and the Diamond Model (vocabulary 2), CSRF and directory traversal (web attacks in depth), and hex editors (forensics tools). Widened a few checks to name host and network IDS/IPS, isolation, CIDR and the default gateway, more social engineering types, and more sandboxes. Added WADComs to the Active Directory resources.
