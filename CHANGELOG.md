@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.20.0 · 2026-12-09
+- New Chat tab: a study coach you can reach from the main navigation, without opening the Path. Ask about a command, a concept, a box you are stuck on, or what to study next. The coach knows your path, your current milestone and your latest sessions, and you can tie a chat to one milestone. Answers stream in, code blocks have a Copy button, and Stop ends an answer early.
+- Chats are saved, so you can pick one up later: in your Claude account inside Claude, or in this browser on the web version. Delete any chat with a double tap.
+- Your Teach me courses are listed in the Chat tab with their progress and next lesson. Tap one to resume it in the study panel, or start a course on any topic from there. On a wide screen the course docks beside the chat.
+- Model choice: chat defaults to Sonnet 5.5 and new courses and lessons default to Opus 5.5. You can switch either one (Sonnet, Opus, Haiku or Fable). Inside Claude, each answer says which model wrote it; if your plan can't use the model you picked, Claude answers with the closest one it can and says so. On the web version, model choice works with the Claude (Anthropic) provider; other providers always use the model you connected in Settings.
+
 ## 3.19.0 · 2026-12-09
 - The Jobs tab plays like the rest of the game. A status strip up top shows skills proven, your closest door, missions in play and follow-ups due; tap any of them to jump to that section.
 - The three roles are now doors with a gate meter: one segment per skill (filled when proven, striped when ticked without proof) and a 70% line. Each door says Locked and how many proven skills are left, and opens with "Apply now" at 70%. Same readiness rule as before.
