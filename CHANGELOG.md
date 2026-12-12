@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.21.0 · 2026-12-12
+- Busy season mode, in Me → Settings: a lighter plan for up to 8 weeks. Two sessions of 10 minutes or more a week keep your week streak, missed study days don't count, there is one daily quest, and Today shows only the log button and your next step. It ends by itself, then Today asks how it went: it went well, it was hard (fresh start), or 2 more weeks.
+- Fresh start day: pick a restart date. That day a restart screen redoes your if-then plan and study days, and missed days before it stop counting as misses. Sessions, XP and progress stay.
+- Focus view: the Path map folds the zones after the one you are in ("Show this zone" opens one), and Loadout, Missions and Interview prep stay hidden until Phase 3. "Show everything" in Jobs or Me → Settings turns it off.
+- Pace forecast: phases now say how many weeks are left and roughly when you finish, based on your last 4 weeks of logged minutes (or your weekly goal until you have 2 weeks of history). The old fixed week ranges ran about 20% short of the hour estimates.
+- "Fastest door only" on the Path shows just the milestones behind the healthcare security / compliance analyst skills, in order.
+- New session type "Security at work". It counts toward the milestone "Take on a security task at your current job".
+- When you log "Something else", a typed title suggests the matching milestone, for example "Updated VMware workstation" suggests "Lab VM and a notes system set up".
+- Tests: `tests/run.js` checks the streak, repair, freezes, pause, busy season, fresh start, quests, XP, milestone locks, the forecast and focus view, and runs in GitHub Actions on every push.
+- Moved the course screenshots from the repo root into `docs/course`.
+
 ## 3.20.0 · 2026-12-09
 - New Chat tab: a study coach you can reach from the main navigation, without opening the Path. Ask about a command, a concept, a box you are stuck on, or what to study next. The coach knows your path, your current milestone and your latest sessions, and you can tie a chat to one milestone. Answers stream in, code blocks have a Copy button, and Stop ends an answer early.
 - Chats are saved, so you can pick one up later: in your Claude account inside Claude, or in this browser on the web version. Delete any chat with a double tap.

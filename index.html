@@ -657,6 +657,16 @@ details.more summary,.link{border-radius:6px}
 .bdg.got{box-shadow:0 6px 18px -10px color-mix(in srgb,var(--heat) 70%,transparent)}
 /* path map: zones on a circuit board. Each zone has its own trace colour (--zc). */
 .pvbar{justify-content:space-between;margin-bottom:6px}.pvbar .seg{margin:0}
+.pvbar .chip.mchip{min-height:40px}#doorTxt{margin:0 0 12px}
+/* focus view: later zones fold to a header until you open them */
+.zone.fold .zfold{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px 18px}.zone.fold .zfold .btn{min-height:40px}
+.busy #timer:not(.run){display:none}
+.zf{font-size:12px;margin-top:2px}
+/* busy season: Today keeps only the mission and the next step */
+.busy [data-view=home] .bz-hide{display:none}.busy [data-view=home] .hero,.busy [data-view=home] .grid2{grid-template-columns:1fr}
+.mission .bzw{display:flex;gap:6px;margin:10px 0 2px}.mission .bzw i{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 18%,transparent)}.mission .bzw i.on{background:currentColor}
+.mission .rv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lsug{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:-6px;padding:10px 14px;border-radius:14px;background:var(--zone);font-size:14px;animation:rise .35s var(--e-out)}
 .z0{--zc:light-dark(#1240e0,#6d8cff)}.z1{--zc:light-dark(#0b8a8a,#3fd0c9)}.z2{--zc:light-dark(#b86e00,#ffb74d)}.z3{--zc:light-dark(#c8325c,#ff6f95)}.z4{--zc:light-dark(#6d3fe0,#a98bff)}
 .mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 14px;font-size:12px;color:var(--mute)}
 .mlegend span{display:inline-flex;align-items:center;gap:6px}
@@ -761,7 +771,7 @@ details.more summary,.link{border-radius:6px}
   <section class="view" data-view="home">
    <div class="hero">
     <div class="card mission" id="mission"></div>
-    <div class="card">
+    <div class="card bz-hide">
      <div class="flame"><svg viewBox="0 0 110 120" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e07a00"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient></defs>
       <path d="M55 6c6 22 34 32 34 64a34 34 0 0 1-68 0c0-16 10-26 16-32 0 10 5 16 11 16 0-20-4-32 7-48z" fill="url(#fg)" id="flameP"/><path d="M55 60c3 10 16 14 16 28a16 16 0 0 1-32 0c0-8 6-12 8-16 1 6 4 8 6 8 0-8-1-14 2-20z" fill="#fff" opacity=".55"/></svg>
       <div><div class="n" id="hStreak">0</div><div style="font-weight:600" id="hStreakL">day streak</div><div class="msg" id="hBest"></div><div class="msg" id="hWeeks"></div></div></div>
@@ -769,13 +779,13 @@ details.more summary,.link{border-radius:6px}
     </div>
    </div>
    <div class="grid2">
-    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>Daily quests</h2><span class="msg" id="qBonus"></span></div><div id="quests"></div></div>
+    <div class="card bz-hide"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>Daily quests</h2><span class="msg" id="qBonus"></span></div><div id="quests"></div></div>
     <div class="card nowc" id="nowMs"></div>
    </div>
-   <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>This week</h2><span class="num" id="wkMin"></span></div><div class="bar" style="margin-top:12px;height:14px"><i id="wkBar"></i></div><p class="msg" id="wkTxt" style="margin:8px 0 0"></p></div>
-   <div class="card lvmini" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="row" style="gap:10px"><span class="lvbig" id="hLvl">Level 1</span><span class="msg" id="hRank"></span></div><span class="msg num" id="hXp"></span></div><div class="bar" style="margin-top:8px"><i id="hBar"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><span class="msg" id="hToGo"></span><div class="next" id="hNext"></div></div></div>
-   <div class="card hide" id="fuCard" style="margin-top:16px"></div>
-   <div class="card hide" id="pubCard" style="margin-top:16px"></div>
+   <div class="card bz-hide" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>This week</h2><span class="num" id="wkMin"></span></div><div class="bar" style="margin-top:12px;height:14px"><i id="wkBar"></i></div><p class="msg" id="wkTxt" style="margin:8px 0 0"></p></div>
+   <div class="card lvmini bz-hide" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="row" style="gap:10px"><span class="lvbig" id="hLvl">Level 1</span><span class="msg" id="hRank"></span></div><span class="msg num" id="hXp"></span></div><div class="bar" style="margin-top:8px"><i id="hBar"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><span class="msg" id="hToGo"></span><div class="next" id="hNext"></div></div></div>
+   <div class="card hide bz-hide" id="fuCard" style="margin-top:16px"></div>
+    <div class="card hide bz-hide" id="pubCard" style="margin-top:16px"></div>
    <div class="card hide" id="installCard" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h3>Put Lab Log on your desktop</h3><p class="msg" style="margin:4px 0 0">Its own window and icon, same data, study reminders.</p></div><button class="btn" type="button" data-install>Install app</button></div></div>
   </section>
 
@@ -797,7 +807,8 @@ details.more summary,.link{border-radius:6px}
     <ol style="margin:0 0 8px;padding-left:20px"><li>Practice each item. Tap the ones you practiced when you log a session, or tick them here.</li><li>Reach the minimum practice it shows, for example 10 hours over 5 study days. Hours count when you log a session on that milestone.</li><li>Tick the milestone and attach proof: a session note, a writeup, a repo or a link you could show in an interview.</li></ol>
     <p style="margin:0 0 8px">Counted milestones (writeups, boxes, applications, people) tick themselves when the count is reached. +100 XP per milestone.</p>
     <p style="margin:0">Each phase ends with an exit check: a hands-on challenge you do in your lab, with proof, and an oral exam of 8 questions from a rotating bank. The exam is practice you can take any time. The phase counts as proven when both are passed.</p></div></details>
-   <div class="row pvbar"><div class="seg" id="pvSeg" role="group" aria-label="Path view"><button type="button" data-pv="map" aria-pressed="true">Map</button><button type="button" data-pv="list" aria-pressed="false">List</button></div></div>
+   <div class="row pvbar"><div class="seg" id="pvSeg" role="group" aria-label="Path view"><button type="button" data-pv="map" aria-pressed="true">Map</button><button type="button" data-pv="list" aria-pressed="false">List</button></div><button type="button" class="chip mchip" id="doorBtn" aria-pressed="false">Fastest door only</button></div>
+    <p class="msg hide" id="doorTxt"></p>
    <div id="pmapWrap"><div class="mlegend" aria-label="Map key"><span class="k-done"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Done</span><span class="k-learn"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Learning</span><span class="k-next"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/><circle cx="8" cy="8" r="2.4"/></svg>Up next</span><span class="k-open"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Not started</span><span class="k-skip"><svg class="lg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5"/></svg>Skipped</span><span><i class="lgside"></i>Optional side quest</span><span><i class="lggate"></i>Exit check gate</span></div>
     <div id="pmap" class="pmap"></div></div>
    <div id="phases" class="hide"></div>
@@ -821,6 +832,7 @@ details.more summary,.link{border-radius:6px}
    <div class="jhud" id="jHud"></div>
    <div class="roles" id="roles"></div>
    <div class="seg" role="group" aria-label="Career section"><button type="button" data-seg="skills" aria-pressed="true">Loadout</button><button type="button" data-seg="folio" aria-pressed="false">Portfolio</button><button type="button" data-seg="writeups" aria-pressed="false">Writeups</button><button type="button" data-seg="apps" aria-pressed="false">Missions<span class="cnt hide" id="dueN"></span></button><button type="button" data-seg="career" aria-pressed="false">Career</button><button type="button" data-seg="interview" aria-pressed="false">Interview</button></div>
+   <p class="msg hide" id="jFocus" style="margin:-4px 0 12px">Loadout, Missions and Interview prep open when you reach Phase 3. <button class="link" type="button" data-showall>Show everything</button></p>
    <div class="card" data-pane="skills"><div id="skills"></div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="cvCopy">Copy CV skills</button><span class="msg" id="cvMsg" role="status"></span></div><textarea id="cvTxt" class="hide" readonly rows="8" aria-label="Your CV skills, grouped" style="margin-top:8px"></textarea></div>
    <div class="card hide" data-pane="folio"><form class="mini" id="pf"><input id="pTitle" placeholder="Project or writeup title" aria-label="Project title" required><input id="pLink" placeholder="https://github.com/… (optional)" aria-label="Project link"><button class="btn ghost" type="submit">Add project</button></form><div class="ideas" id="ideas"></div><div id="projects"></div></div>
    <div class="card hide" data-pane="apps"><div id="pipe"></div><form class="mini mnew" id="af"><div class="k">New mission</div><input id="aCo" placeholder="Company" aria-label="Company" required><input id="aRole" placeholder="Role, e.g. SOC Analyst I" aria-label="Role" required><input id="aLink" placeholder="Job link (optional)" aria-label="Job link"><button class="btn ghost" type="submit">Add mission</button></form><div id="apps"></div></div>
@@ -867,6 +879,13 @@ details.more summary,.link{border-radius:6px}
     <div class="card"><h3>Planned pause</h3><p class="msg" style="margin:4px 0 12px">A crunch week? Pause for up to 14 days with a set return date. Your streaks, freezes and reminders wait for you.</p>
      <div id="pzOff"><label for="pzTo">Back on</label><div class="row"><input id="pzTo" type="date" style="flex:1;min-width:0"><button class="btn ghost" id="pzBtn" type="button">Start pause</button></div></div>
      <div id="pzOn" class="hide"><p id="pzTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="pzEnd" type="button">End pause now</button></div><span class="msg" id="pzMsg"></span></div>
+    <div class="card"><h3>Busy season</h3><p class="msg" style="margin:4px 0 12px">Swamped at work for a while? Switch to a lighter plan for up to 8 weeks. Two sessions of 10 minutes or more a week keep your week streak, missed study days don't count, there is one daily quest, and Today shows only your log button and next step. It ends by itself and asks how it went.</p>
+     <div id="bzOff"><label for="bzTo">Lighter plan until</label><div class="row"><input id="bzTo" type="date" style="flex:1;min-width:0"><button class="btn ghost" id="bzBtn" type="button">Start busy season</button></div></div>
+     <div id="bzOn" class="hide"><p id="bzTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="bzEnd" type="button">End it now</button></div><span class="msg" id="bzMsg"></span></div>
+    <div class="card"><h3>Fresh start day</h3><p class="msg" style="margin:4px 0 12px">Pick a day to start over. That day you redo your if-then plan and study days, and missed days before it stop counting as misses. Your sessions, XP and progress stay.</p>
+     <div id="frOff"><label for="frDate">Restart on</label><div class="row"><input id="frDate" type="date" style="flex:1;min-width:0"><button class="btn ghost" id="frBtn" type="button">Set fresh start</button></div></div>
+     <div id="frOn" class="hide"><p id="frTxt" style="margin:0 0 10px"></p><button class="btn ghost" id="frCancel" type="button">Cancel it</button></div><span class="msg" id="frMsg"></span></div>
+    <div class="card"><h3>Focus view</h3><p class="msg" style="margin:4px 0 12px">Keeps the app light while you start: the Path folds the zones after the one you are in, and Loadout, Missions and Interview prep stay hidden until Phase 3.</p><label class="ck" style="font-size:15px;margin:0"><input type="checkbox" id="showAll"> Show everything</label></div>
     <div class="card"><h3>App</h3><p class="msg" style="margin:4px 0 12px" id="appTxt">Install Lab Log from the Claude desktop app for its own window and icon. Your data lives in your Claude account, so it never resets when you switch devices.</p><div class="row"><button class="btn hide" type="button" data-install>Install app</button><button class="btn ghost hide" id="notifBtn" type="button">Turn on study reminders</button><span class="msg" id="appMsg"></span></div></div>
     <div class="card hide" id="aiCard"><h3>Connect your own AI</h3><p class="msg" style="margin:4px 0 12px">Turns on the AI features: quiz questions from your notes, harder questions, writeup and story drafts, mock interviews and oral exams with feedback. Inside Claude, Claude is built in. In the web version, bring your own key from Claude, OpenAI, OpenRouter, a model running on your computer, or any OpenAI-compatible service. You pay your provider for what you use.</p>
      <div class="two"><div><label for="aiProv">Provider</label><select id="aiProv"></select></div><div id="aiModelCol"><label for="aiModel">Model</label><input id="aiModel" list="aiModels" autocomplete="off" spellcheck="false"><datalist id="aiModels"></datalist></div></div>
@@ -899,6 +918,7 @@ details.more summary,.link{border-radius:6px}
   <input type="hidden" id="fMs">
   <div class="lpick" id="lPick" inert><div class="lpick-in"><input id="lFind" type="search" placeholder="Search milestones" aria-label="Search milestones" autocomplete="off" spellcheck="false"><div class="lpick-list" id="lPickList"></div></div></div>
   <div id="lTitleMain"></div>
+  <div class="lsug hide" id="lSug" aria-live="polite"></div>
   <div id="lDidRow"><div class="lhead"><label id="didLbl">What did you practice?</label><span class="msg" id="didN" aria-live="polite"></span></div><div class="dlist" id="didChips" role="group" aria-labelledby="didLbl"></div>
    <div class="dother" id="dOther" inert><div><input id="fOther" maxlength="140" placeholder="What else did you practice?" aria-label="What else did you practice?" style="margin-top:8px"></div></div></div>
   <p class="msg hide" id="lBox" style="margin:0">Boxes count toward this milestone by themselves. Set the difficulty and the help you used under More.</p>
@@ -959,8 +979,9 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const monday=d=>addDays(day0(d),-((d.getDay()+6)%7));
-const APP_VERSION='3.20.0';
-const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review'];
+const APP_VERSION='3.21.0';
+const TYPES=['Course / module','Lab / box / CTF','Project','Home lab','Reading / video','Cert prep','Notes / review','Security at work'];
+const WORK='Security at work'; /* v3.21: work sessions count toward milestone h1 */
 const LAB='Lab / box / CTF';
 const TYPE_ALIAS={'HTB Academy module':'Course / module','Box / machine':LAB,'Own lab':'Home lab','Video / reading':'Reading / video'};
 const typeOf=e=>TYPE_ALIAS[e.type]||e.type||'Course / module';
@@ -973,7 +994,7 @@ const ROLES=[{"id": "grc", "t": "Healthcare security / compliance analyst", "d":
 const SKILLS=[["linux", "Linux command line", ["soc", "grc", "vuln"]], ["net", "TCP/IP, DNS, HTTP basics", ["soc", "grc", "vuln"]], ["script", "Python or Bash scripting", ["soc", "vuln"]], ["git", "Git and GitHub", ["soc", "vuln"]], ["win", "Windows & Active Directory", ["soc", "grc"]], ["siem", "SIEM & log analysis", ["soc"]], ["ir", "Incident response process", ["soc", "grc"]], ["phish", "Phishing & email analysis", ["soc"]], ["hipaa", "HIPAA Security Rule & healthcare compliance", ["grc"]], ["risk", "Risk assessment & risk register (NIST CSF 2.0)", ["grc"]], ["vendor", "Vendor / third-party security review", ["grc"]], ["web", "OWASP Top 10 & web proxy", ["vuln"]], ["scan", "Vulnerability scanning & prioritising", ["soc", "vuln"]], ["cloud", "Cloud basics (identity and access)", ["grc", "vuln"]], ["ai", "Working with AI tools and checking their output", ["soc", "grc", "vuln"]], ["report", "Clear written findings", ["soc", "grc", "vuln"]], ["talk", "Explaining risk to non-technical people", ["soc", "grc", "vuln"]], ["folio", "3+ public projects or writeups", ["soc", "grc", "vuln"]], ["crypto", "Cryptography basics (hashing, keys, TLS)", ["soc", "grc", "vuln"]], ["iam", "Identity & access (authN vs authZ, MFA, SSO)", ["soc", "grc", "vuln"]], ["concepts", "Security concepts & frameworks (CIA, zero trust, ATT&CK, ISO 27001)", ["soc", "grc", "vuln"]], ["controls", "Defensive controls & hardening (firewall, IDS/IPS, EDR, DLP)", ["soc", "grc"]], ["threats", "Attack types & malware (MITM, social engineering, wireless)", ["soc", "vuln"]], ["forensics", "Digital forensics & malware triage", ["soc"]], ["itsupport", "IT support basics (hardware, OS, troubleshooting)", []], ["exploit", "Exploit frameworks, password cracking & reverse engineering", []], ["pentest", "Penetration testing: enumeration, exploitation, privilege escalation, pivoting", []]];
 const SKILL_MS={"linux":["f1","p1"],"net":["f2","f5","v1","x2","x3"],"script":["f4","x6"],"git":["f6","f4"],"win":["win1","d3","p2","p3"],"siem":["d4","d7"],"ir":["d5","d7"],"phish":["d5"],"hipaa":["d1","d2"],"risk":["d1","d2","x10"],"vendor":["h1"],"web":["w2","w1","w4","o1","o4","o8"],"scan":["d6","w3","v2","o3"],"cloud":["cl1","x9"],"ai":["d8"],"report":["f7","d2","d7","w4","o2","c2"],"talk":["h1","h2","h4","h6"],"folio":["f7","h3","o2"],"crypto":["v1"],"iam":["v1"],"concepts":["v2"],"controls":["v2","x4"],"threats":["v3","x4"],"forensics":["x5","d5"],"itsupport":["x1"],"exploit":["o5","o6","x7"],"pentest":["o3","o4","o5","o6","o7","o8","p1","p2","p3","w3"]};
 const SKILL_GROUPS=[["Systems & scripting",["linux","win","script","git","itsupport"]],["Networking & fundamentals",["net","crypto","iam","concepts","threats"]],["Detection & response",["siem","ir","phish","controls","forensics"]],["Governance, risk & compliance",["hipaa","risk","vendor"]],["Offensive, web & cloud",["pentest","web","scan","exploit","cloud"]],["Professional",["ai","report","talk","folio"]]];
-const MS_KW={"p1":"linux priv","p2":"windows priv","p3":"active directory (enum|attack)|kerberoast|bloodhound|\\bad (enum|attack)","o7":"pivot|tunnel|port forward|chisel|ligolo|proxychains","o5":"file transfer|reverse shell|bind shell|payload|msfvenom|metasploit|meterpreter","o6":"password attack|hashcat|\\bjohn\\b|hydra|credential|password spray|crack","o4":"ffuf|fuzz|subdomain|vhost|information gathering|\\brecon","o8":"common app|wordpress|joomla|drupal|tomcat|jenkins|\\bcms\\b","o3":"footprint|common services|\\bsmb\\b|\\bftp\\b|snmp|\\bnfs\\b|smtp","d7":"soc lab|home soc","d2":"risk assessment|risk register|\\bsra\\b","w4":"assuroflow","c2":"pentest report","o2":"(box|machine|lab) write-?up","f7":"write-?up|blog post","f4":"python|port scanner|log parser","w3":"methodology","d6":"nmap|nessus|openvas|vuln\\w* scan","o1":"ssrf|file upload|command injection|access control|web attack","w2":"owasp|sql ?injection|sqli|\\bxss\\b","w1":"burp|web proxy|\\bzap\\b","d4":"siem|splunk|wazuh|elastic|detection|log analysis|security monitoring","d5":"incident|phish|email analysis","d1":"hipaa|nist|\\bcsf\\b","d3":"windows|active directory","d8":"\\bai\\b|\\bllm|chatgpt","f2":"network|wireshark|tcp|\\bdns\\b|packet|subnet","f5":"web app|web request|\\bhttp|cookie|\\bapi\\b","f6":"\\bgit","f1":"linux|bandit|bash|shell|\\bssh\\b|permissions","f3":"lab vm|virtualbox|vmware|\\bkali\\b|parrot|obsidian|notes system","h1":"vendor review","h2":"\\bcv\\b|resume|linkedin","h3":"portfolio","h4":"interview","h5":"job application","h6":"meetup|coffee chat","t1":"pro ?lab|multi-machine","t2":"bug bounty|disclosure"};
+const MS_KW={"p1":"linux priv","p2":"windows priv","p3":"active directory (enum|attack)|kerberoast|bloodhound|\\bad (enum|attack)","o7":"pivot|tunnel|port forward|chisel|ligolo|proxychains","o5":"file transfer|reverse shell|bind shell|payload|msfvenom|metasploit|meterpreter","o6":"password attack|hashcat|\\bjohn\\b|hydra|credential|password spray|crack","o4":"ffuf|fuzz|subdomain|vhost|information gathering|\\brecon","o8":"common app|wordpress|joomla|drupal|tomcat|jenkins|\\bcms\\b","o3":"footprint|common services|\\bsmb\\b|\\bftp\\b|snmp|\\bnfs\\b|smtp","d7":"soc lab|home soc","d2":"risk assessment|risk register|\\bsra\\b","w4":"assuroflow","c2":"pentest report","o2":"(box|machine|lab) write-?up","f7":"write-?up|blog post","f4":"python|port scanner|log parser","w3":"methodology","d6":"nmap|nessus|openvas|vuln\\w* scan","o1":"ssrf|file upload|command injection|access control|web attack","w2":"owasp|sql ?injection|sqli|\\bxss\\b","w1":"burp|web proxy|\\bzap\\b","d4":"siem|splunk|wazuh|elastic|detection|log analysis|security monitoring","d5":"incident|phish|email analysis","d1":"hipaa|nist|\\bcsf\\b","d3":"windows|active directory","d8":"\\bai\\b|\\bllm|chatgpt","f2":"network|wireshark|tcp|\\bdns\\b|packet|subnet","f5":"web app|web request|\\bhttp|cookie|\\bapi\\b","f6":"\\bgit","f1":"linux|bandit|bash|shell|\\bssh\\b|permissions","f3":"lab vm|virtualbox|vmware|\\bkali\\b|parrot|obsidian|notes system","h1":"vendor review|at work|for work|my job|work task|security awareness|phishing awareness","h2":"\\bcv\\b|resume|linkedin","h3":"portfolio","h4":"interview","h5":"job application","h6":"meetup|coffee chat","t1":"pro ?lab|multi-machine","t2":"bug bounty|disclosure"};
 const IDEAS=["Lab Log study platform (this app, public repo)", "Python port scanner or log parser", "HIPAA security risk assessment with risk register", "Home SOC lab investigation (Wazuh)", "AI-assisted investigations: where the AI was wrong", "AssuroFlow security review", "5 box or lab writeups", "Full practice pentest report"];
 const GOAL_SUGG=[{"t": "CompTIA Security+", "why": "The one cert that works as an HR filter: listed in roughly 70% of entry-level SOC postings. Worth it if SOC is the target; the two healthcare GRC postings checked listed no cert.", "when": "Phase 3"}, {"t": "A hands-on blue team cert (HTB CDSA, BTL1, THM SAL1 or Microsoft SC-200)", "why": "Practical proof for SOC roles. Pick one at most.", "when": "Phase 3"}, {"t": "A hands-on pentest cert (HTB CPTS or OSCP)", "why": "CPTS fits the HTB subscription: it needs 100% of the Penetration Tester path, then a 10-day hands-on exam that ends in a commercial-grade report. The Phase 4 milestones follow that path. OSCP is the one hiring leads name most. Only after phase 4.", "when": "Phase 5"}];
 const PST=['Idea','In progress','Done'],AST=['Saved','Applied','Interview','Offer','Rejected'];
@@ -1112,22 +1133,35 @@ const minsByDay=()=>{const m={};for(const e of entries)m[e.date]=(m[e.date]||0)+
 const paused=k=>(settings.pauses||[]).some(p=>p&&k>=p.from&&k<p.to);
 const pauseNow=()=>{const tk=ymd(new Date());return (settings.pauses||[]).find(p=>p&&tk>=p.from&&tk<p.to)||null};
 const fmtDay=k=>parse(k).toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'});
+/* Busy season (v3.21): settings.busy = [{from, to, min, how}], "to" inclusive, at most 8 weeks. While one is on, study
+   days can't be missed, a week counts toward the week streak with min sessions of BUSY_LEN+ minutes, and there is one
+   daily quest. After it ends, Today asks how it went (how: good | hard). Fresh start (settings.fresh = {date, done}):
+   from that date on, missed study days before it no longer count. Both are optional fields, so old settings still load. */
+const BUSY_MIN=2,BUSY_LEN=10,BUSY_MAX=56;
+const busyList=()=>Array.isArray(settings.busy)?settings.busy.filter(b=>b&&b.from&&b.to):[];
+const busyOf=k=>busyList().find(b=>k>=b.from&&k<=b.to)||null;
+const busyNow=()=>busyOf(ymd(new Date()));
+const busyDue=()=>{const tk=ymd(new Date());return busyList().find(b=>b.to<tk&&!b.how)||null};
+const freshFrom=()=>{const f=settings.fresh&&settings.fresh.date,tk=ymd(new Date());return f&&f<=tk?f:''};
+const busyCount=(from,to)=>entries.filter(e=>e.date>=from&&e.date<=to&&credited(e)&&+e.minutes>=BUSY_LEN).length;
 const credited=e=>!e.createdAt||String(e.createdAt)<BACKDATE_FROM||Math.round((day0(new Date(e.createdAt))-parse(e.date))/864e5)<=2;
 const creditByDay=()=>{const m={};for(const e of entries)if(credited(e))m[e.date]=(m[e.date]||0)+(+e.minutes||0);return m};
 function streakInfo(){
- const P=plan(),today=day0(new Date()),tk=ymd(today),frzDays=new Set(),repDays=new Set(),bd=creditByDay();
+ const P=plan(),today=day0(new Date()),tk=ymd(today),frzDays=new Set(),repDays=new Set(),bd=creditByDay(),F=freshFrom();
  const first=Object.keys(bd).filter(k=>bd[k]>0).sort()[0];
  if(!first)return {cur:0,best:0,fr:0,frzDays,repDays,crack:null,miss:0,wk:0,wkBest:0};
  let run=0,best=0,fr=0,crack=null,miss=0;
  for(let x=parse(first);x<=today;x=addDays(x,1)){const k=ymd(x);
   if(bd[k]){run++;miss=0;if(crack){repDays.add(k);crack=null}if(run%7===0&&fr<2)fr++;if(run>best)best=run}
-  else if(P.has(x.getDay())&&k!==tk&&!paused(k)){
+  else if(P.has(x.getDay())&&k!==tk&&!paused(k)&&!busyOf(k)&&!(F&&k<F)){
    if(fr>0&&run>0){fr--;frzDays.add(k)}
    else{miss++;if(run>0&&!crack)crack=k;else{run=0;crack=null}}}}
- // weekly streak: weeks that hit the goal in a row; this week and paused weeks never break it
- const goal=+settings.weeklyGoal||300,cw=ymd(monday(today));let w=monday(parse(first)),wr=0,wkBest=0;
- for(;ymd(w)<=cw;w=addDays(w,7)){let m=0,pz=false;for(let i=0;i<7;i++){const k=ymd(addDays(w,i));m+=bd[k]||0;if(paused(k))pz=true}
-  if(m>=goal){wr++;if(wr>wkBest)wkBest=wr}else if(ymd(w)!==cw&&!pz)wr=0}
+ // weekly streak: weeks that hit the goal in a row; this week and paused weeks never break it.
+ // A week that touches a busy season counts with its minimum number of 10+ minute sessions instead of the minute goal.
+ const goal=+settings.weeklyGoal||300,cw=ymd(monday(today)),cnt={};let w=monday(parse(first)),wr=0,wkBest=0;
+ for(const e of entries)if(credited(e)&&+e.minutes>=BUSY_LEN)cnt[e.date]=(cnt[e.date]||0)+1;
+ for(;ymd(w)<=cw;w=addDays(w,7)){let m=0,n=0,pz=false,bz=null;for(let i=0;i<7;i++){const k=ymd(addDays(w,i));m+=bd[k]||0;n+=cnt[k]||0;if(paused(k))pz=true;bz=bz||busyOf(k)}
+  if(bz?n>=(+bz.min||BUSY_MIN):m>=goal){wr++;if(wr>wkBest)wkBest=wr}else if(ymd(w)!==cw&&!pz)wr=0}
  return {cur:run,best,fr,frzDays,repDays,crack,miss,wk:wr,wkBest};
 }
 const isLab=e=>typeOf(e)===LAB;
@@ -1177,7 +1211,7 @@ const QPOOL={quiz:{t:'Do your recall',get d(){const n=dueCards().length;return n
  lab:{t:'Get hands-on: a lab, box or CTF',d:'Log it with the type "Lab / box / CTF". Any progress counts.',go:'log',ok:k=>onDay(k).some(isLab),body:isLab},
  next:{t:'Write down your next step',d:'After you log, answer "First thing next session?" so the next one starts fast.',go:'log',ok:k=>onDay(k).some(e=>e.stuck),body:e=>!!e.stuck}};
 const weekQuest=k=>{const w=Math.round((monday(parse(k))-parse(ROT0))/6048e5);return QPOOL[w<0?'quiz':QROT[w%QROT.length]]};
-const questsFor=k=>{const d=onDay(k);return [d.length>0,d.some(e=>e.learned),weekQuest(k).ok(k)]};
+const questsFor=k=>{const d=onDay(k);return busyOf(k)?[d.length>0]:[d.length>0,d.some(e=>e.learned),weekQuest(k).ok(k)]};
 function totalXP(){let clears=0;for(const k of new Set(entries.map(e=>e.date)))if(questsFor(k).every(Boolean))clears++;
  return entries.reduce((s,e)=>s+xpOf(e),0)+MS.filter(msDone).length*100+Object.values(quiz.cards||{}).reduce((s,c)=>s+5*(+c.ok||0),0)
   +projects.filter(p=>p.status==='Done').length*150+apps.filter(a=>a.status!=='Saved').length*25+Object.values(career).filter(Boolean).length*30+clears*25+goals.filter(g=>g.status==='Done').length*200}
@@ -1185,10 +1219,21 @@ const curPhase=()=>PHASES.find(p=>!REQ(p).every(msDone))||null;
 function nowMs(){const l=entries.length?msById(msOf(entries[0])):null;if(l&&!msDone(l)&&topics[l.id]!=='skip')return l;
  const lr=MS.find(m=>topics[m.id]==='learning'&&!msDone(m));if(lr)return lr;
  const p=curPhase(),c=p?REQ(p).filter(m=>!msDone(m)&&topics[m.id]!=='skip'):[];return p?c.find(m=>!m.source)||c[0]||REQ(p).find(m=>!msDone(m)):null}
-function paceTxt(p,mm){const ids=new Set(p.m.map(m=>m.id)),ds=entries.filter(e=>ids.has(msOf(e))).map(e=>e.date),mins=p.m.reduce((a,m)=>a+(mm[m.id]||0),0);
- let t=hrs(mins).replace(' h','')+' of about '+(p.hours?p.hours+' hours':'?');const w=String(p.weeks).match(/^(\d+)-(\d+)$/);if(!p.hours||!w||!ds.length)return t;
- const span=(+w[2])-(+w[1])+1,days=Math.max(1,Math.round((day0(new Date())-parse(ds.reduce((a,b)=>a<b?a:b)))/864e5)+1),exp=p.hours*60*Math.min(1,days/(span*7)),gap=exp-mins;
- return t+' · week '+Math.ceil(days/7)+' of about '+span+' · '+(gap<=Math.max(60,exp*.1)?'on pace':hrs(gap)+' behind pace')}
+/* Pace forecast (v3.21): weeks per phase come from your last 4 weeks of logged minutes, or your weekly goal
+   until you have 2 weeks of history. Phase hours come from the roadmap (or the sum of its milestone minimums). */
+const phaseH=p=>+p.hours||REQ(p).reduce((a,m)=>a+(+m.h||0),0)||1;
+function paceWk(){const tk=day0(new Date()),k=ymd(tk),from=ymd(addDays(tk,-27));let m=0,first='';
+ for(const e of entries){if(!first||e.date<first)first=e.date;if(e.date>=from&&e.date<=k)m+=+e.minutes||0}
+ const span=first?Math.round((tk-parse(first))/864e5)+1:0;
+ return !m||span<14?{min:+settings.weeklyGoal||300,src:'goal'}:{min:Math.max(10,Math.round(m/Math.min(4,span/7))),src:'pace'}}
+function forecast(mm){mm=mm||msMins();const P=paceWk(),cur=mapCur(),now=day0(new Date());let acc=0;
+ return {P,ph:PHASES.map((p,pi)=>{const done=pi<cur,logged=p.m.reduce((a,m)=>a+(mm[m.id]||0),0),left=done?0:Math.max(0,phaseH(p)*60-logged),start=acc,len=left/P.min;acc+=len;
+  return {pi,done,logged,left,start,len,end:addDays(now,Math.max(1,Math.round((start+len)*7)))}})}}
+const wkTxt=n=>n<1?'under a week':plural(Math.max(1,Math.round(n)),'week');
+function fcLine(f,P){if(f.done)return 'Done';const at=P.src==='goal'?`at your ${P.min} min weekly goal`:`at your recent pace of ${hrs(P.min).replace(' h','')} h a week`;
+ if(!f.left)return 'Hours met. Finish the open milestones';
+ return f.start<.05?`About ${wkTxt(f.len)} left ${at}, around ${f.end.toLocaleDateString('en',{month:'short',day:'numeric'})}`:`Starts in about ${wkTxt(f.start)}, then about ${wkTxt(f.len)} ${at}`}
+function paceTxt(p,mm){const fc=forecast(mm),f=fc.ph[PHASES.indexOf(p)];return hrs(f.logged).replace(' h','')+' of about '+phaseH(p)+' hours · '+fcLine(f,fc.P)}
 const lvlOf=xp=>{let L=1;while(xp>=75*L*(L+1))L++;return L};
 /* ranks follow finished phases; readiness counts only skills with proof */
 const rankAt=()=>{let i=0;while(i<PHASES.length&&REQ(PHASES[i]).every(msDone))i++;return Math.min(i,RANKS.length-1)};
@@ -1229,7 +1274,8 @@ function go(){let h=location.hash.slice(1);if(SEG_ALIAS[h]){setSeg(SEG_ALIAS[h])
  document.documentElement.style.setProperty('--vdx',(vi(view)>vi(was)?28:vi(view)<vi(was)?-28:0)+'px');
  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
  $$('[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('vTitle').textContent=$('mbT').textContent={home:'Today',quiz:'Recall drill',path:'Your path',chat:'Study chat',jobs:'First cyber job',me:'You'}[view];document.documentElement.dataset.view=view;if(view==='chat'&&typeof chEnter==='function')chEnter(was);if(was!==view)scrollTo(0,0);if(view==='path'&&was!=='path'&&pathView==='map'&&typeof mapEnter==='function')mapEnter();railInd()}
+ $('vTitle').textContent=$('mbT').textContent={home:'Today',quiz:'Recall drill',path:'Your path',chat:'Study chat',jobs:'First cyber job',me:'You'}[view];document.documentElement.dataset.view=view;if(view==='chat'&&typeof chEnter==='function')chEnter(was);if(was!==view)scrollTo(0,0);if(view==='path'&&was!=='path'&&pathView==='map'&&typeof mapEnter==='function')mapEnter();
+ if(view==='path'&&was!=='path'&&loaded&&mapCur()>0)requestAnimationFrame(()=>document.querySelector(pathView==='map'?'#pmap .zone.cur':'#phases .phase.cur')?.scrollIntoView({block:'start'}));railInd()}
 addEventListener('hashchange',go);
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-tab]');if(t&&t.dataset.tab===view&&location.hash.slice(1)===view){ev.preventDefault();scrollTo({top:0,behavior:calm()?'auto':'smooth'})}});
 $('mbar').addEventListener('click',()=>scrollTo({top:0,behavior:calm()?'auto':'smooth'}));
@@ -1244,8 +1290,14 @@ function render(){if(typeof chList==='function')chList();
  const last=entries.reduce((a,e)=>!a||String(e.createdAt)>String(a.createdAt)?e:a,null),logged=!!bd[tk],planned=P.has(today.getDay()),startK=entries.length?entries.reduce((m,e)=>e.date<m?e.date:m,'9999-12-31'):tk;
  const nextStep=last&&last.stuck?last.stuck:'Open '+(settings.focus||'your current module')+' and do the next section.',pz=pauseNow(),pTxt=planTxt();
  const [sh,sm]=String(settings.slot||'').split(':').map(Number),late=!isNaN(sh)&&today.getHours()*60+today.getMinutes()>=sh*60+(sm||0)+60;
- let cls='',k='Today\'s mission',h,p,b='Log a session',ex='';
- if(!entries.length){h='Your first session starts the streak.';p='Open '+(settings.focus||'HTB Academy')+', do one section, then tap below. 10 minutes counts.';b='Log my first session'}
+ let cls='',k='Today\'s mission',h,p,b='Log a session',ex='';const bz=busyNow(),bzd=!bz&&busyDue();document.documentElement.classList.toggle('busy',!!bz);
+ if(bzd){cls='done';k='Busy season is over';h='How did it go?';p='It ran from '+fmtDay(bzd.from)+' to '+fmtDay(bzd.to)+'. Your normal plan is back on. You can stretch the lighter plan by 2 weeks, or restart your plan with a fresh start.';
+  ex='';b=''}
+ else if(bz){const wk0=monday(today),n=busyCount(ymd(wk0),ymd(addDays(wk0,6))),mn=+bz.min||BUSY_MIN;cls=n>=mn?'done':'';k='Busy season · until '+fmtDay(bz.to);
+  h=n>=mn?'This week is covered. Anything more is bonus.':n+' of '+mn+' sessions this week';
+  p=(logged?'Daily quest done, +25 XP. ':'Daily quest: log any session, +25 XP. ')+(st.wk?'Week streak: '+st.wk+'. ':'')+'Next: '+nextStep;
+  ex=`<span class="bzw" aria-hidden="true">${Array.from({length:mn},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;b=logged?'Log another session':'Log a session'}
+ else if(!entries.length){h='Your first session starts the streak.';p='Open '+(settings.focus||'HTB Academy')+', do one section, then tap below. 10 minutes counts.';b='Log my first session'}
  else if(logged){cls='done';k='Mission complete';h=st.repDays.has(tk)?'Streak repaired at '+st.cur+'. That is the habit.':'Streak safe at '+st.cur+'. Nice.';p='Bonus: clear your daily quests for +25 XP.';b='Log another session'}
  else if(pz){k='Planned pause';h='Back on '+fmtDay(pz.to)+'.';p='Your streaks and freezes are on hold until then. A bonus session still counts.';b='Log a bonus session'}
  else if(st.miss>=2){cls='risk';k='Get back on track';h=st.miss>7?'It has been a while.':'You missed '+st.miss+' study days.';p='No catch-up marathon. 10 minutes today and you are back.';b='Log 10 minutes'}
@@ -1253,14 +1305,15 @@ function render(){if(typeof chList==='function')chList();
  else if(planned){k='Study day';const bk=late&&settings.backup;h=bk?'Backup plan: '+String(settings.backup).replace(/[.!\s]+$/,''):'Today\'s session'+(slotTxt()?': '+slotTxt():'');p='Next: '+nextStep;ex=bk?'':pTxt?esc(pTxt):'<a class="link" href="#me" data-goset>Add an if-then plan</a> so the day starts on autopilot.'}
  else{k='Rest day';h='Rest days never break your streak.';p='A bonus session still counts. Next: '+nextStep;b='Log a bonus session'}
  $('mission').className='card mission '+cls;
- $('mission').innerHTML=`<div class="k">${esc(k)}</div><h2>${esc(h)}</h2>${ex?`<p class="plan">${ex}</p>`:''}<p>${esc(p)}</p><button class="btn big" type="button" data-open="log">${esc(b)}</button>`;
+ $('mission').innerHTML=bzd?`<div class="k">${esc(k)}</div><h2>${esc(h)}</h2><p>${esc(p)}</p><div class="rv"><button class="btn" type="button" data-bzhow="good">It went well</button><button class="btn ghost" type="button" data-bzhow="hard">It was hard: fresh start</button><button class="btn ghost" type="button" data-bzhow="more">2 more weeks</button></div>`
+  :`<div class="k">${esc(k)}</div><h2>${esc(h)}</h2>${bz?ex:ex?`<p class="plan">${ex}</p>`:''}<p>${esc(p)}</p><button class="btn big" type="button" data-open="log">${esc(b)}</button>`;
  numTo($('hStreak'),st.cur);$('hStreakL').textContent=(st.cur===1?'day':'days')+' streak'+(st.crack&&!logged?' · cracked':'');
  $('hBest').textContent='Best '+st.best+' · '+st.fr+' freeze'+(st.fr===1?'':'s')+' banked. Earn 1 every 7 days, max 2.';
  $('hWeeks').textContent=st.wk?'Weekly streak: '+st.wk+' week'+(st.wk===1?'':'s')+' hitting '+goal+' min (best '+st.wkBest+').':'Weekly streak: hit '+goal+' min this week to start one.';
  $('flameP').style.opacity=st.cur?1:.35;$('flameP').closest('svg').classList.toggle('lit',!!st.cur);
  const wk=monday(today);let ds='';
  for(let i=0;i<7;i++){const d=addDays(wk,i),kk=ymd(d),m=bd[kk]||0,pl=P.has(d.getDay()),frz=st.frzDays.has(kk);
-  const pzd=paused(kk);ds+=`<button type="button" class="dot${pl&&!pzd?' plan':''}${m?' hit':''}${frz?' frz':''}${pzd&&!m?' pz':''}${st.repDays.has(kk)?' rep':''}${pl&&!m&&!frz&&!pzd&&kk<tk&&kk>startK?' miss':''}${kk===tk?' now':''}" data-go="me" title="${DN[d.getDay()]}: ${m} min${pzd?' (paused)':st.repDays.has(kk)?' (streak repaired)':pl?'':' (rest day)'}"><i></i>${DN[d.getDay()]}</button>`}
+  const pzd=paused(kk);ds+=`<button type="button" class="dot${pl&&!pzd?' plan':''}${m?' hit':''}${frz?' frz':''}${pzd&&!m?' pz':''}${st.repDays.has(kk)?' rep':''}${pl&&!m&&!frz&&!pzd&&!busyOf(kk)&&!(freshFrom()&&kk<freshFrom())&&kk<tk&&kk>startK?' miss':''}${kk===tk?' now':''}" data-go="me" title="${DN[d.getDay()]}: ${m} min${pzd?' (paused)':st.repDays.has(kk)?' (streak repaired)':pl?'':' (rest day)'}"><i></i>${DN[d.getDay()]}</button>`}
  $('dots').innerHTML=ds;
  const qs=questsFor(tk),wq=weekQuest(tk),QN=[['Log a session','Any length. 10 minutes counts.','log'],['Write one "learned" note','In the log form. Becomes a quiz card.','log'],[wq.t,wq.d,wq.go,wq.seg]];
  $('quests').innerHTML=QN.map((q,i)=>`<div class="quest${qs[i]?' ok':''}"><span class="ck">${qs[i]?'✓':''}</span><div><b>${esc(q[0])}</b>${i===2?'<span class="qtag">This week</span>':''}<small>${esc(q[1])}</small></div>${qs[i]?'':q[2]==='log'?'<button class="link" type="button" data-open="log">Go</button>':`<a class="link" href="${q[2]}"${q[3]?` data-seg-go="${q[3]}"`:''}>Go</a>`}</div>`).join('');
@@ -1280,6 +1333,9 @@ function render(){if(typeof chList==='function')chList();
  $('fuCard').innerHTML=fu.length?`<div class="row" style="justify-content:space-between"><div><h3>Follow up today</h3><p class="msg" style="margin:4px 0 0">${esc(fu.map(a=>a.company+' ('+a.role+')').join(', '))}</p></div><a class="btn ghost" href="#jobs" data-seg-go="apps">Open applications</a></div>`:'';
  $('wkTxt').textContent=week>=goal?'Weekly goal met. Anything more is bonus.':'About '+Math.ceil((goal-week)/45)+' more 45-minute sessions to hit your goal.';
  renderQuiz();renderPath();renderJobs();renderWu();renderMe(S,got);renderJourney(S,got);
+ /* focus view: Loadout, Missions and Interview prep wait until Phase 3 unless you choose to show everything */
+ const jf=focusOn()&&mapCur()<2;['skills','apps','interview'].forEach(n=>document.querySelector(`[data-seg="${n}"]`)?.classList.toggle('hide',jf));$('jFocus').classList.toggle('hide',!jf);
+ if(jf){const on=document.querySelector('[data-seg][aria-pressed="true"]');if(!on||on.dataset.seg==='skills')setSeg('folio')}
  if(settled()&&prevB)got.forEach((g,i)=>{if(g&&!prevB[i])toast('Badge unlocked: '+BADGES[i][0])});if(loaded)prevB=got;
 }
 
@@ -1336,13 +1392,20 @@ function msRow(m,mm,openC,force){const ok=msDone(m);
   const can=N.cs.length?`<details class="can" data-c="${m.id}" ${force||openC.has(m.id)?'open':''}><summary class="link">Done when you can · ${N.cs.filter(c=>c.ok).length}/${N.cs.length}</summary>${N.cs.map(c=>{const f=ckFrom(c.id);
    return `<label class="ck"><input type="checkbox" data-ck="${c.id}" ${c.ok?'checked':''} ${f||!canWrite?'disabled':''}><span>${esc(c.t)}${f?`<small>Practiced in a session on ${esc(f.date)}</small>`:''}</span></label>`}).join('')}</details>`:'';
   return `<div class="ms${ok?' done':''}"><input type="checkbox" data-ms="${m.id}" aria-label="Done: ${esc(m.label)}" ${ok?'checked':''} ${canWrite?'':'disabled'}><span style="flex:1">${lbl}${res}${req}${can}${pf}${wu}${topicHtml(m,ok,force)}</span></div>`}
+/* Fastest door (v3.21): only the milestones behind the first role's skills, in Path order. Per device, like the view. */
+const doorSet=()=>{const s=new Set();for(const k of roleSk(ROLES[0].id))for(const id of SKILL_MS[k[0]]||[])s.add(id);return s};
+let door=(()=>{try{return localStorage.getItem('lablog.door')==='1'}catch(e){return false}})(),zOpen=new Set();
+const focusOn=()=>!settings.showAll;
 function renderPath(){
  $('goals').innerHTML=goals.length?goals.map(g=>`<div class="goal${g.status==='Done'?' done':''}"><input type="checkbox" data-gd="${esc(g.id)}" ${g.status==='Done'?'checked':''} aria-label="Done: ${esc(g.title)}"><div><b>${esc(g.title)}</b><small>${esc(g.kind||'Goal')}${g.due?' · target '+esc(g.due):''}${g.doneAt?' · done '+esc(g.doneAt):''}</small></div><button class="link del" type="button" data-gx="${esc(g.id)}">Remove</button></div>`).join(''):'<div class="msg" style="padding:6px 0">No goals yet. Certs are optional: add one only if it helps the role you want.</div>';
  const haveG=new Set(goals.map(g=>g.title));$('gSugg').innerHTML=GOAL_SUGG.map((g,i)=>haveG.has(g.t)?'':`<button type="button" data-gs="${i}" title="${esc(g.why)}">+ ${esc(g.t)} (${esc(g.when)})</button>`).join('');
- let curSet=false;const mm=msMins(),open=new Set($$('#phases details.phase[open]').map(d=>d.dataset.i)),openC=new Set($$('#phases details.can[open]').map(d=>d.dataset.c));openX=new Set($$('#phases details.exitck[open]').map(d=>d.dataset.x));openT=new Set($$('#phases details.topic[open]').map(d=>d.dataset.t));const first=!$('phases').children.length;
- $('phases').innerHTML=PHASES.map((p,pi)=>{let n=0;const items=p.m.map(m=>{if(msDone(m)&&!m.opt)n++;return msRow(m,mm,openC)}).map((h,mi)=>(p.m[mi].opt&&!p.m[mi-1]?.opt?'<div class="optsep">Optional breadth · these never block the phase</div>':'')+h).join('');
+ let curSet=false;const fc=forecast(),dset=door?doorSet():null;$('doorBtn').setAttribute('aria-pressed',String(door));$('doorTxt').classList.toggle('hide',!door);
+ if(door)$('doorTxt').textContent=`Showing the ${MS.filter(m=>dset.has(m.id)).length} milestones behind the ${ROLES[0].t} skills, in Path order. Switch it off to see everything.`;
+ const mm=msMins(),open=new Set($$('#phases details.phase[open]').map(d=>d.dataset.i)),openC=new Set($$('#phases details.can[open]').map(d=>d.dataset.c));openX=new Set($$('#phases details.exitck[open]').map(d=>d.dataset.x));openT=new Set($$('#phases details.topic[open]').map(d=>d.dataset.t));const first=!$('phases').children.length;
+ $('phases').innerHTML=PHASES.map((p,pi)=>{const ms=dset?p.m.filter(m=>dset.has(m.id)):p.m,n=REQ(p).filter(msDone).length;if(!ms.length)return '';
+  const items=ms.map(m=>msRow(m,mm,openC)).map((h,mi)=>(ms[mi].opt&&!ms[mi-1]?.opt?'<div class="optsep">Optional breadth · these never block the phase</div>':'')+h).join('');
   const fin=n===REQ(p).length,cur=!fin&&!curSet;if(cur)curSet=true;const isOpen=first?cur:open.has(String(pi))||cur;
-  return `<details class="card phase${cur?' cur':''}${fin?' fin':''}" data-i="${pi}" ${isOpen?'open':''}><summary><span class="no">${fin?'✓':pi+1}</span><div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}${cur?' · you are here':''}</div><div class="msg num" style="font-size:12px">Weeks ${esc(p.weeks)}${p.hours?' · ~'+p.hours+' h':''}</div></div><span class="num msg">${exitOk(p.id)?'✓ ':''}${n}/${REQ(p).length}</span></summary>
+  return `<details class="card phase${cur?' cur':''}${fin?' fin':''}" data-i="${pi}" ${isOpen?'open':''}><summary><span class="no">${fin?'✓':pi+1}</span><div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}${cur?' · you are here':''}</div><div class="msg num" style="font-size:12px">${esc(fcLine(fc.ph[pi],fc.P))} · ~${phaseH(p)} h</div></div><span class="num msg">${exitOk(p.id)?'✓ ':''}${n}/${REQ(p).length}</span></summary>
    <div class="bar" style="margin-top:12px"><i style="width:${Math.round(n/REQ(p).length*100)}%"></i></div><p class="msg" style="margin:8px 0 0">${esc(paceTxt(p,mm))}</p><p class="msg" style="margin:10px 0 0"><b>Done when:</b> ${esc(p.exit)}</p><div class="body">${items}</div>${examRow(p,pi)}</details>`}).join('');
  if(pathView==='map')renderMap();renderMapSheet();
 }
@@ -1364,7 +1427,11 @@ function mapPath(P,r=14){let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i
 function mapGate(p){const x=exams[p.id]||{},n=(x.task?.passed?1:0)+(x.passed?1:0);return {n,ok:exitOk(p.id),ready:REQ(p).every(msDone)}}
 function renderMap(){const el=$('pmap');if(!el)return;const W=Math.round(el.clientWidth);if(!W){el.dataset.w='';return}el.dataset.w=W;
  const cur=mapCur(),nx=mapNextId(cur),C=W<440?3:4,M=28,cw=(W-2*M)/C,RH=128,R=28,OR=22,prev=mapPrev,now={},pop=[];
- el.innerHTML=PHASES.map((p,pi)=>{const main=REQ(p),opt=p.m.filter(m=>m.opt),nd=main.filter(msDone).length,G=mapGate(p);
+ const fc=forecast(),dset=door?doorSet():null;
+ el.innerHTML=PHASES.map((p,pi)=>{const main=REQ(p).filter(m=>!dset||dset.has(m.id)),opt=dset?[]:p.m.filter(m=>m.opt),nd=main.filter(msDone).length,G=mapGate(p);if(!main.length)return '';
+  const ZH=`<div class="zh"><svg class="zno" viewBox="0 0 44 44" aria-hidden="true"><polygon points="${HEX(20,22)}"/><text x="22" y="28" text-anchor="middle">${G.ok?'✓':pi+1}</text></svg><div><div class="zk">Zone ${pi+1}${pi===cur?' · you are here':''}</div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}</div><div class="msg zf">${esc(fcLine(fc.ph[pi],fc.P))}</div></div><span class="num zc">${nd}/${main.length}</span></div>
+   <div class="bar"><i style="width:${Math.round(nd/main.length*100)}%"></i></div>`;
+  if(pi>cur&&focusOn()&&!zOpen.has(pi))return `<section class="zone card z${pi} fold" aria-label="Zone ${pi+1}: ${esc(p.t)}, folded">${ZH}<div class="zfold"><span class="msg">${plural(main.length,'milestone')}${opt.length?' and '+plural(opt.length,'side quest'):''}, then the exit check.</span><button class="btn ghost" type="button" data-zopen="${pi}">Show this zone</button></div></section>`;
   const pos=main.map((m,i)=>{const r=Math.floor(i/C),c=i%C,cc=r%2?C-1-c:c;return {m,x:M+cw*(cc+.5),y:44+r*RH,r}});
   const last=pos[pos.length-1],dir=last.r%2?-1:1,ex=dir>0?W-M/2:M/2,ySide=last.y+150,yH=(opt.length?ySide+96:last.y+100),yG=yH+24,H=yG+64+30,xc=W/2;
   const ops=opt.map((m,j)=>({m,x:dir>0?W-M-cw*(j+.5):M+cw*(j+.5),y:ySide}));
@@ -1385,8 +1452,7 @@ function renderMap(){const el=$('pmap');if(!el)return;const W=Math.round(el.clie
   const gs=G.ok?'ok':G.ready?'ready':G.n?'part':'shut';now['gate:'+p.id]=gs;if(prev&&prev['gate:'+p.id]&&prev['gate:'+p.id]!=='ok'&&gs==='ok')pop.push('gate:'+p.id);
   const gate=`<button type="button" class="gate g-${gs}" style="top:${yG}px" data-gate="${pi}" aria-label="Exit check for ${esc(p.t)}: ${G.ok?'passed':G.n+' of 2 passed'}"><span class="door" aria-hidden="true"><svg viewBox="0 0 24 24">${G.ok?'<path d="M7 11V8a5 5 0 0 1 9.6-2" fill="none" stroke-width="2.2"/><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="none"/>':'<path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke-width="2.2"/><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="none"/>'}</svg></span><span class="gt"><b>${G.ok?'Gate open':'Firewall · exit check'}</b><small>${G.ok?'Challenge and oral exam passed':G.ready?'Ready. Pass the exit check to open it':G.n+' of 2 · hands-on challenge + oral exam'}</small></span></button>`;
   return `<section class="zone card z${pi}${pi===cur?' cur':''}${G.ok?' fin':''}" aria-label="Zone ${pi+1}: ${esc(p.t)}">
-   <div class="zh"><svg class="zno" viewBox="0 0 44 44" aria-hidden="true"><polygon points="${HEX(20,22)}"/><text x="22" y="28" text-anchor="middle">${G.ok?'✓':pi+1}</text></svg><div><div class="zk">Zone ${pi+1}${pi===cur?' · you are here':''}</div><h3>${esc(p.t)}</h3><div class="msg">${esc(p.d)}</div></div><span class="num zc">${nd}/${main.length}</span></div>
-   <div class="bar"><i style="width:${Math.round(nd/main.length*100)}%"></i></div>
+   ${ZH}
    <div class="zmap" style="height:${H}px"><svg class="trs" width="${W}" height="${H}" aria-hidden="true">${segs}</svg>
     ${pos.map(o=>node(o)).join('')}${ops.length?`<span class="sideq" style="top:${ySide-52}px;${dir>0?'right':'left'}:${M}px">Side quests · optional</span>`:''}${ops.map(o=>node(o,1)).join('')}${gate}</div></section>`}).join('');
  if(prev&&loaded&&view==='path'&&pathView==='map')requestAnimationFrame(()=>pop.forEach(id=>{const b=el.querySelector(id.startsWith('gate:')?`[data-gate="${PHASES.findIndex(p=>'gate:'+p.id===id)}"]`:`[data-node="${id}"]`);if(b){b.classList.add('pop');burst(b)}}));
@@ -1405,6 +1471,8 @@ function setPathView(v,anim){pathView=v;try{localStorage.setItem('lablog.pathVie
  $$('#pvSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===v));$('pmapWrap').classList.toggle('hide',v!=='map');$('phases').classList.toggle('hide',v!=='list');
  if(v==='map'){renderMap();if(anim)mapEnter()}}
 function mapEnter(){const el=$('pmap');if(calm()||!el)return;el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');clearTimeout(el._e);el._e=setTimeout(()=>el.classList.remove('enter'),1600)}
+$('pmap').addEventListener('click',ev=>{const z=ev.target.closest('[data-zopen]');if(!z)return;ev.stopPropagation();zOpen.add(+z.dataset.zopen);renderMap()});
+$('doorBtn').addEventListener('click',()=>{door=!door;try{localStorage.setItem('lablog.door',door?'1':'0')}catch(e){}renderPath()});
 $('pvSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-pv]');if(b&&b.dataset.pv!==pathView)setPathView(b.dataset.pv,1)});
 $('pmap').addEventListener('click',ev=>{const n=ev.target.closest('[data-node]'),g=ev.target.closest('[data-gate]');
  if(n){const id=n.dataset.node;openMapSheet({k:'ms',id,pi:PHASES.findIndex(p=>p.m.some(m=>m.id===id))})}else if(g)openMapSheet({k:'gate',pi:+g.dataset.gate})});
@@ -1727,7 +1795,11 @@ function pickList(){const q=$('lFind').value.trim().toLowerCase(),cur=$('fMs').v
 function setPick(on,focus){const P=$('lPick');P.classList.toggle('open',on);P.inert=!on;$('lChange').setAttribute('aria-expanded',String(on));
  if(!on)return;$('lFind').value='';pickList();const L=$('lPickList'),c=L.querySelector('[aria-pressed=true]');L.scrollTop=c?c.offsetTop-L.clientHeight/2+c.offsetHeight/2:0;
  if(focus&&matchMedia('(hover:hover)').matches)setTimeout(()=>$('lFind').focus({preventScroll:true}),80)}
-function pickMs(v){if(v!==$('fMs').value){$('fMs').value=v;logDid=new Set();logOther=false;$('fOther').value='';logDirty=true;logBoxDefaults();logStep();
+function sugMs(t){t=String(t||'').trim();if(t.length<3)return null;const r=MS_RE.find(x=>x[1].test(t));if(r)return msById(r[0]);const lw=t.toLowerCase();
+ return MS.find(m=>{const w=msShort(m).toLowerCase().split(/[^a-z0-9+#]+/).filter(x=>x.length>3);return w.length&&w.filter(x=>lw.includes(x)).length>=Math.min(2,w.length)})||null}
+function sugUpdate(){const m=$('fMs').value?null:sugMs($('fTitle').value),el=$('lSug');el.classList.toggle('hide',!m);
+ if(m)el.innerHTML=`<span>Looks like <b>${esc(msShort(m))}</b>${msDone(m)?' (done)':''} on your Path.</span><button class="link" type="button" data-sug="${m.id}">Count it there</button>`}
+function pickMs(v){if(v!==$('fMs').value){$('fMs').value=v;logDid=new Set();logOther=false;$('fOther').value='';logDirty=true;if(v==='h1')$('fType').value=WORK;logBoxDefaults();logStep();
   const c=$('lChange');c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap')}setPick(false);$('lChange').focus({preventScroll:true})}
 const ckText=id=>{const i=id.indexOf(':'),c=(msById(id.slice(0,i))?.can||[]).find(x=>x[0]===id.slice(i+1));return c?c[1]:''};
 const defMs=()=>{const e=entries[0];if(e){const l=msById(msOf(e));if(l&&!msDone(l))return l.id;if(e.ms==='')return ''}return nowMs()?.id||''};
@@ -1736,7 +1808,7 @@ let logDid=new Set(),logOther=false;
 function logStep(){const m=msById($('fMs').value)||null,p=m&&phaseOf(m.id);
  $('lStep').innerHTML=m?`<div class="k">${m===nowMs()&&!editId?'Today\'s step':'Working on'} · Phase ${PHASES.indexOf(p)+1}</div><b>${esc(m.label)}</b><div class="msg">${esc(needLine(m))}</div>`
   :'<div class="k">Not on the Path</div><b>Something else</b><div class="msg">Any study counts toward your streak and XP.</div>';
- const tm=m?$('lTitleMore'):$('lTitleMain');if($('fTitleW').parentNode!==tm)tm.appendChild($('fTitleW'));$('lTitleMore').classList.toggle('hide',!m);$('lTitleMain').classList.toggle('hide',!!m);
+ sugUpdate();const tm=m?$('lTitleMore'):$('lTitleMain');if($('fTitleW').parentNode!==tm)tm.appendChild($('fTitleW'));$('lTitleMore').classList.toggle('hide',!m);$('lTitleMain').classList.toggle('hide',!!m);
  $('fTitleLbl').innerHTML=m?'Title <span class="msg">(optional)</span>':'What did you work on?';$('fTitle').placeholder=m?msShort(m):'e.g. a TryHackMe room, a book chapter';
  const cs=m&&!m.target?m.can||[]:[];$('lDidRow').classList.toggle('hide',!cs.length);$('lBox').classList.toggle('hide',m?.source!=='log');
  $('didChips').innerHTML=cs.map(([k,t])=>{const id=ckId(m,k),seen=ckOk(id)&&!logDid.has(id);return `<button type="button" class="drow" data-did="${id}" aria-pressed="${logDid.has(id)}"><span class="dck" aria-hidden="true"></span><span>${esc(t)}${seen?'<small>✓ Practiced before. Tap if you practiced it again.</small>':''}</span></button>`}).join('')
@@ -1785,6 +1857,9 @@ $('lPick').addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagat
 $('didChips').addEventListener('click',ev=>{const b=ev.target.closest('[data-did]');if(!b)return;const id=b.dataset.did;logDirty=true;
  if(id==='other'){logOther=!logOther;b.setAttribute('aria-pressed',String(logOther));didMeta();if(logOther)setTimeout(()=>$('fOther').focus({preventScroll:true}),60);return}
  logDid.has(id)?logDid.delete(id):logDid.add(id);b.setAttribute('aria-pressed',String(logDid.has(id)));didMeta()});$('fType').addEventListener('change',boxToggle);
+$('fType').addEventListener('change',()=>{if($('fType').value===WORK&&$('fMs').value!=='h1'){$('fMs').value='h1';logDid=new Set();logOther=false;logStep()}});
+$('fTitle').addEventListener('input',sugUpdate);
+$('lSug').addEventListener('click',ev=>{const b=ev.target.closest('[data-sug]');if(b)pickMs(b.dataset.sug)});
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();if(!db){$('fMsg').textContent='Not connected yet.';return}
  const isBox=$('fType').value===LAB,old=editId?entries.find(x=>x.id===editId):null;
@@ -2257,7 +2332,31 @@ $('slotIn').addEventListener('input',()=>{settings={...settings,slot:$('slotIn')
 $('focusIn').addEventListener('input',()=>{settings={...settings,focus:$('focusIn').value.trim()};saveSettings()});
 $('cueIn').addEventListener('input',()=>{settings={...settings,cue:$('cueIn').value.trim()};render();saveSettings()});
 $('backIn').addEventListener('input',()=>{settings={...settings,backup:$('backIn').value.trim()};render();saveSettings()});
-function renderPause(){const pz=pauseNow(),tk=ymd(new Date());$('pzOff').classList.toggle('hide',!!pz);$('pzOn').classList.toggle('hide',!pz);
+function renderBusy(){const tk=ymd(new Date()),bz=busyNow(),f=settings.fresh,fp=f&&f.date&&!f.done;
+ $('bzOff').classList.toggle('hide',!!bz);$('bzOn').classList.toggle('hide',!bz);$('bzTo').min=ymd(addDays(new Date(),7));$('bzTo').max=ymd(addDays(new Date(),BUSY_MAX));
+ if(!$('bzTo').value)$('bzTo').value=ymd(addDays(new Date(),35));
+ if(bz)$('bzTxt').textContent='On since '+fmtDay(bz.from)+', until '+fmtDay(bz.to)+'. '+(+bz.min||BUSY_MIN)+' sessions of 10+ minutes a week keep your week streak.';
+ $('frOff').classList.toggle('hide',!!fp);$('frOn').classList.toggle('hide',!fp);$('frDate').min=tk;$('frDate').max=ymd(addDays(new Date(),60));
+ if(fp)$('frTxt').textContent='Fresh start on '+fmtDay(f.date)+'. That day you redo your plan, and missed days before it stop counting.';
+ else if(f&&f.done)$('frMsg').textContent='Last fresh start: '+fmtDay(f.date)+'.';
+ $('showAll').checked=!!settings.showAll}
+$('bzBtn').addEventListener('click',()=>{const tk=ymd(new Date()),to=$('bzTo').value,max=ymd(addDays(new Date(),BUSY_MAX));
+ if(!to||to<=tk||to>max){$('bzMsg').textContent='Pick an end date from tomorrow to '+fmtDay(max)+'.';return}
+ settings={...settings,busy:[...busyList().filter(b=>b.to<tk).map(b=>b.how?b:{...b,how:'skipped'}),{from:tk,to,min:BUSY_MIN,how:''}]};$('bzMsg').textContent='';saveSettings(true);render();toast('Busy season on until '+fmtDay(to)+'. Two short sessions a week is the whole job.')});
+$('bzEnd').addEventListener('click',()=>{const tk=ymd(new Date()),y=ymd(addDays(new Date(),-1));
+ settings={...settings,busy:busyList().map(b=>tk>=b.from&&tk<=b.to?(y<b.from?null:{...b,to:y}):b).filter(Boolean)};saveSettings(true);render();toast(busyDue()?'Busy season ended. Tell Lab Log how it went on Today.':'Busy season cancelled.')});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-bzhow]');if(!b||!db)return;const d=busyDue();if(!d)return;const how=b.dataset.bzhow,tk=ymd(new Date());
+ if(how==='more'){const to=ymd(addDays(new Date(),13));settings={...settings,busy:busyList().map(x=>x.from===d.from&&x.to===d.to?{...x,to}:x)};saveSettings(true);render();toast('Lighter plan stretched to '+fmtDay(to)+'.');return}
+ settings={...settings,busy:busyList().map(x=>x.from===d.from&&x.to===d.to?{...x,how}:x)};
+ if(how==='hard'){settings.fresh={date:tk,done:''};saveSettings(true);render();maybeFresh();return}
+ saveSettings(true);render();toast('Nice work keeping it alive. Your normal plan is back.')});
+$('frBtn').addEventListener('click',()=>{const tk=ymd(new Date()),d=$('frDate').value,max=ymd(addDays(new Date(),60));
+ if(!d||d<tk||d>max){$('frMsg').textContent='Pick a day from today to '+fmtDay(max)+'.';return}
+ settings={...settings,fresh:{date:d,done:''}};$('frMsg').textContent='';saveSettings(true);render();if(d===tk)maybeFresh();else toast('Fresh start set for '+fmtDay(d)+'.')});
+$('frCancel').addEventListener('click',()=>{const f=settings.fresh;settings={...settings,fresh:f&&f.done?f:null};if(!settings.fresh)delete settings.fresh;saveSettings(true);render();toast('Fresh start cancelled.')});
+$('showAll').addEventListener('change',()=>{settings={...settings,showAll:$('showAll').checked};saveSettings(true);render()});
+document.addEventListener('click',ev=>{if(!ev.target.closest('[data-showall]'))return;settings={...settings,showAll:true};saveSettings(true);render();toast('Showing everything. Turn it back off in Me → Settings, Focus view.')});
+function renderPause(){renderBusy();const pz=pauseNow(),tk=ymd(new Date());$('pzOff').classList.toggle('hide',!!pz);$('pzOn').classList.toggle('hide',!pz);
  $('planPrev').textContent=planTxt()||'Example: after coffee at 6:15 I open Linux Fundamentals. If I miss it: 10 minutes at lunch.';
  $('pzTo').min=ymd(addDays(new Date(),1));$('pzTo').max=ymd(addDays(new Date(),14));if(pz)$('pzTxt').textContent='Paused since '+fmtDay(pz.from)+'. Back on '+fmtDay(pz.to)+'.'}
 $('pzBtn').addEventListener('click',()=>{const tk=ymd(new Date()),to=$('pzTo').value,max=ymd(addDays(new Date(),14));
@@ -2273,10 +2372,10 @@ $('resetBtn').addEventListener('click',async()=>{const b=$('resetBtn');if(!db)re
  catch(e){toast('Reset stopped partway. Try again.')}b.disabled=false;b.dataset.arm='';b.textContent='Reset everything'});
 
 /* ---------- onboarding ---------- */
-let obStep=0,obDraft=null;
+let obStep=0,obDraft=null,obMode='';
 function renderOb(){const s=obDraft,P=new Set(s.planDays);
- const dots=`<div class="steps">${[0,1,2].map(i=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`;
- const bodies=[
+ const fresh=obMode==='fresh',last=fresh?1:2,dots=`<div class="steps">${Array.from({length:last+1},(_,i)=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`;
+ const bodies0=[
   `<h1 id="obH">Your cyber training starts here.</h1><p>One habit: study a little on your study days, log it in seconds. Everything else follows.</p>
    <div class="how"><div><b>1</b><span>Study, then tap <strong>Log</strong>. 10 minutes counts.</span></div><div><b>2</b><span>Keep your streak. Rest days never break it, every 7 days you bank a freeze for a bad day, and a missed day only cracks it until your next session.</span></div>
    <div><b>3</b><span>Clear 3 daily quests and earn XP. Your rank goes up each time you finish a phase, from Newbie to Junior Pentester.</span></div><div><b>4</b><span>Attach proof to your skills and watch your job readiness climb until it says apply.</span></div></div>`,
@@ -2285,15 +2384,20 @@ function renderOb(){const s=obDraft,P=new Set(s.planDays);
    <p style="margin:16px 0 8px">Tie it to something you already do, and pick a backup.</p><div class="two"><div><label for="obCue">After…</label><input id="obCue" placeholder="coffee" value="${esc(s.cue)}"></div><div><label for="obBack">If I miss it…</label><input id="obBack" placeholder="10 minutes at lunch" value="${esc(s.backup)}"></div></div>`,
   `<h1 id="obH">What are you working on first?</h1><p>This pre-fills your log so it takes seconds.</p><label for="obFocus">Current focus</label><input id="obFocus" value="${esc(s.focus)}">
    <div style="margin-top:14px"><label for="obGoal">Weekly goal in minutes</label><input id="obGoal" type="number" min="30" step="15" value="${esc(s.weeklyGoal)}"></div>`];
- $('ob').innerHTML=dots+bodies[obStep]+`<div class="row" style="margin-top:24px">${obStep?'<button class="btn ghost" type="button" data-ob="back">Back</button>':''}<button class="btn" type="button" data-ob="next" style="flex:1">${obStep<2?'Next':'Start training'}</button></div>${obStep?'':'<p style="margin:14px 0 0;text-align:center"><button class="btn ghost" type="button" data-ob="restore" style="min-height:40px">Have a backup? Restore it</button></p>'}`}
+ const bodies=fresh?[`<h1 id="obH">Fresh start.</h1><p>Today is a clean slate. Missed days before today no longer count as misses. Your sessions, XP and progress all stay.</p>
+   <div class="how"><div><b>1</b><span>Redo your if-then plan so the next session starts on autopilot.</span></div><div><b>2</b><span>Pick study days you can really keep this month. Fewer is fine. Rest days never break your streak.</span></div><div><b>3</b><span>Then log one small session. 10 minutes counts.</span></div></div>`,bodies0[1]]:bodies0;
+ $('ob').innerHTML=dots+bodies[obStep]+`<div class="row" style="margin-top:24px">${obStep?'<button class="btn ghost" type="button" data-ob="back">Back</button>':''}<button class="btn" type="button" data-ob="next" style="flex:1">${obStep<last?'Next':fresh?'Restart my plan':'Start training'}</button></div>${obStep||fresh?'':'<p style="margin:14px 0 0;text-align:center"><button class="btn ghost" type="button" data-ob="restore" style="min-height:40px">Have a backup? Restore it</button></p>'}`}
 function obRead(){if($('obSlot'))obDraft.slot=$('obSlot').value;if($('obCue'))obDraft.cue=$('obCue').value.trim();if($('obBack'))obDraft.backup=$('obBack').value.trim();if($('obFocus'))obDraft.focus=$('obFocus').value.trim();if($('obGoal')){const v=Math.round(+$('obGoal').value);if(v>=30)obDraft.weeklyGoal=v}}
 $('ob').addEventListener('click',ev=>{const d=ev.target.closest('[data-od]');if(d){obRead();const P=new Set(obDraft.planDays),n=+d.dataset.od;P.has(n)?P.delete(n):P.add(n);obDraft.planDays=[...P].sort();renderOb();return}
  const b=ev.target.closest('[data-ob]');if(!b)return;obRead();
  if(b.dataset.ob==='back'){obStep--;renderOb();return}
  if(b.dataset.ob==='restore'){$('rsIn').click();return}
- if(obStep<2){obStep++;renderOb();return}
+ if(obStep<(obMode==='fresh'?1:2)){obStep++;renderOb();return}
+ if(obMode==='fresh'){const {slot,cue,backup,planDays}=obDraft;settings={...settings,slot,cue,backup,planDays,fresh:{...(settings.fresh||{}),date:settings.fresh?.date||ymd(new Date()),done:ymd(new Date())}};obMode='';saveSettings(true);ovHide($('obOv'));render();toast('Fresh start. Log one small session today.');return}
  settings={...settings,...obDraft,onboarded:true};saveSettings(true);ovHide($('obOv'));render();toast('Let\'s go. Log your first session when you finish it.')});
-function maybeOnboard(){if(setLoaded&&loaded&&!settings.onboarded&&!entries.length&&canWrite&&!ovOn($('obOv'))){obDraft={...settings};obStep=0;renderOb();ovShow($('obOv'))}}
+function maybeOnboard(){if(setLoaded&&loaded&&!settings.onboarded&&!entries.length&&canWrite&&!ovOn($('obOv'))){obMode='';obDraft={...settings};obStep=0;renderOb();ovShow($('obOv'))}else maybeFresh()}
+function maybeFresh(){const f=settings.fresh;if(!setLoaded||!loaded||!canWrite||!settings.onboarded||!f||!f.date||f.done||f.date>ymd(new Date())||ovOn($('obOv')))return;
+ obMode='fresh';obDraft={...settings};obStep=0;renderOb();ovShow($('obOv'))}
 
 /* ---------- desktop app ---------- */
 async function doInstall(){if(!desk?.install)return;try{const st=await desk.install.state();const r=st==='installed'&&desk.install.open?await desk.install.open():await desk.install.request();
@@ -2681,6 +2785,9 @@ go();render();$('ver').textContent='v'+APP_VERSION;requestAnimationFrame(()=>req
  db.collection('writeups').onSnapshot(s=>{writeups=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
  db.collection('apps').onSnapshot(s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));render()},()=>{});
 })();
+/* tests/run.js reaches the app's own state through this hook. It exists only when the test runner sets
+   window.__labTest before the page loads; the published pages never do. */
+if(window.__labTest&&typeof window.__labTest==='object')window.__labTest.ev=src=>eval(src);
 }
 </script>
 </body>
