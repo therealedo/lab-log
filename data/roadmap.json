@@ -3155,7 +3155,7 @@
     "f6": "\\bgit",
     "f1": "linux|bandit|bash|shell|\\bssh\\b|permissions",
     "f3": "lab vm|virtualbox|vmware|\\bkali\\b|parrot|obsidian|notes system",
-    "h1": "vendor review",
+    "h1": "vendor review|at work|for work|my job|work task|security awareness|phishing awareness",
     "h2": "\\bcv\\b|resume|linkedin",
     "h3": "portfolio",
     "h4": "interview",

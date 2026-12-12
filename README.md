@@ -50,6 +50,15 @@ I work full time and I have started learning security several times, then droppe
 
 Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which publishes the web version to GitHub Pages. The private, synced copy I use day to day is published from the same `index.html`, so both always run the same version (shown in the sidebar as `vX.Y.Z`).
 
+## Tests
+
+[`tests/run.js`](tests/run.js) opens the app in headless Chromium with a fake Claude database and a fixed clock, then checks the rules that are easy to break: the streak, repairs and freezes, planned pauses, busy season, fresh start, daily quests, XP, milestone locks, the pace forecast and focus view. [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs it on every push and pull request.
+
+```bash
+npm install --no-save playwright && npx playwright install chromium
+node tests/run.js
+```
+
 ## Run it locally
 
 ```bash
