@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.22.0 · 2026-12-24
+- "Start 10 minutes" on Today opens a short lesson with commands to try, one question to check yourself, and a button that logs it. Seven Linux starter lessons are built in and work without AI. After them, your AI writes one 10-minute lesson for the next check you have not practiced.
+- Restart screen: after a week or more away, Lab Log offers a 10-minute lesson, a fresh start date, or a lighter plan for 3 weeks. It stays quiet during a pause or busy season, and for 7 days after you answer it. Today also says so when a fresh start is planned.
+- Lab checker: a Check tab in the study panel. Paste terminal output or add up to 3 screenshots, and your AI says whether it shows the skill and gives one hint at a time. The answer comes only when you ask. Nothing you paste is saved in Lab Log.
+- Fixed: the log form opened on "Something else" when your last session was not linked to a milestone. It now opens on your current milestone.
+- Fixed: "10 minutes" on Today opened the form with 45 minutes selected.
+- Models: Sonnet 5.6 for chat, Explain and quizzes, and Opus 5.6 for courses and lab checks. Choices saved on 5.5 move to 5.6. Explain, follow-ups and quizzes no longer use the lightest model.
+- The AI now coaches toward a first security job, with healthcare security as the fastest door, instead of a pentest exam. In chat it gives one hint at a time when you are stuck in a lab.
+- When a safety filter stops an answer, Lab Log says so and links free resources for the topic, instead of "Try again".
+- With your own Anthropic key, streamed answers use the same refusal fallback as other requests.
+- Numbered steps keep counting after a code block.
+
 ## 3.21.0 · 2026-12-12
 - Busy season mode, in Me → Settings: a lighter plan for up to 8 weeks. Two sessions of 10 minutes or more a week keep your week streak, missed study days don't count, there is one daily quest, and Today shows only the log button and your next step. It ends by itself, then Today asks how it went: it went well, it was hard (fresh start), or 2 more weeks.
 - Fresh start day: pick a restart date. That day a restart screen redoes your if-then plan and study days, and missed days before it stop counting as misses. Sessions, XP and progress stay.
