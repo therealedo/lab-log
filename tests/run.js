@@ -155,6 +155,87 @@ test('focus view folds the Path zones after the current one', async p => {
   assert.equal(r.length, 5); assert.equal(r[0], false); assert.ok(r.slice(1).every(Boolean)); assert.equal(all, 0);
 });
 
+test('the log opens on the current milestone, even after a session that was not linked to one', async p => {
+  const r = await run(p, { entries: [S('2026-12-16', 23, { title: 'Read a blog post', ms: '' })] }, () => [defMs(), nowMs().id]);
+  assert.equal(r[0], r[1]);
+});
+
+test('after missed days the log starts at 10 minutes, otherwise at your usual length', async p => {
+  const f = () => { openLog(); const v = $('fMin').value; closeLog(); return v };
+  assert.equal(await run(p, { settings: { planDays: MON_FRI }, entries: [S('2026-12-08')] }, f), '10');
+  assert.equal(await run(p, { settings: { planDays: MON_FRI }, entries: [S('2026-12-16')] }, f), '45');
+});
+
+test('Start 10 minutes walks the Linux starters in order, then moves to the first unpracticed check', async p => {
+  const f = () => { const n = nextQuick(); return [n.m.id, n.l.id, n.l.k] };
+  assert.deepEqual(await run(p, {}, f), ['f1', 's1', 'nav']);
+  assert.deepEqual(await run(p, { settings: { qs: { done: { s1: '2026-12-16' } } } }, f), ['f1', 's2', 'nav']);
+  const all = Object.fromEntries(['s1', 's2', 's3', 's4', 's5', 's6', 's7'].map(k => [k, '2026-12-16']));
+  assert.deepEqual(await run(p, { settings: { qs: { done: all } }, checks: { 'f1:nav': '2026-12-16' } }, f), ['f1', 'new', 'perm']);
+});
+
+test('every starter lesson points at a real check and closes its code blocks', async p => {
+  const bad = await run(p, {}, () => STARTS.filter(l => !msById('f1').can.some(c => c[0] === l.k) || (l.md.match(/```/g) || []).length % 2 || /undefined|```/.test(md(l.md))).map(l => l.id));
+  assert.deepEqual(bad, []);
+});
+
+test('Today starts a lesson first and keeps logging one tap away', async p => {
+  const r = await run(p, { settings: { planDays: MON_FRI, onboarded: true, backAt: '2026-12-16' }, entries: [S('2026-12-08')] }, () => { render(); return [...$('mission').querySelectorAll('button')].map(b => b.textContent) });
+  assert.deepEqual(r, ['Start 10 minutes', 'Log a session']);
+});
+
+test('the restart screen comes after a week away, and stays quiet when it should', async p => {
+  const f = () => backInfo(), old = [S('2026-12-08')], base = { planDays: MON_FRI, onboarded: true };
+  const on = async (settings, entries = old) => run(p, { settings: { ...base, ...settings }, entries }, f);
+  assert.deepEqual(await on({}), { days: 9 });
+  assert.equal(await on({}, [S('2026-12-14')]), null, 'recent session');
+  assert.equal(await on({}, []), null, 'never logged');
+  assert.equal(await on({ backAt: '2026-12-15' }), null, 'answered this week');
+  assert.deepEqual(await on({ backAt: '2026-12-10' }), { days: 9 }, 'answered over a week ago');
+  assert.equal(await on({ busy: [{ from: '2026-12-10', to: '2026-12-31', min: 2, how: '' }] }), null, 'busy season');
+  assert.equal(await on({ pauses: [{ from: '2026-12-10', to: '2026-12-20' }] }), null, 'paused');
+  assert.equal(await on({ fresh: { date: '2027-01-04', done: '' } }), null, 'fresh start planned');
+});
+
+test('the suggested fresh start is the first Monday after New Year in late December', async p => {
+  assert.equal(await run(p, {}, () => nextFresh()), '2027-01-04');
+});
+
+test('model choices saved on 5.5 move to 5.6', async p => {
+  const r = await run(p, { settings: { chatModel: 'claude-opus-5-5', courseModel: 'claude-haiku-5-5' } }, () => [prefModel('chat'), prefModel('course'), CH_DEF.chat, CH_DEF.course]);
+  assert.deepEqual(r, ['claude-opus-5-6', 'claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6']);
+});
+
+test('a blocked answer explains itself and links free resources; other errors do not', async p => {
+  const r = await run(p, {}, () => [errP(aiErr({ code: 'refused' }), msById('f1')), errP(aiErr({ code: 'timeout' }), msById('f1'))]);
+  assert.match(r[0], /safety filter/); assert.match(r[0], /overthewire/); assert.doesNotMatch(r[0], /Try again/); assert.doesNotMatch(r[1], /<a /);
+});
+
+test('the lab checker reads the verdict line and hides it from the answer', async p => {
+  const r = await run(p, {}, () => [lcRes('RESULT: pass\nGood.'), lcRes('**RESULT: notyet**\nHm'), lcRes('The RESULT: pass is mine'), lcTxt('RESULT: partial\nTry ls.')]);
+  assert.deepEqual(r, ['pass', 'notyet', '', 'Try ls.']);
+});
+
+test('numbered steps keep counting after a code block', async p => {
+  assert.match(await run(p, {}, () => md('1. a\n```\nx\n```\n2. b')), /<ol start="2"><li>b/);
+});
+
+test('own Anthropic key: streams ask for a fallback, send screenshots, and report a refusal', async p => {
+  const r = await run(p, {}, async () => {
+    const real = window.fetch, sent = [], sse = x => new Response('data: ' + JSON.stringify(x) + '\n\n', { headers: { 'content-type': 'text/event-stream' } });
+    let next = { type: 'content_block_delta', delta: { type: 'text_delta', text: 'hi' } };
+    window.fetch = async (u, o) => { sent.push({ h: o.headers, b: JSON.parse(o.body) }); return sse(next) };
+    try {
+      const a = byoAI({ prov: 'anthropic', base: 'https://api.anthropic.com/v1', key: 'k', model: 'claude-opus-5-6' });
+      const text = await a.stream('q', () => {}, { imgs: [{ url: 'data:image/jpeg;base64,QUJD' }] });
+      next = { type: 'message_delta', delta: { stop_reason: 'refusal' } };
+      const code = await a.stream('q', () => {}).then(() => 'none', e => e.code);
+      return { text, code, fb: sent[0].b.fallbacks, beta: sent[0].h['anthropic-beta'], img: sent[0].b.messages[0].content[0].source.data };
+    } finally { window.fetch = real }
+  });
+  assert.deepEqual(r, { text: 'hi', code: 'refused', fb: 'default', beta: 'server-side-fallback-2026-07-01', img: 'QUJD' });
+});
+
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();

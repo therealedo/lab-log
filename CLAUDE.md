@@ -15,6 +15,8 @@ If a change adds a page capability (db, sample, downloads, desktop and so on), d
 - Keep the db document shapes backward compatible: `entries/*`, `projects/*`, `apps/*`, `goals/*`, plus `progress/{settings,roadmap,career,quiz}`. Old session types are mapped through `TYPE_ALIAS`.
 - Keep milestone and skill ids stable, so ticked progress carries over.
 - Optional settings fields: `busy` (busy seasons, `[{from, to, min, how}]`), `fresh` (`{date, done}`), `showAll` (focus view off). Old settings without them must keep loading.
+- Optional since v3.22: `settings.qs` (`{done:{lessonId:date}, cur}`, quick lessons; keep the `STARTS` ids stable) and `settings.backAt` (last day the restart screen was answered).
+- Lab checker input (`LC`) stays in memory. Never save pasted output or screenshots.
 - `tests/run.js` reaches the app's state through `window.__labTest`, which only exists when the test runner sets it before load.
 - Never commit the owner's real log data. The one exception is `data/journey.json`: the owner exports it from the Journey view and uploads it on purpose, and the public page reads it. Leave it as it is, and never generate it yourself.
 - Outside Claude, the page shows the read-only journey (`renderPublic`). The browser-only tracker is at `?app`.
